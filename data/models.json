@@ -13,6 +13,11 @@
    "he": "משטחים",
    "en": "Surfaces"
   },
+  "mobius": {
+   "he": "טבעת מביוס",
+   "en": "Möbius band",
+   "parent": "surfaces"
+  },
   "geometry": {
    "he": "גאומטריה קלאסית",
    "en": "Classical geometry"
@@ -51,7 +56,8 @@
    "year": 2020,
    "fields": [
     "topology",
-    "surfaces"
+    "surfaces",
+    "mobius"
    ],
    "color": "#d9a441",
    "name": {
@@ -95,7 +101,8 @@
    "year": 2018,
    "fields": [
     "topology",
-    "surfaces"
+    "surfaces",
+    "mobius"
    ],
    "color": "#3f7fbf",
    "name": {
