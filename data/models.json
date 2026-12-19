@@ -297,27 +297,1178 @@
     "en": "The Hopf fibration: the 3-sphere as a union of circles"
    },
    "thumb": {
-    "version": "colored"
+    "version": "t3-f10-mid"
    },
    "versions": [
     {
-     "key": "colored",
-     "src": "hopf_fibration/hopf_fibration.wrl",
-     "name": {
-      "he": "צבעונית",
-      "en": "In color"
+     "key": "t1-f4-thin",
+     "glb": true,
+     "opts": {
+      "tori": "1",
+      "fibers": "4",
+      "width": "thin"
      },
-     "glbfix": [
-      [
-       "up",
-       "0",
-       "0",
-       "0"
-      ]
+     "name": {
+      "he": "טורוס אחד, 4 סיבים, דק",
+      "en": "One torus, 4 fibers, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t1-f4-thin.3mf",
+       "name": {
+        "he": "טורוס אחד, 4 סיבים, דק",
+        "en": "One torus, 4 fibers, thin"
+       }
+      }
      ]
     },
     {
-     "key": "dreidel",
+     "key": "t1-f4-mid",
+     "glb": true,
+     "opts": {
+      "tori": "1",
+      "fibers": "4",
+      "width": "mid"
+     },
+     "name": {
+      "he": "טורוס אחד, 4 סיבים, בינוני",
+      "en": "One torus, 4 fibers, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t1-f4-mid.3mf",
+       "name": {
+        "he": "טורוס אחד, 4 סיבים, בינוני",
+        "en": "One torus, 4 fibers, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t1-f4-thick",
+     "glb": true,
+     "opts": {
+      "tori": "1",
+      "fibers": "4",
+      "width": "thick"
+     },
+     "name": {
+      "he": "טורוס אחד, 4 סיבים, עבה",
+      "en": "One torus, 4 fibers, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t1-f4-thick.3mf",
+       "name": {
+        "he": "טורוס אחד, 4 סיבים, עבה",
+        "en": "One torus, 4 fibers, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t1-f6-thin",
+     "glb": true,
+     "opts": {
+      "tori": "1",
+      "fibers": "6",
+      "width": "thin"
+     },
+     "name": {
+      "he": "טורוס אחד, 6 סיבים, דק",
+      "en": "One torus, 6 fibers, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t1-f6-thin.3mf",
+       "name": {
+        "he": "טורוס אחד, 6 סיבים, דק",
+        "en": "One torus, 6 fibers, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t1-f6-mid",
+     "glb": true,
+     "opts": {
+      "tori": "1",
+      "fibers": "6",
+      "width": "mid"
+     },
+     "name": {
+      "he": "טורוס אחד, 6 סיבים, בינוני",
+      "en": "One torus, 6 fibers, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t1-f6-mid.3mf",
+       "name": {
+        "he": "טורוס אחד, 6 סיבים, בינוני",
+        "en": "One torus, 6 fibers, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t1-f6-thick",
+     "glb": true,
+     "opts": {
+      "tori": "1",
+      "fibers": "6",
+      "width": "thick"
+     },
+     "name": {
+      "he": "טורוס אחד, 6 סיבים, עבה",
+      "en": "One torus, 6 fibers, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t1-f6-thick.3mf",
+       "name": {
+        "he": "טורוס אחד, 6 סיבים, עבה",
+        "en": "One torus, 6 fibers, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t1-f8-thin",
+     "glb": true,
+     "opts": {
+      "tori": "1",
+      "fibers": "8",
+      "width": "thin"
+     },
+     "name": {
+      "he": "טורוס אחד, 8 סיבים, דק",
+      "en": "One torus, 8 fibers, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t1-f8-thin.3mf",
+       "name": {
+        "he": "טורוס אחד, 8 סיבים, דק",
+        "en": "One torus, 8 fibers, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t1-f8-mid",
+     "glb": true,
+     "opts": {
+      "tori": "1",
+      "fibers": "8",
+      "width": "mid"
+     },
+     "name": {
+      "he": "טורוס אחד, 8 סיבים, בינוני",
+      "en": "One torus, 8 fibers, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t1-f8-mid.3mf",
+       "name": {
+        "he": "טורוס אחד, 8 סיבים, בינוני",
+        "en": "One torus, 8 fibers, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t1-f8-thick",
+     "glb": true,
+     "opts": {
+      "tori": "1",
+      "fibers": "8",
+      "width": "thick"
+     },
+     "name": {
+      "he": "טורוס אחד, 8 סיבים, עבה",
+      "en": "One torus, 8 fibers, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t1-f8-thick.3mf",
+       "name": {
+        "he": "טורוס אחד, 8 סיבים, עבה",
+        "en": "One torus, 8 fibers, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t1-f10-thin",
+     "glb": true,
+     "opts": {
+      "tori": "1",
+      "fibers": "10",
+      "width": "thin"
+     },
+     "name": {
+      "he": "טורוס אחד, 10 סיבים, דק",
+      "en": "One torus, 10 fibers, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t1-f10-thin.3mf",
+       "name": {
+        "he": "טורוס אחד, 10 סיבים, דק",
+        "en": "One torus, 10 fibers, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t1-f10-mid",
+     "glb": true,
+     "opts": {
+      "tori": "1",
+      "fibers": "10",
+      "width": "mid"
+     },
+     "name": {
+      "he": "טורוס אחד, 10 סיבים, בינוני",
+      "en": "One torus, 10 fibers, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t1-f10-mid.3mf",
+       "name": {
+        "he": "טורוס אחד, 10 סיבים, בינוני",
+        "en": "One torus, 10 fibers, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t1-f10-thick",
+     "glb": true,
+     "opts": {
+      "tori": "1",
+      "fibers": "10",
+      "width": "thick"
+     },
+     "name": {
+      "he": "טורוס אחד, 10 סיבים, עבה",
+      "en": "One torus, 10 fibers, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t1-f10-thick.3mf",
+       "name": {
+        "he": "טורוס אחד, 10 סיבים, עבה",
+        "en": "One torus, 10 fibers, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t2-f4-thin",
+     "glb": true,
+     "opts": {
+      "tori": "2",
+      "fibers": "4",
+      "width": "thin"
+     },
+     "name": {
+      "he": "2 טורוסים, 4 סיבים בכל טורוס, דק",
+      "en": "2 tori, 4 fibers on each torus, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t2-f4-thin.3mf",
+       "name": {
+        "he": "2 טורוסים, 4 סיבים בכל טורוס, דק",
+        "en": "2 tori, 4 fibers on each torus, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t2-f4-mid",
+     "glb": true,
+     "opts": {
+      "tori": "2",
+      "fibers": "4",
+      "width": "mid"
+     },
+     "name": {
+      "he": "2 טורוסים, 4 סיבים בכל טורוס, בינוני",
+      "en": "2 tori, 4 fibers on each torus, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t2-f4-mid.3mf",
+       "name": {
+        "he": "2 טורוסים, 4 סיבים בכל טורוס, בינוני",
+        "en": "2 tori, 4 fibers on each torus, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t2-f4-thick",
+     "glb": true,
+     "opts": {
+      "tori": "2",
+      "fibers": "4",
+      "width": "thick"
+     },
+     "name": {
+      "he": "2 טורוסים, 4 סיבים בכל טורוס, עבה",
+      "en": "2 tori, 4 fibers on each torus, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t2-f4-thick.3mf",
+       "name": {
+        "he": "2 טורוסים, 4 סיבים בכל טורוס, עבה",
+        "en": "2 tori, 4 fibers on each torus, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t2-f6-thin",
+     "glb": true,
+     "opts": {
+      "tori": "2",
+      "fibers": "6",
+      "width": "thin"
+     },
+     "name": {
+      "he": "2 טורוסים, 6 סיבים בכל טורוס, דק",
+      "en": "2 tori, 6 fibers on each torus, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t2-f6-thin.3mf",
+       "name": {
+        "he": "2 טורוסים, 6 סיבים בכל טורוס, דק",
+        "en": "2 tori, 6 fibers on each torus, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t2-f6-mid",
+     "glb": true,
+     "opts": {
+      "tori": "2",
+      "fibers": "6",
+      "width": "mid"
+     },
+     "name": {
+      "he": "2 טורוסים, 6 סיבים בכל טורוס, בינוני",
+      "en": "2 tori, 6 fibers on each torus, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t2-f6-mid.3mf",
+       "name": {
+        "he": "2 טורוסים, 6 סיבים בכל טורוס, בינוני",
+        "en": "2 tori, 6 fibers on each torus, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t2-f6-thick",
+     "glb": true,
+     "opts": {
+      "tori": "2",
+      "fibers": "6",
+      "width": "thick"
+     },
+     "name": {
+      "he": "2 טורוסים, 6 סיבים בכל טורוס, עבה",
+      "en": "2 tori, 6 fibers on each torus, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t2-f6-thick.3mf",
+       "name": {
+        "he": "2 טורוסים, 6 סיבים בכל טורוס, עבה",
+        "en": "2 tori, 6 fibers on each torus, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t2-f8-thin",
+     "glb": true,
+     "opts": {
+      "tori": "2",
+      "fibers": "8",
+      "width": "thin"
+     },
+     "name": {
+      "he": "2 טורוסים, 8 סיבים בכל טורוס, דק",
+      "en": "2 tori, 8 fibers on each torus, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t2-f8-thin.3mf",
+       "name": {
+        "he": "2 טורוסים, 8 סיבים בכל טורוס, דק",
+        "en": "2 tori, 8 fibers on each torus, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t2-f8-mid",
+     "glb": true,
+     "opts": {
+      "tori": "2",
+      "fibers": "8",
+      "width": "mid"
+     },
+     "name": {
+      "he": "2 טורוסים, 8 סיבים בכל טורוס, בינוני",
+      "en": "2 tori, 8 fibers on each torus, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t2-f8-mid.3mf",
+       "name": {
+        "he": "2 טורוסים, 8 סיבים בכל טורוס, בינוני",
+        "en": "2 tori, 8 fibers on each torus, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t2-f8-thick",
+     "glb": true,
+     "opts": {
+      "tori": "2",
+      "fibers": "8",
+      "width": "thick"
+     },
+     "name": {
+      "he": "2 טורוסים, 8 סיבים בכל טורוס, עבה",
+      "en": "2 tori, 8 fibers on each torus, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t2-f8-thick.3mf",
+       "name": {
+        "he": "2 טורוסים, 8 סיבים בכל טורוס, עבה",
+        "en": "2 tori, 8 fibers on each torus, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t2-f10-thin",
+     "glb": true,
+     "opts": {
+      "tori": "2",
+      "fibers": "10",
+      "width": "thin"
+     },
+     "name": {
+      "he": "2 טורוסים, 10 סיבים בכל טורוס, דק",
+      "en": "2 tori, 10 fibers on each torus, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t2-f10-thin.3mf",
+       "name": {
+        "he": "2 טורוסים, 10 סיבים בכל טורוס, דק",
+        "en": "2 tori, 10 fibers on each torus, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t2-f10-mid",
+     "glb": true,
+     "opts": {
+      "tori": "2",
+      "fibers": "10",
+      "width": "mid"
+     },
+     "name": {
+      "he": "2 טורוסים, 10 סיבים בכל טורוס, בינוני",
+      "en": "2 tori, 10 fibers on each torus, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t2-f10-mid.3mf",
+       "name": {
+        "he": "2 טורוסים, 10 סיבים בכל טורוס, בינוני",
+        "en": "2 tori, 10 fibers on each torus, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t2-f10-thick",
+     "glb": true,
+     "opts": {
+      "tori": "2",
+      "fibers": "10",
+      "width": "thick"
+     },
+     "name": {
+      "he": "2 טורוסים, 10 סיבים בכל טורוס, עבה",
+      "en": "2 tori, 10 fibers on each torus, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t2-f10-thick.3mf",
+       "name": {
+        "he": "2 טורוסים, 10 סיבים בכל טורוס, עבה",
+        "en": "2 tori, 10 fibers on each torus, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t3-f4-thin",
+     "glb": true,
+     "opts": {
+      "tori": "3",
+      "fibers": "4",
+      "width": "thin"
+     },
+     "name": {
+      "he": "3 טורוסים, 4 סיבים בכל טורוס, דק",
+      "en": "3 tori, 4 fibers on each torus, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t3-f4-thin.3mf",
+       "name": {
+        "he": "3 טורוסים, 4 סיבים בכל טורוס, דק",
+        "en": "3 tori, 4 fibers on each torus, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t3-f4-mid",
+     "glb": true,
+     "opts": {
+      "tori": "3",
+      "fibers": "4",
+      "width": "mid"
+     },
+     "name": {
+      "he": "3 טורוסים, 4 סיבים בכל טורוס, בינוני",
+      "en": "3 tori, 4 fibers on each torus, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t3-f4-mid.3mf",
+       "name": {
+        "he": "3 טורוסים, 4 סיבים בכל טורוס, בינוני",
+        "en": "3 tori, 4 fibers on each torus, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t3-f4-thick",
+     "glb": true,
+     "opts": {
+      "tori": "3",
+      "fibers": "4",
+      "width": "thick"
+     },
+     "name": {
+      "he": "3 טורוסים, 4 סיבים בכל טורוס, עבה",
+      "en": "3 tori, 4 fibers on each torus, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t3-f4-thick.3mf",
+       "name": {
+        "he": "3 טורוסים, 4 סיבים בכל טורוס, עבה",
+        "en": "3 tori, 4 fibers on each torus, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t3-f6-thin",
+     "glb": true,
+     "opts": {
+      "tori": "3",
+      "fibers": "6",
+      "width": "thin"
+     },
+     "name": {
+      "he": "3 טורוסים, 6 סיבים בכל טורוס, דק",
+      "en": "3 tori, 6 fibers on each torus, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t3-f6-thin.3mf",
+       "name": {
+        "he": "3 טורוסים, 6 סיבים בכל טורוס, דק",
+        "en": "3 tori, 6 fibers on each torus, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t3-f6-mid",
+     "glb": true,
+     "opts": {
+      "tori": "3",
+      "fibers": "6",
+      "width": "mid"
+     },
+     "name": {
+      "he": "3 טורוסים, 6 סיבים בכל טורוס, בינוני",
+      "en": "3 tori, 6 fibers on each torus, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t3-f6-mid.3mf",
+       "name": {
+        "he": "3 טורוסים, 6 סיבים בכל טורוס, בינוני",
+        "en": "3 tori, 6 fibers on each torus, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t3-f6-thick",
+     "glb": true,
+     "opts": {
+      "tori": "3",
+      "fibers": "6",
+      "width": "thick"
+     },
+     "name": {
+      "he": "3 טורוסים, 6 סיבים בכל טורוס, עבה",
+      "en": "3 tori, 6 fibers on each torus, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t3-f6-thick.3mf",
+       "name": {
+        "he": "3 טורוסים, 6 סיבים בכל טורוס, עבה",
+        "en": "3 tori, 6 fibers on each torus, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t3-f8-thin",
+     "glb": true,
+     "opts": {
+      "tori": "3",
+      "fibers": "8",
+      "width": "thin"
+     },
+     "name": {
+      "he": "3 טורוסים, 8 סיבים בכל טורוס, דק",
+      "en": "3 tori, 8 fibers on each torus, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t3-f8-thin.3mf",
+       "name": {
+        "he": "3 טורוסים, 8 סיבים בכל טורוס, דק",
+        "en": "3 tori, 8 fibers on each torus, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t3-f8-mid",
+     "glb": true,
+     "opts": {
+      "tori": "3",
+      "fibers": "8",
+      "width": "mid"
+     },
+     "name": {
+      "he": "3 טורוסים, 8 סיבים בכל טורוס, בינוני",
+      "en": "3 tori, 8 fibers on each torus, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t3-f8-mid.3mf",
+       "name": {
+        "he": "3 טורוסים, 8 סיבים בכל טורוס, בינוני",
+        "en": "3 tori, 8 fibers on each torus, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t3-f8-thick",
+     "glb": true,
+     "opts": {
+      "tori": "3",
+      "fibers": "8",
+      "width": "thick"
+     },
+     "name": {
+      "he": "3 טורוסים, 8 סיבים בכל טורוס, עבה",
+      "en": "3 tori, 8 fibers on each torus, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t3-f8-thick.3mf",
+       "name": {
+        "he": "3 טורוסים, 8 סיבים בכל טורוס, עבה",
+        "en": "3 tori, 8 fibers on each torus, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t3-f10-thin",
+     "glb": true,
+     "opts": {
+      "tori": "3",
+      "fibers": "10",
+      "width": "thin"
+     },
+     "name": {
+      "he": "3 טורוסים, 10 סיבים בכל טורוס, דק",
+      "en": "3 tori, 10 fibers on each torus, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t3-f10-thin.3mf",
+       "name": {
+        "he": "3 טורוסים, 10 סיבים בכל טורוס, דק",
+        "en": "3 tori, 10 fibers on each torus, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t3-f10-mid",
+     "glb": true,
+     "opts": {
+      "tori": "3",
+      "fibers": "10",
+      "width": "mid"
+     },
+     "name": {
+      "he": "3 טורוסים, 10 סיבים בכל טורוס, בינוני",
+      "en": "3 tori, 10 fibers on each torus, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t3-f10-mid.3mf",
+       "name": {
+        "he": "3 טורוסים, 10 סיבים בכל טורוס, בינוני",
+        "en": "3 tori, 10 fibers on each torus, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t3-f10-thick",
+     "glb": true,
+     "opts": {
+      "tori": "3",
+      "fibers": "10",
+      "width": "thick"
+     },
+     "name": {
+      "he": "3 טורוסים, 10 סיבים בכל טורוס, עבה",
+      "en": "3 tori, 10 fibers on each torus, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t3-f10-thick.3mf",
+       "name": {
+        "he": "3 טורוסים, 10 סיבים בכל טורוס, עבה",
+        "en": "3 tori, 10 fibers on each torus, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t4-f4-thin",
+     "glb": true,
+     "opts": {
+      "tori": "4",
+      "fibers": "4",
+      "width": "thin"
+     },
+     "name": {
+      "he": "4 טורוסים, 4 סיבים בכל טורוס, דק",
+      "en": "4 tori, 4 fibers on each torus, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t4-f4-thin.3mf",
+       "name": {
+        "he": "4 טורוסים, 4 סיבים בכל טורוס, דק",
+        "en": "4 tori, 4 fibers on each torus, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t4-f4-mid",
+     "glb": true,
+     "opts": {
+      "tori": "4",
+      "fibers": "4",
+      "width": "mid"
+     },
+     "name": {
+      "he": "4 טורוסים, 4 סיבים בכל טורוס, בינוני",
+      "en": "4 tori, 4 fibers on each torus, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t4-f4-mid.3mf",
+       "name": {
+        "he": "4 טורוסים, 4 סיבים בכל טורוס, בינוני",
+        "en": "4 tori, 4 fibers on each torus, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t4-f4-thick",
+     "glb": true,
+     "opts": {
+      "tori": "4",
+      "fibers": "4",
+      "width": "thick"
+     },
+     "name": {
+      "he": "4 טורוסים, 4 סיבים בכל טורוס, עבה",
+      "en": "4 tori, 4 fibers on each torus, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t4-f4-thick.3mf",
+       "name": {
+        "he": "4 טורוסים, 4 סיבים בכל טורוס, עבה",
+        "en": "4 tori, 4 fibers on each torus, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t4-f6-thin",
+     "glb": true,
+     "opts": {
+      "tori": "4",
+      "fibers": "6",
+      "width": "thin"
+     },
+     "name": {
+      "he": "4 טורוסים, 6 סיבים בכל טורוס, דק",
+      "en": "4 tori, 6 fibers on each torus, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t4-f6-thin.3mf",
+       "name": {
+        "he": "4 טורוסים, 6 סיבים בכל טורוס, דק",
+        "en": "4 tori, 6 fibers on each torus, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t4-f6-mid",
+     "glb": true,
+     "opts": {
+      "tori": "4",
+      "fibers": "6",
+      "width": "mid"
+     },
+     "name": {
+      "he": "4 טורוסים, 6 סיבים בכל טורוס, בינוני",
+      "en": "4 tori, 6 fibers on each torus, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t4-f6-mid.3mf",
+       "name": {
+        "he": "4 טורוסים, 6 סיבים בכל טורוס, בינוני",
+        "en": "4 tori, 6 fibers on each torus, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t4-f6-thick",
+     "glb": true,
+     "opts": {
+      "tori": "4",
+      "fibers": "6",
+      "width": "thick"
+     },
+     "name": {
+      "he": "4 טורוסים, 6 סיבים בכל טורוס, עבה",
+      "en": "4 tori, 6 fibers on each torus, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t4-f6-thick.3mf",
+       "name": {
+        "he": "4 טורוסים, 6 סיבים בכל טורוס, עבה",
+        "en": "4 tori, 6 fibers on each torus, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t4-f8-thin",
+     "glb": true,
+     "opts": {
+      "tori": "4",
+      "fibers": "8",
+      "width": "thin"
+     },
+     "name": {
+      "he": "4 טורוסים, 8 סיבים בכל טורוס, דק",
+      "en": "4 tori, 8 fibers on each torus, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t4-f8-thin.3mf",
+       "name": {
+        "he": "4 טורוסים, 8 סיבים בכל טורוס, דק",
+        "en": "4 tori, 8 fibers on each torus, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t4-f8-mid",
+     "glb": true,
+     "opts": {
+      "tori": "4",
+      "fibers": "8",
+      "width": "mid"
+     },
+     "name": {
+      "he": "4 טורוסים, 8 סיבים בכל טורוס, בינוני",
+      "en": "4 tori, 8 fibers on each torus, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t4-f8-mid.3mf",
+       "name": {
+        "he": "4 טורוסים, 8 סיבים בכל טורוס, בינוני",
+        "en": "4 tori, 8 fibers on each torus, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t4-f8-thick",
+     "glb": true,
+     "opts": {
+      "tori": "4",
+      "fibers": "8",
+      "width": "thick"
+     },
+     "name": {
+      "he": "4 טורוסים, 8 סיבים בכל טורוס, עבה",
+      "en": "4 tori, 8 fibers on each torus, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t4-f8-thick.3mf",
+       "name": {
+        "he": "4 טורוסים, 8 סיבים בכל טורוס, עבה",
+        "en": "4 tori, 8 fibers on each torus, thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t4-f10-thin",
+     "glb": true,
+     "opts": {
+      "tori": "4",
+      "fibers": "10",
+      "width": "thin"
+     },
+     "name": {
+      "he": "4 טורוסים, 10 סיבים בכל טורוס, דק",
+      "en": "4 tori, 10 fibers on each torus, thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t4-f10-thin.3mf",
+       "name": {
+        "he": "4 טורוסים, 10 סיבים בכל טורוס, דק",
+        "en": "4 tori, 10 fibers on each torus, thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t4-f10-mid",
+     "glb": true,
+     "opts": {
+      "tori": "4",
+      "fibers": "10",
+      "width": "mid"
+     },
+     "name": {
+      "he": "4 טורוסים, 10 סיבים בכל טורוס, בינוני",
+      "en": "4 tori, 10 fibers on each torus, medium"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t4-f10-mid.3mf",
+       "name": {
+        "he": "4 טורוסים, 10 סיבים בכל טורוס, בינוני",
+        "en": "4 tori, 10 fibers on each torus, medium"
+       }
+      }
+     ]
+    },
+    {
+     "key": "t4-f10-thick",
+     "glb": true,
+     "opts": {
+      "tori": "4",
+      "fibers": "10",
+      "width": "thick"
+     },
+     "name": {
+      "he": "4 טורוסים, 10 סיבים בכל טורוס, עבה",
+      "en": "4 tori, 10 fibers on each torus, thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/hopf/out/hopf-t4-f10-thick.3mf",
+       "name": {
+        "he": "4 טורוסים, 10 סיבים בכל טורוס, עבה",
+        "en": "4 tori, 10 fibers on each torus, thick"
+       }
+      }
+     ]
+    }
+   ],
+   "see_also": [
+    "hopf-dreidel",
+    "hopf-spider",
+    "mobius-sudanese"
+   ],
+   "options": [
+    {
+     "id": "tori",
+     "name": {
+      "he": "מספר טורוסים",
+      "en": "Number of tori"
+     },
+     "values": [
+      {
+       "v": "1",
+       "he": "1",
+       "en": "1"
+      },
+      {
+       "v": "2",
+       "he": "2",
+       "en": "2"
+      },
+      {
+       "v": "3",
+       "he": "3",
+       "en": "3"
+      },
+      {
+       "v": "4",
+       "he": "4",
+       "en": "4"
+      }
+     ]
+    },
+    {
+     "id": "fibers",
+     "name": {
+      "he": "סיבים בכל טורוס",
+      "en": "Fibers on each torus"
+     },
+     "values": [
+      {
+       "v": "4",
+       "he": "4",
+       "en": "4"
+      },
+      {
+       "v": "6",
+       "he": "6",
+       "en": "6"
+      },
+      {
+       "v": "8",
+       "he": "8",
+       "en": "8"
+      },
+      {
+       "v": "10",
+       "he": "10",
+       "en": "10"
+      }
+     ]
+    },
+    {
+     "id": "width",
+     "name": {
+      "he": "עובי הסיבים",
+      "en": "Thickness of the fibers"
+     },
+     "values": [
+      {
+       "v": "thin",
+       "he": "דק",
+       "en": "Thin"
+      },
+      {
+       "v": "mid",
+       "he": "בינוני",
+       "en": "Medium"
+      },
+      {
+       "v": "thick",
+       "he": "עבה",
+       "en": "Thick"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hopf-dreidel",
+   "year": 2015,
+   "fields": [
+    "topology",
+    "hopf"
+   ],
+   "color": "#c0504d",
+   "name": {
+    "he": "סביבון הופף",
+    "en": "The Hopf spinning top"
+   },
+   "full": {
+    "he": "סביבון הופף: סיבים של פיברציית הופף על ציר",
+    "en": "The Hopf spinning top: fibers of the Hopf fibration on an axis"
+   },
+   "thumb": {
+    "version": "main"
+   },
+   "versions": [
+    {
+     "key": "main",
      "src": "hopf_fibration/hopf_dridle.stl",
      "name": {
       "he": "סביבון",
@@ -326,8 +1477,8 @@
     }
    ],
    "see_also": [
-    "hopf-spider",
-    "mobius-sudanese"
+    "hopf-fibration",
+    "hopf-spider"
    ]
   },
   {
@@ -385,7 +1536,8 @@
     }
    ],
    "see_also": [
-    "hopf-fibration"
+    "hopf-fibration",
+    "hopf-dreidel"
    ]
   },
   {
