@@ -73,6 +73,14 @@
       render();
     });
   });
+  // ?cat=<category>: show that category, with everything below it, and nothing else
+  var only = new URLSearchParams(location.search).get("cat");
+  var start = boxes.filter(function (x) { return x.value === only; })[0];
+  if (start) {
+    boxes.forEach(function (x) { x.checked = false; });
+    [start].concat(below(start)).forEach(function (x) { x.checked = true; });
+  }
+
   q.addEventListener("input", function () { state.text = q.value; render(); });
 
   // names sort differently in the two languages

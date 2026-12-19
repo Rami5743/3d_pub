@@ -220,3 +220,7 @@ p.m { white-space: normal; text-align: center; font-size: 1.1em; }
 .turn { display: flex; align-items: center; gap: 12px; margin-block: 14px 0; }
 .turn input { flex: 1; accent-color: var(--accent); }
 .turn output { min-inline-size: 4.5em; font-variant-numeric: tabular-nums; direction: ltr; }
+
+.cat-link { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.cat-link:hover { color: var(--link); text-decoration-color: currentColor; }
+.cats-bottom { margin-block-start: 32px; }

@@ -95,8 +95,10 @@ def head(title_he, title_en, path, prefix, extra=""):
 """
 
 
-def field_names(m, fields, lang):
-    return " · ".join(fields[f][lang] for f in m["fields"])
+def field_links(m, fields, pre):
+    """The categories of a model, each a link to the gallery showing that category (with its subcategories) only."""
+    return " · ".join(f'<a class="cat-link" href="{pre}?cat={f}" data-href-en="{pre}?cat={f}&amp;lang=en">'
+                      f'{bi(fields[f]["he"], fields[f]["en"])}</a>' for f in m["fields"])
 
 
 # ---------------------------------------------------------------- downloads
@@ -208,7 +210,7 @@ def model_page(m, fields):
             f'{bi("חזרה למודלים", "Back to the models")}</a>')
     out.append(back + "\n")
     out.append(f'<h1>{bi(he_text(m["full"]["he"]), esc(m["full"]["en"]))}</h1>\n')
-    out.append(f'<p class="meta">{bi(field_names(m, fields, "he"), field_names(m, fields, "en"))} · {m["year"]}</p>\n')
+    out.append(f'<p class="meta">{field_links(m, fields, pre)} · {m["year"]}</p>\n')
 
     # viewer
     out.append(f"""<section class="stage" id="stage">
@@ -279,6 +281,7 @@ def model_page(m, fields):
     he_txt = (ROOT / "content" / f"{mid}.he.html").read_text().strip()
     en_txt = (ROOT / "content" / f"{mid}.en.html").read_text().strip()
     out.append(f'<article class="text">\n<div data-l="he">\n{he_txt}\n</div>\n<div data-l="en" lang="en-US">\n{en_txt}\n</div>\n</article>\n')
+    out.append(f'<p class="meta cats-bottom">{bi("קטגוריות:", "Categories:")} {field_links(m, fields, pre)}</p>\n')
     out.append(f'<p class="back-bottom">{back}</p>\n')
     out.append("</main>\n")
     out.append(f'<script type="application/json" id="model-data">{json.dumps(data)}</script>\n')
@@ -349,7 +352,7 @@ def index_page(models, fields):
             f'  <a class="thumb" href="{href}" data-href-en="{href}?lang=en" tabindex="-1" aria-hidden="true">'
             f'<img src="thumbs/{m["id"]}.jpg" alt="{esc(m["full"]["he"])}" width="640" height="640" loading="lazy"></a>\n'
             f'  <h2><a href="{href}" data-href-en="{href}?lang=en">{bi(he_text(m["full"]["he"]), esc(m["full"]["en"]))}</a></h2>\n'
-            f'  <p class="meta">{bi(field_names(m, fields, "he"), field_names(m, fields, "en"))} · {m["year"]}</p>\n'
+            f'  <p class="meta">{field_links(m, fields, "")} · {m["year"]}</p>\n'
             f"</li>\n")
     out.append("</ul>\n")
     out.append(f'<p class="empty" id="empty" hidden>{bi("אין מודלים שמתאימים לחיפוש.", "No models match the search.")}</p>\n')
