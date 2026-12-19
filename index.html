@@ -112,8 +112,18 @@
 <main class="gallery">
 <h1><span data-l="he">מודלים מתמטיים בתלת־ממד</span><span data-l="en" lang="en-US">Mathematical models in 3D</span></h1>
 <div class="controls js-only">
+  <div class="ctl-side">
   <label class="search"><span class="label"><span data-l="he">חיפוש</span><span data-l="en" lang="en-US">Search</span></span><input type="search" id="q" autocomplete="off"></label>
-  <fieldset class="cats"><legend class="label"><span data-l="he">קטגוריות</span><span data-l="en" lang="en-US">Categories</span></legend>
+  <div class="group" role="group" aria-labelledby="sl"><span class="label" id="sl"><span data-l="he">מיון</span><span data-l="en" lang="en-US">Sort</span></span>
+    <button type="button" class="chip-btn" data-sort="field" aria-pressed="true"><span data-l="he">לפי קטגוריה</span><span data-l="en" lang="en-US">By category</span></button>
+    <button type="button" class="chip-btn" data-sort="name" aria-pressed="false"><span data-l="he">לפי שם</span><span data-l="en" lang="en-US">By name</span></button>
+    <button type="button" class="chip-btn" data-sort="new" aria-pressed="false"><span data-l="he">חדשים קודם</span><span data-l="en" lang="en-US">Newest first</span></button>
+    <button type="button" class="chip-btn" data-sort="old" aria-pressed="false"><span data-l="he">ישנים קודם</span><span data-l="en" lang="en-US">Oldest first</span></button>
+  </div>
+  </div>
+  <div class="cats" role="group" aria-labelledby="cl">
+    <div class="cats-head"><span class="label" id="cl"><span data-l="he">קטגוריות</span><span data-l="en" lang="en-US">Categories</span></span><span class="cat-actions"><button type="button" class="link-btn" id="cats-all"><span data-l="he">בחר הכל</span><span data-l="en" lang="en-US">Select all</span></button><button type="button" class="link-btn" id="cats-none"><span data-l="he">נקה הכל</span><span data-l="en" lang="en-US">Clear all</span></button></span></div>
+    <div class="cat-tree">
     <div class="cat-group">
       <label class="cat" style="--depth:0"><input type="checkbox" value="topology" checked><span data-l="he">טופולוגיה אלגברית</span><span data-l="en" lang="en-US">Algebraic topology</span></label>
     </div>
@@ -135,13 +145,7 @@
       <label class="cat" style="--depth:0"><input type="checkbox" value="lie-theory" checked><span data-l="he">תורת לי</span><span data-l="en" lang="en-US">Lie theory</span></label>
         <label class="cat sub" style="--depth:1"><input type="checkbox" value="root-systems" data-parent="lie-theory" checked><span data-l="he">מערכות שורשים</span><span data-l="en" lang="en-US">Root systems</span></label>
     </div>
-    <span class="cat-actions"><button type="button" class="link-btn" id="cats-all"><span data-l="he">בחר הכל</span><span data-l="en" lang="en-US">Select all</span></button><button type="button" class="link-btn" id="cats-none"><span data-l="he">נקה הכל</span><span data-l="en" lang="en-US">Clear all</span></button></span>
-  </fieldset>
-  <div class="group" role="group" aria-labelledby="sl"><span class="label" id="sl"><span data-l="he">מיון</span><span data-l="en" lang="en-US">Sort</span></span>
-    <button type="button" class="chip-btn" data-sort="field" aria-pressed="true"><span data-l="he">לפי קטגוריה</span><span data-l="en" lang="en-US">By category</span></button>
-    <button type="button" class="chip-btn" data-sort="name" aria-pressed="false"><span data-l="he">לפי שם</span><span data-l="en" lang="en-US">By name</span></button>
-    <button type="button" class="chip-btn" data-sort="new" aria-pressed="false"><span data-l="he">חדשים קודם</span><span data-l="en" lang="en-US">Newest first</span></button>
-    <button type="button" class="chip-btn" data-sort="old" aria-pressed="false"><span data-l="he">ישנים קודם</span><span data-l="en" lang="en-US">Oldest first</span></button>
+    </div>
   </div>
 </div>
 <ul class="grid" id="grid">

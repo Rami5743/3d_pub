@@ -320,20 +320,21 @@ def index_page(models, fields):
     out.append(f'<h1>{bi(SITE["he"], SITE["en"])}</h1>\n')
 
     out.append('<div class="controls js-only">\n')
+    out.append('  <div class="ctl-side">\n')
     out.append(f'  <label class="search"><span class="label">{bi("חיפוש", "Search")}</span><input type="search" id="q" autocomplete="off"></label>\n')
-    out.append(f'  <fieldset class="cats"><legend class="label">{bi("קטגוריות", "Categories")}</legend>\n')
-    # a tree: each top category with its subcategories indented under it
-    for k, f in fields.items():
-        if not f.get("parent"):
-            out.append('    <div class="cat-group">\n' + "".join(cat_tree(k, fields)) + "    </div>\n")
-    out.append(f'    <span class="cat-actions"><button type="button" class="link-btn" id="cats-all">{bi("בחר הכל", "Select all")}</button>'
-               f'<button type="button" class="link-btn" id="cats-none">{bi("נקה הכל", "Clear all")}</button></span>\n')
-    out.append("  </fieldset>\n")
     out.append(f'  <div class="group" role="group" aria-labelledby="sl"><span class="label" id="sl">{bi("מיון", "Sort")}</span>\n')
     for k, he, en in [("field", "לפי קטגוריה", "By category"), ("name", "לפי שם", "By name"),
                       ("new", "חדשים קודם", "Newest first"), ("old", "ישנים קודם", "Oldest first")]:
         out.append(f'    <button type="button" class="chip-btn" data-sort="{k}" aria-pressed="{"true" if k == "field" else "false"}">{bi(he, en)}</button>\n')
-    out.append("  </div>\n</div>\n")
+    out.append("  </div>\n  </div>\n")
+    out.append(f'  <div class="cats" role="group" aria-labelledby="cl">\n    <div class="cats-head"><span class="label" id="cl">{bi("קטגוריות", "Categories")}</span>'
+               f'<span class="cat-actions"><button type="button" class="link-btn" id="cats-all">{bi("בחר הכל", "Select all")}</button>'
+               f'<button type="button" class="link-btn" id="cats-none">{bi("נקה הכל", "Clear all")}</button></span></div>\n    <div class="cat-tree">\n')
+    # a tree: each top category with its subcategories indented under it
+    for k, f in fields.items():
+        if not f.get("parent"):
+            out.append('    <div class="cat-group">\n' + "".join(cat_tree(k, fields)) + "    </div>\n")
+    out.append("    </div>\n  </div>\n</div>\n")
 
     out.append('<ul class="grid" id="grid">\n')
     order = list(fields)
