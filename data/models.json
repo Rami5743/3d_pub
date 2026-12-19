@@ -1892,7 +1892,7 @@
     },
     {
      "key": "surface",
-     "src": "../regenerated/qubic/surface_only.stl",
+     "src": "../sources/qubic_eq/qubic_eq_3d_no_ax.wrl",
      "name": {
       "he": "המשטח בלבד",
       "en": "The surface only"
