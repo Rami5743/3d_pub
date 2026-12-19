@@ -149,6 +149,12 @@ def downloads_of(m):
     return out
 
 
+def fixed_path(src_dir, src):
+    """Where tools/fix_downloads.py puts a repaired copy of an STL download."""
+    rel = (src_dir / src).resolve().relative_to(src_dir.resolve().parent)
+    return src_dir.resolve().parent / "regenerated" / "fixed" / rel
+
+
 def make_downloads(models, src_dir):
     for m in models:
         d = ROOT / "files" / m["id"] / "download"
@@ -157,6 +163,8 @@ def make_downloads(models, src_dir):
         d.mkdir(parents=True)
         for fname, src, _, _ in downloads_of(m):
             s = src_dir / src
+            if fixed_path(src_dir, src).exists():   # a repaired copy: a closed solid
+                s = fixed_path(src_dir, src)
             if s.suffix.lower() == ".stl":
                 stl_to_binary(s, d / fname)
             else:
@@ -271,7 +279,10 @@ def model_page(m, fields):
     # downloads
     out.append(f'<section class="downloads"><h2>{bi("הורדת קבצים", "Download files")}</h2>\n')
     if "options" in m:
-        out.append(f'<p class="note">{bi("הקבצים של הבחירה הנוכחית. קבצי <span translate=\"no\">STL</span> מתאימים להדפסה בתלת־ממד. קבצי <span translate=\"no\">3MF</span> שומרים גם את הצבעים.", "The files of the current choice. STL files are ready for 3D printing. 3MF files also keep the colors.")}</p>\n<ul>\n')
+        has3mf = any(Path(x[1]).suffix.lower() == ".3mf" for x in downloads_of(m))
+        tail_he = " קבצי <span translate=\"no\">3MF</span> שומרים גם את הצבעים." if has3mf else ""
+        tail_en = " 3MF files also keep the colors." if has3mf else ""
+        out.append(f'<p class="note">{bi("הקבצים של הבחירה הנוכחית. קבצי <span translate=\"no\">STL</span> מתאימים להדפסה בתלת־ממד." + tail_he, "The files of the current choice. STL files are ready for 3D printing." + tail_en)}</p>\n<ul>\n')
     else:
         out.append(f'<p class="note">{bi("קבצי <span translate=\"no\">STL</span> מתאימים להדפסה בתלת־ממד. קבצי <span translate=\"no\">VRML</span> שומרים גם את הצבעים.", "STL files are ready for 3D printing. VRML files also keep the colors.")}</p>\n<ul>\n')
     users = {}

@@ -129,11 +129,13 @@
   <p class="hint js-only"><span data-l="he">גררו כדי לסובב, גללו או צבטו כדי להתקרב.</span><span data-l="en" lang="en-US">Drag to rotate; scroll or pinch to zoom.</span></p>
 </section>
 <section class="panel js-only">
-<div class="group" role="group" aria-labelledby="vl"><h2 id="vl"><span data-l="he">גרסה</span><span data-l="en" lang="en-US">Version</span></h2><div class="choices">
-  <button type="button" class="choice" data-version="skeleton-1" aria-pressed="false"><span data-l="he">חלוקה ראשונה, מקצועות</span><span data-l="en" lang="en-US">First subdivision, edges</span></button>
-  <button type="button" class="choice" data-version="skeleton-2" aria-pressed="false"><span data-l="he">חלוקה שנייה, מקצועות</span><span data-l="en" lang="en-US">Second subdivision, edges</span></button>
-  <button type="button" class="choice" data-version="solid-1" aria-pressed="false"><span data-l="he">חלוקה ראשונה, משולשים</span><span data-l="en" lang="en-US">First subdivision, triangles</span></button>
-  <button type="button" class="choice" data-version="solid-2" aria-pressed="false"><span data-l="he">חלוקה שנייה, משולשים</span><span data-l="en" lang="en-US">Second subdivision, triangles</span></button>
+<div class="group" role="group" aria-labelledby="ol-level"><h2 id="ol-level"><span data-l="he">חלוקה</span><span data-l="en" lang="en-US">Subdivision</span></h2><div class="choices">
+  <button type="button" class="choice" data-opt="level" data-val="1" aria-pressed="false"><span data-l="he">חלוקה ראשונה</span><span data-l="en" lang="en-US">First subdivision</span></button>
+  <button type="button" class="choice" data-opt="level" data-val="2" aria-pressed="false"><span data-l="he">חלוקה שנייה</span><span data-l="en" lang="en-US">Second subdivision</span></button>
+</div></div>
+<div class="group" role="group" aria-labelledby="ol-kind"><h2 id="ol-kind"><span data-l="he">מה מודפס</span><span data-l="en" lang="en-US">What is printed</span></h2><div class="choices">
+  <button type="button" class="choice" data-opt="kind" data-val="skeleton" aria-pressed="false"><span data-l="he">מקצועות</span><span data-l="en" lang="en-US">Edges</span></button>
+  <button type="button" class="choice" data-opt="kind" data-val="solid" aria-pressed="false"><span data-l="he">משולשים</span><span data-l="en" lang="en-US">Triangles</span></button>
 </div></div>
 <div class="group" role="group" aria-labelledby="cl"><h2 id="cl"><span data-l="he">צבע</span><span data-l="en" lang="en-US">Color</span></h2><div class="swatches">
   <button type="button" class="swatch" data-color="#d9a441" aria-pressed="false"><span class="chip" style="background:#d9a441"></span><span class="sr"><span data-l="he">זהב</span><span data-l="en" lang="en-US">Gold</span></span></button>
@@ -147,12 +149,12 @@
 </div></div>
 </section>
 <section class="downloads"><h2><span data-l="he">הורדת קבצים</span><span data-l="en" lang="en-US">Download files</span></h2>
-<p class="note"><span data-l="he">קבצי <span translate="no">STL</span> מתאימים להדפסה בתלת־ממד. קבצי <span translate="no">VRML</span> שומרים גם את הצבעים.</span><span data-l="en" lang="en-US">STL files are ready for 3D printing. VRML files also keep the colors.</span></p>
+<p class="note"><span data-l="he">הקבצים של הבחירה הנוכחית. קבצי <span translate="no">STL</span> מתאימים להדפסה בתלת־ממד.</span><span data-l="en" lang="en-US">The files of the current choice. STL files are ready for 3D printing.</span></p>
 <ul>
-  <li><a href="../../files/barycentric-subdivision/download/barycentric-subdivision-skeleton-1.stl" download><span class="name"><span data-l="he">חלוקה ראשונה, מקצועות</span><span data-l="en" lang="en-US">First subdivision, edges</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">150 ק״ב</span><span data-l="en" lang="en-US">150 KB</span></span></a></li>
-  <li><a href="../../files/barycentric-subdivision/download/barycentric-subdivision-skeleton-2.stl" download><span class="name"><span data-l="he">חלוקה שנייה, מקצועות</span><span data-l="en" lang="en-US">Second subdivision, edges</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">2.9 מ״ב</span><span data-l="en" lang="en-US">2.9 MB</span></span></a></li>
-  <li><a href="../../files/barycentric-subdivision/download/barycentric-subdivision-solid-1.stl" download><span class="name"><span data-l="he">חלוקה ראשונה, משולשים</span><span data-l="en" lang="en-US">First subdivision, triangles</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">44 ק״ב</span><span data-l="en" lang="en-US">44 KB</span></span></a></li>
-  <li><a href="../../files/barycentric-subdivision/download/barycentric-subdivision-solid-2.stl" download><span class="name"><span data-l="he">חלוקה שנייה, משולשים</span><span data-l="en" lang="en-US">Second subdivision, triangles</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">347 ק״ב</span><span data-l="en" lang="en-US">347 KB</span></span></a></li>
+  <li data-versions="skeleton-1"><a href="../../files/barycentric-subdivision/download/bari_skal_1.stl" download><span class="name"><span data-l="he">חלוקה ראשונה, מקצועות</span><span data-l="en" lang="en-US">First subdivision, Edges</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">136 ק״ב</span><span data-l="en" lang="en-US">136 KB</span></span></a></li>
+  <li data-versions="skeleton-2"><a href="../../files/barycentric-subdivision/download/bari_skal_2.stl" download><span class="name"><span data-l="he">חלוקה שנייה, מקצועות</span><span data-l="en" lang="en-US">Second subdivision, Edges</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">1.9 מ״ב</span><span data-l="en" lang="en-US">1.9 MB</span></span></a></li>
+  <li data-versions="solid-1"><a href="../../files/barycentric-subdivision/download/bari_1.stl" download><span class="name"><span data-l="he">חלוקה ראשונה, משולשים</span><span data-l="en" lang="en-US">First subdivision, Triangles</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">42 ק״ב</span><span data-l="en" lang="en-US">42 KB</span></span></a></li>
+  <li data-versions="solid-2"><a href="../../files/barycentric-subdivision/download/bari_2.stl" download><span class="name"><span data-l="he">חלוקה שנייה, משולשים</span><span data-l="en" lang="en-US">Second subdivision, Triangles</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">341 ק״ב</span><span data-l="en" lang="en-US">341 KB</span></span></a></li>
 </ul></section>
 <article class="text">
 <div data-l="he">
@@ -179,7 +181,7 @@
 <p class="meta cats-bottom"><span data-l="he">קטגוריות:</span><span data-l="en" lang="en-US">Categories:</span> <a class="cat-link" href="../../?cat=topology" data-href-en="../../?cat=topology&amp;lang=en"><span data-l="he">טופולוגיה אלגברית</span><span data-l="en" lang="en-US">Algebraic topology</span></a> · <a class="cat-link" href="../../?cat=geometry" data-href-en="../../?cat=geometry&amp;lang=en"><span data-l="he">גאומטריה קלאסית</span><span data-l="en" lang="en-US">Classical geometry</span></a></p>
 <p class="back-bottom"><a class="back" href="../../" data-href-en="../../?lang=en"><span class="arrow" aria-hidden="true">←</span><span data-l="he">חזרה למודלים</span><span data-l="en" lang="en-US">Back to the models</span></a></p>
 </main>
-<script type="application/json" id="model-data">{"versions": [{"key": "skeleton-1", "glb": "../../files/barycentric-subdivision/skeleton-1.glb", "colored": false, "flip": false}, {"key": "skeleton-2", "glb": "../../files/barycentric-subdivision/skeleton-2.glb", "colored": false, "flip": false}, {"key": "solid-1", "glb": "../../files/barycentric-subdivision/solid-1.glb", "colored": false, "flip": false}, {"key": "solid-2", "glb": "../../files/barycentric-subdivision/solid-2.glb", "colored": false, "flip": false}], "default": "skeleton-1", "color": "#8e6bbf", "view": {}}</script>
+<script type="application/json" id="model-data">{"versions": [{"key": "skeleton-1", "glb": "../../files/barycentric-subdivision/skeleton-1.glb", "colored": false, "flip": false, "opts": {"level": "1", "kind": "skeleton"}}, {"key": "skeleton-2", "glb": "../../files/barycentric-subdivision/skeleton-2.glb", "colored": false, "flip": false, "opts": {"level": "2", "kind": "skeleton"}}, {"key": "solid-1", "glb": "../../files/barycentric-subdivision/solid-1.glb", "colored": false, "flip": false, "opts": {"level": "1", "kind": "solid"}}, {"key": "solid-2", "glb": "../../files/barycentric-subdivision/solid-2.glb", "colored": false, "flip": false, "opts": {"level": "2", "kind": "solid"}}], "default": "skeleton-1", "color": "#8e6bbf", "view": {}, "options": ["level", "kind"]}</script>
 <script type="module" src="../../assets/model.js"></script>
 </body>
 </html>

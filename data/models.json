@@ -118,54 +118,166 @@
    },
    "versions": [
     {
-     "key": "smooth",
-     "src": "mobius_shell/mobius_shell.stl",
-     "name": {
-      "he": "חלקה",
-      "en": "Smooth"
-     },
-     "flip": true
-    },
-    {
-     "key": "smooth-base",
-     "src": "mobius_shell/mobius_shell_with_flat_base.stl",
-     "name": {
-      "he": "חלקה, עם בסיס שטוח",
-      "en": "Smooth, with a flat base"
-     },
-     "flip": true
-    },
-    {
      "key": "grid",
      "src": "mobius_shell/mobius_shell_with_greed_lines.stl",
-     "name": {
-      "he": "עם קווי רשת",
-      "en": "With grid lines"
+     "flip": true,
+     "opts": {
+      "surface": "grid",
+      "base": "nobase"
      },
-     "flip": true
+     "name": {
+      "he": "עם קווי רשת, בלי בסיס שטוח",
+      "en": "With grid lines, Without a flat base"
+     },
+     "files": [
+      {
+       "src": "mobius_shell/mobius_shell_with_greed_lines.stl",
+       "name": {
+        "he": "הטבעת",
+        "en": "The band"
+       }
+      },
+      {
+       "src": "mobius_shell/base.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
     },
     {
      "key": "grid-base",
      "src": "mobius_shell/mobius_shell_with_greed_lines_and_flat_base.stl",
-     "name": {
-      "he": "עם קווי רשת ובסיס שטוח",
-      "en": "With grid lines and a flat base"
+     "flip": true,
+     "opts": {
+      "surface": "grid",
+      "base": "base"
      },
-     "flip": true
+     "name": {
+      "he": "עם קווי רשת, עם בסיס שטוח",
+      "en": "With grid lines, With a flat base"
+     },
+     "files": [
+      {
+       "src": "mobius_shell/mobius_shell_with_greed_lines_and_flat_base.stl",
+       "name": {
+        "he": "הטבעת",
+        "en": "The band"
+       }
+      },
+      {
+       "src": "mobius_shell/base.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
     },
     {
-     "key": "stand",
-     "src": "mobius_shell/base.stl",
+     "key": "smooth",
+     "src": "mobius_shell/mobius_shell.stl",
+     "flip": true,
+     "opts": {
+      "surface": "smooth",
+      "base": "nobase"
+     },
      "name": {
-      "he": "מעמד",
-      "en": "Stand"
-     }
+      "he": "חלקה, בלי בסיס שטוח",
+      "en": "Smooth, Without a flat base"
+     },
+     "files": [
+      {
+       "src": "mobius_shell/mobius_shell.stl",
+       "name": {
+        "he": "הטבעת",
+        "en": "The band"
+       }
+      },
+      {
+       "src": "mobius_shell/base.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "smooth-base",
+     "src": "mobius_shell/mobius_shell_with_flat_base.stl",
+     "flip": true,
+     "opts": {
+      "surface": "smooth",
+      "base": "base"
+     },
+     "name": {
+      "he": "חלקה, עם בסיס שטוח",
+      "en": "Smooth, With a flat base"
+     },
+     "files": [
+      {
+       "src": "mobius_shell/mobius_shell_with_flat_base.stl",
+       "name": {
+        "he": "הטבעת",
+        "en": "The band"
+       }
+      },
+      {
+       "src": "mobius_shell/base.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
     }
    ],
    "see_also": [
     "boy-surface",
     "hopf-fibration",
     "moore-space"
+   ],
+   "options": [
+    {
+     "id": "surface",
+     "name": {
+      "he": "פני הטבעת",
+      "en": "Surface"
+     },
+     "values": [
+      {
+       "v": "grid",
+       "he": "עם קווי רשת",
+       "en": "With grid lines"
+      },
+      {
+       "v": "smooth",
+       "he": "חלקה",
+       "en": "Smooth"
+      }
+     ]
+    },
+    {
+     "id": "base",
+     "name": {
+      "he": "בסיס",
+      "en": "Base"
+     },
+     "values": [
+      {
+       "v": "nobase",
+       "he": "בלי בסיס שטוח",
+       "en": "Without a flat base"
+      },
+      {
+       "v": "base",
+       "he": "עם בסיס שטוח",
+       "en": "With a flat base"
+      }
+     ]
+    }
    ]
   },
   {
@@ -334,38 +446,130 @@
     {
      "key": "skeleton-1",
      "src": "baricentric_subdivisions/bari_skal_1.stl",
+     "opts": {
+      "level": "1",
+      "kind": "skeleton"
+     },
      "name": {
       "he": "חלוקה ראשונה, מקצועות",
-      "en": "First subdivision, edges"
-     }
+      "en": "First subdivision, Edges"
+     },
+     "files": [
+      {
+       "src": "baricentric_subdivisions/bari_skal_1.stl",
+       "name": {
+        "he": "חלוקה ראשונה, מקצועות",
+        "en": "First subdivision, Edges"
+       }
+      }
+     ]
     },
     {
      "key": "skeleton-2",
      "src": "baricentric_subdivisions/bari_skal_2.stl",
+     "opts": {
+      "level": "2",
+      "kind": "skeleton"
+     },
      "name": {
       "he": "חלוקה שנייה, מקצועות",
-      "en": "Second subdivision, edges"
-     }
+      "en": "Second subdivision, Edges"
+     },
+     "files": [
+      {
+       "src": "baricentric_subdivisions/bari_skal_2.stl",
+       "name": {
+        "he": "חלוקה שנייה, מקצועות",
+        "en": "Second subdivision, Edges"
+       }
+      }
+     ]
     },
     {
      "key": "solid-1",
      "src": "baricentric_subdivisions/bari_1.stl",
+     "opts": {
+      "level": "1",
+      "kind": "solid"
+     },
      "name": {
       "he": "חלוקה ראשונה, משולשים",
-      "en": "First subdivision, triangles"
-     }
+      "en": "First subdivision, Triangles"
+     },
+     "files": [
+      {
+       "src": "baricentric_subdivisions/bari_1.stl",
+       "name": {
+        "he": "חלוקה ראשונה, משולשים",
+        "en": "First subdivision, Triangles"
+       }
+      }
+     ]
     },
     {
      "key": "solid-2",
      "src": "baricentric_subdivisions/bari_2.stl",
+     "opts": {
+      "level": "2",
+      "kind": "solid"
+     },
      "name": {
       "he": "חלוקה שנייה, משולשים",
-      "en": "Second subdivision, triangles"
-     }
+      "en": "Second subdivision, Triangles"
+     },
+     "files": [
+      {
+       "src": "baricentric_subdivisions/bari_2.stl",
+       "name": {
+        "he": "חלוקה שנייה, משולשים",
+        "en": "Second subdivision, Triangles"
+       }
+      }
+     ]
     }
    ],
    "see_also": [
     "prism-pyramids"
+   ],
+   "options": [
+    {
+     "id": "level",
+     "name": {
+      "he": "חלוקה",
+      "en": "Subdivision"
+     },
+     "values": [
+      {
+       "v": "1",
+       "he": "חלוקה ראשונה",
+       "en": "First subdivision"
+      },
+      {
+       "v": "2",
+       "he": "חלוקה שנייה",
+       "en": "Second subdivision"
+      }
+     ]
+    },
+    {
+     "id": "kind",
+     "name": {
+      "he": "מה מודפס",
+      "en": "What is printed"
+     },
+     "values": [
+      {
+       "v": "skeleton",
+       "he": "מקצועות",
+       "en": "Edges"
+      },
+      {
+       "v": "solid",
+       "he": "משולשים",
+       "en": "Triangles"
+      }
+     ]
+    }
    ]
   },
   {
@@ -1878,92 +2082,647 @@
     "en": "The zero set of the discriminant of a cubic polynomial"
    },
    "thumb": {
-    "version": "colored"
+    "version": "surface-grid-noaxes-thin"
    },
    "versions": [
     {
-     "key": "colored",
-     "src": "../sources/qubic_eq/qubic_eq_3d_bord_no_ax.wrl",
-     "name": {
-      "he": "צבעונית",
-      "en": "In color"
+     "key": "surface-grid-noaxes-thin",
+     "glb": true,
+     "opts": {
+      "shape": "surface",
+      "grid": "grid",
+      "axes": "noaxes",
+      "cusp": "thin"
      },
-     "glbfix": [
-      [
-       "floor",
-       "0",
-       "0",
-       "1"
-      ]
+     "name": {
+      "he": "המשטח בלבד, עם קווי רשת, בלי צירים, דק",
+      "en": "The surface only, With grid lines, Without axes, Thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-surface-grid-noaxes-thin.stl",
+       "name": {
+        "he": "המשטח בלבד, עם קווי רשת, בלי צירים, דק",
+        "en": "The surface only, With grid lines, Without axes, Thin"
+       }
+      }
      ]
     },
     {
-     "key": "surface",
-     "src": "../sources/qubic_eq/qubic_eq_3d_no_ax.wrl",
-     "name": {
-      "he": "המשטח בלבד",
-      "en": "The surface only"
+     "key": "surface-grid-noaxes-thick",
+     "glb": true,
+     "opts": {
+      "shape": "surface",
+      "grid": "grid",
+      "axes": "noaxes",
+      "cusp": "thick"
      },
-     "glbfix": [
-      [
-       "floor",
-       "0",
-       "0",
-       "1"
-      ]
+     "name": {
+      "he": "המשטח בלבד, עם קווי רשת, בלי צירים, עבה",
+      "en": "The surface only, With grid lines, Without axes, Thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-surface-grid-noaxes-thick.stl",
+       "name": {
+        "he": "המשטח בלבד, עם קווי רשת, בלי צירים, עבה",
+        "en": "The surface only, With grid lines, Without axes, Thick"
+       }
+      }
      ]
     },
     {
-     "key": "axes",
-     "src": "../sources/qubic_eq/qubic_eq_3d_bord.wrl",
-     "name": {
-      "he": "צבעונית, עם צירים",
-      "en": "In color, with axes"
+     "key": "surface-grid-noaxes-0",
+     "glb": true,
+     "opts": {
+      "shape": "surface",
+      "grid": "grid",
+      "axes": "noaxes",
+      "cusp": "0"
      },
-     "glbfix": [
-      [
-       "floor",
-       "0",
-       "0",
-       "1"
-      ]
+     "name": {
+      "he": "המשטח בלבד, עם קווי רשת, בלי צירים, 0",
+      "en": "The surface only, With grid lines, Without axes, 0"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-surface-grid-noaxes-0.stl",
+       "name": {
+        "he": "המשטח בלבד, עם קווי רשת, בלי צירים, 0",
+        "en": "The surface only, With grid lines, Without axes, 0"
+       }
+      }
      ]
     },
     {
-     "key": "print",
-     "src": "../sources/qubic_eq/qubic_eq_3d_wider_tubs_bord_no_ax_re_ex2_fixed.stl",
-     "name": {
-      "he": "להדפסה",
-      "en": "For printing"
+     "key": "surface-grid-axes-thin",
+     "glb": true,
+     "opts": {
+      "shape": "surface",
+      "grid": "grid",
+      "axes": "axes",
+      "cusp": "thin"
      },
-     "glbfix": [
-      [
-       "floor",
-       "0",
-       "0",
-       "1"
-      ]
+     "name": {
+      "he": "המשטח בלבד, עם קווי רשת, עם צירים, דק",
+      "en": "The surface only, With grid lines, With axes, Thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-surface-grid-axes-thin.stl",
+       "name": {
+        "he": "המשטח בלבד, עם קווי רשת, עם צירים, דק",
+        "en": "The surface only, With grid lines, With axes, Thin"
+       }
+      }
      ]
     },
     {
-     "key": "plain",
-     "src": "../sources/qubic_eq/qubic_eq_3d_wider_tubs_no_greed_bord_no_ax_re_exp_fixed.stl",
-     "name": {
-      "he": "להדפסה, בלי קווי רשת",
-      "en": "For printing, without grid lines"
+     "key": "surface-grid-axes-thick",
+     "glb": true,
+     "opts": {
+      "shape": "surface",
+      "grid": "grid",
+      "axes": "axes",
+      "cusp": "thick"
      },
-     "glbfix": [
-      [
-       "floor",
-       "0",
-       "0",
-       "1"
-      ]
+     "name": {
+      "he": "המשטח בלבד, עם קווי רשת, עם צירים, עבה",
+      "en": "The surface only, With grid lines, With axes, Thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-surface-grid-axes-thick.stl",
+       "name": {
+        "he": "המשטח בלבד, עם קווי רשת, עם צירים, עבה",
+        "en": "The surface only, With grid lines, With axes, Thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "surface-grid-axes-0",
+     "glb": true,
+     "opts": {
+      "shape": "surface",
+      "grid": "grid",
+      "axes": "axes",
+      "cusp": "0"
+     },
+     "name": {
+      "he": "המשטח בלבד, עם קווי רשת, עם צירים, 0",
+      "en": "The surface only, With grid lines, With axes, 0"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-surface-grid-axes-0.stl",
+       "name": {
+        "he": "המשטח בלבד, עם קווי רשת, עם צירים, 0",
+        "en": "The surface only, With grid lines, With axes, 0"
+       }
+      }
+     ]
+    },
+    {
+     "key": "surface-nogrid-noaxes-thin",
+     "glb": true,
+     "opts": {
+      "shape": "surface",
+      "grid": "nogrid",
+      "axes": "noaxes",
+      "cusp": "thin"
+     },
+     "name": {
+      "he": "המשטח בלבד, בלי קווי רשת, בלי צירים, דק",
+      "en": "The surface only, Without grid lines, Without axes, Thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-surface-nogrid-noaxes-thin.stl",
+       "name": {
+        "he": "המשטח בלבד, בלי קווי רשת, בלי צירים, דק",
+        "en": "The surface only, Without grid lines, Without axes, Thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "surface-nogrid-noaxes-thick",
+     "glb": true,
+     "opts": {
+      "shape": "surface",
+      "grid": "nogrid",
+      "axes": "noaxes",
+      "cusp": "thick"
+     },
+     "name": {
+      "he": "המשטח בלבד, בלי קווי רשת, בלי צירים, עבה",
+      "en": "The surface only, Without grid lines, Without axes, Thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-surface-nogrid-noaxes-thick.stl",
+       "name": {
+        "he": "המשטח בלבד, בלי קווי רשת, בלי צירים, עבה",
+        "en": "The surface only, Without grid lines, Without axes, Thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "surface-nogrid-noaxes-0",
+     "glb": true,
+     "opts": {
+      "shape": "surface",
+      "grid": "nogrid",
+      "axes": "noaxes",
+      "cusp": "0"
+     },
+     "name": {
+      "he": "המשטח בלבד, בלי קווי רשת, בלי צירים, 0",
+      "en": "The surface only, Without grid lines, Without axes, 0"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-surface-nogrid-noaxes-0.stl",
+       "name": {
+        "he": "המשטח בלבד, בלי קווי רשת, בלי צירים, 0",
+        "en": "The surface only, Without grid lines, Without axes, 0"
+       }
+      }
+     ]
+    },
+    {
+     "key": "surface-nogrid-axes-thin",
+     "glb": true,
+     "opts": {
+      "shape": "surface",
+      "grid": "nogrid",
+      "axes": "axes",
+      "cusp": "thin"
+     },
+     "name": {
+      "he": "המשטח בלבד, בלי קווי רשת, עם צירים, דק",
+      "en": "The surface only, Without grid lines, With axes, Thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-surface-nogrid-axes-thin.stl",
+       "name": {
+        "he": "המשטח בלבד, בלי קווי רשת, עם צירים, דק",
+        "en": "The surface only, Without grid lines, With axes, Thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "surface-nogrid-axes-thick",
+     "glb": true,
+     "opts": {
+      "shape": "surface",
+      "grid": "nogrid",
+      "axes": "axes",
+      "cusp": "thick"
+     },
+     "name": {
+      "he": "המשטח בלבד, בלי קווי רשת, עם צירים, עבה",
+      "en": "The surface only, Without grid lines, With axes, Thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-surface-nogrid-axes-thick.stl",
+       "name": {
+        "he": "המשטח בלבד, בלי קווי רשת, עם צירים, עבה",
+        "en": "The surface only, Without grid lines, With axes, Thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "surface-nogrid-axes-0",
+     "glb": true,
+     "opts": {
+      "shape": "surface",
+      "grid": "nogrid",
+      "axes": "axes",
+      "cusp": "0"
+     },
+     "name": {
+      "he": "המשטח בלבד, בלי קווי רשת, עם צירים, 0",
+      "en": "The surface only, Without grid lines, With axes, 0"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-surface-nogrid-axes-0.stl",
+       "name": {
+        "he": "המשטח בלבד, בלי קווי רשת, עם צירים, 0",
+        "en": "The surface only, Without grid lines, With axes, 0"
+       }
+      }
+     ]
+    },
+    {
+     "key": "solid-grid-noaxes-thin",
+     "glb": true,
+     "opts": {
+      "shape": "solid",
+      "grid": "grid",
+      "axes": "noaxes",
+      "cusp": "thin"
+     },
+     "name": {
+      "he": "גוף תלת־ממדי, עם קווי רשת, בלי צירים, דק",
+      "en": "A solid, With grid lines, Without axes, Thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-solid-grid-noaxes-thin.stl",
+       "name": {
+        "he": "גוף תלת־ממדי, עם קווי רשת, בלי צירים, דק",
+        "en": "A solid, With grid lines, Without axes, Thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "solid-grid-noaxes-thick",
+     "glb": true,
+     "opts": {
+      "shape": "solid",
+      "grid": "grid",
+      "axes": "noaxes",
+      "cusp": "thick"
+     },
+     "name": {
+      "he": "גוף תלת־ממדי, עם קווי רשת, בלי צירים, עבה",
+      "en": "A solid, With grid lines, Without axes, Thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-solid-grid-noaxes-thick.stl",
+       "name": {
+        "he": "גוף תלת־ממדי, עם קווי רשת, בלי צירים, עבה",
+        "en": "A solid, With grid lines, Without axes, Thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "solid-grid-noaxes-0",
+     "glb": true,
+     "opts": {
+      "shape": "solid",
+      "grid": "grid",
+      "axes": "noaxes",
+      "cusp": "0"
+     },
+     "name": {
+      "he": "גוף תלת־ממדי, עם קווי רשת, בלי צירים, 0",
+      "en": "A solid, With grid lines, Without axes, 0"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-solid-grid-noaxes-0.stl",
+       "name": {
+        "he": "גוף תלת־ממדי, עם קווי רשת, בלי צירים, 0",
+        "en": "A solid, With grid lines, Without axes, 0"
+       }
+      }
+     ]
+    },
+    {
+     "key": "solid-grid-axes-thin",
+     "glb": true,
+     "opts": {
+      "shape": "solid",
+      "grid": "grid",
+      "axes": "axes",
+      "cusp": "thin"
+     },
+     "name": {
+      "he": "גוף תלת־ממדי, עם קווי רשת, עם צירים, דק",
+      "en": "A solid, With grid lines, With axes, Thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-solid-grid-axes-thin.stl",
+       "name": {
+        "he": "גוף תלת־ממדי, עם קווי רשת, עם צירים, דק",
+        "en": "A solid, With grid lines, With axes, Thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "solid-grid-axes-thick",
+     "glb": true,
+     "opts": {
+      "shape": "solid",
+      "grid": "grid",
+      "axes": "axes",
+      "cusp": "thick"
+     },
+     "name": {
+      "he": "גוף תלת־ממדי, עם קווי רשת, עם צירים, עבה",
+      "en": "A solid, With grid lines, With axes, Thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-solid-grid-axes-thick.stl",
+       "name": {
+        "he": "גוף תלת־ממדי, עם קווי רשת, עם צירים, עבה",
+        "en": "A solid, With grid lines, With axes, Thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "solid-grid-axes-0",
+     "glb": true,
+     "opts": {
+      "shape": "solid",
+      "grid": "grid",
+      "axes": "axes",
+      "cusp": "0"
+     },
+     "name": {
+      "he": "גוף תלת־ממדי, עם קווי רשת, עם צירים, 0",
+      "en": "A solid, With grid lines, With axes, 0"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-solid-grid-axes-0.stl",
+       "name": {
+        "he": "גוף תלת־ממדי, עם קווי רשת, עם צירים, 0",
+        "en": "A solid, With grid lines, With axes, 0"
+       }
+      }
+     ]
+    },
+    {
+     "key": "solid-nogrid-noaxes-thin",
+     "glb": true,
+     "opts": {
+      "shape": "solid",
+      "grid": "nogrid",
+      "axes": "noaxes",
+      "cusp": "thin"
+     },
+     "name": {
+      "he": "גוף תלת־ממדי, בלי קווי רשת, בלי צירים, דק",
+      "en": "A solid, Without grid lines, Without axes, Thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-solid-nogrid-noaxes-thin.stl",
+       "name": {
+        "he": "גוף תלת־ממדי, בלי קווי רשת, בלי צירים, דק",
+        "en": "A solid, Without grid lines, Without axes, Thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "solid-nogrid-noaxes-thick",
+     "glb": true,
+     "opts": {
+      "shape": "solid",
+      "grid": "nogrid",
+      "axes": "noaxes",
+      "cusp": "thick"
+     },
+     "name": {
+      "he": "גוף תלת־ממדי, בלי קווי רשת, בלי צירים, עבה",
+      "en": "A solid, Without grid lines, Without axes, Thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-solid-nogrid-noaxes-thick.stl",
+       "name": {
+        "he": "גוף תלת־ממדי, בלי קווי רשת, בלי צירים, עבה",
+        "en": "A solid, Without grid lines, Without axes, Thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "solid-nogrid-noaxes-0",
+     "glb": true,
+     "opts": {
+      "shape": "solid",
+      "grid": "nogrid",
+      "axes": "noaxes",
+      "cusp": "0"
+     },
+     "name": {
+      "he": "גוף תלת־ממדי, בלי קווי רשת, בלי צירים, 0",
+      "en": "A solid, Without grid lines, Without axes, 0"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-solid-nogrid-noaxes-0.stl",
+       "name": {
+        "he": "גוף תלת־ממדי, בלי קווי רשת, בלי צירים, 0",
+        "en": "A solid, Without grid lines, Without axes, 0"
+       }
+      }
+     ]
+    },
+    {
+     "key": "solid-nogrid-axes-thin",
+     "glb": true,
+     "opts": {
+      "shape": "solid",
+      "grid": "nogrid",
+      "axes": "axes",
+      "cusp": "thin"
+     },
+     "name": {
+      "he": "גוף תלת־ממדי, בלי קווי רשת, עם צירים, דק",
+      "en": "A solid, Without grid lines, With axes, Thin"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-solid-nogrid-axes-thin.stl",
+       "name": {
+        "he": "גוף תלת־ממדי, בלי קווי רשת, עם צירים, דק",
+        "en": "A solid, Without grid lines, With axes, Thin"
+       }
+      }
+     ]
+    },
+    {
+     "key": "solid-nogrid-axes-thick",
+     "glb": true,
+     "opts": {
+      "shape": "solid",
+      "grid": "nogrid",
+      "axes": "axes",
+      "cusp": "thick"
+     },
+     "name": {
+      "he": "גוף תלת־ממדי, בלי קווי רשת, עם צירים, עבה",
+      "en": "A solid, Without grid lines, With axes, Thick"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-solid-nogrid-axes-thick.stl",
+       "name": {
+        "he": "גוף תלת־ממדי, בלי קווי רשת, עם צירים, עבה",
+        "en": "A solid, Without grid lines, With axes, Thick"
+       }
+      }
+     ]
+    },
+    {
+     "key": "solid-nogrid-axes-0",
+     "glb": true,
+     "opts": {
+      "shape": "solid",
+      "grid": "nogrid",
+      "axes": "axes",
+      "cusp": "0"
+     },
+     "name": {
+      "he": "גוף תלת־ממדי, בלי קווי רשת, עם צירים, 0",
+      "en": "A solid, Without grid lines, With axes, 0"
+     },
+     "files": [
+      {
+       "src": "../regenerated/qubic/stl/discriminant-solid-nogrid-axes-0.stl",
+       "name": {
+        "he": "גוף תלת־ממדי, בלי קווי רשת, עם צירים, 0",
+        "en": "A solid, Without grid lines, With axes, 0"
+       }
+      }
      ]
     }
    ],
    "see_also": [
     "sl2-orbits"
+   ],
+   "options": [
+    {
+     "id": "shape",
+     "name": {
+      "he": "צורה",
+      "en": "Shape"
+     },
+     "values": [
+      {
+       "v": "surface",
+       "he": "המשטח בלבד",
+       "en": "The surface only"
+      },
+      {
+       "v": "solid",
+       "he": "גוף תלת־ממדי",
+       "en": "A solid"
+      }
+     ]
+    },
+    {
+     "id": "grid",
+     "name": {
+      "he": "קווי רשת",
+      "en": "Grid lines"
+     },
+     "values": [
+      {
+       "v": "grid",
+       "he": "עם קווי רשת",
+       "en": "With grid lines"
+      },
+      {
+       "v": "nogrid",
+       "he": "בלי קווי רשת",
+       "en": "Without grid lines"
+      }
+     ]
+    },
+    {
+     "id": "axes",
+     "name": {
+      "he": "צירים",
+      "en": "Axes"
+     },
+     "values": [
+      {
+       "v": "noaxes",
+       "he": "בלי צירים",
+       "en": "Without axes"
+      },
+      {
+       "v": "axes",
+       "he": "עם צירים",
+       "en": "With axes"
+      }
+     ]
+    },
+    {
+     "id": "cusp",
+     "name": {
+      "he": "עובי קו השורש המשולש",
+      "en": "Thickness of the triple-root line"
+     },
+     "values": [
+      {
+       "v": "thin",
+       "he": "דק",
+       "en": "Thin"
+      },
+      {
+       "v": "thick",
+       "he": "עבה",
+       "en": "Thick"
+      },
+      {
+       "v": "0",
+       "he": "0",
+       "en": "0"
+      }
+     ]
+    }
    ]
   },
   {
