@@ -2140,21 +2140,121 @@
     "en": "The adjoint orbits of SL₂(ℝ)"
    },
    "thumb": {
-    "el": 10
+    "version": "standard-clean"
    },
    "versions": [
     {
-     "key": "main",
-     "src": "sl2_orbits/sl2_orbits.wrl",
+     "key": "standard-clean",
+     "glb": true,
+     "opts": {
+      "basis": "standard",
+      "kind": "clean"
+     },
      "name": {
-      "he": "המסלולים",
-      "en": "The orbits"
-     }
+      "he": "בסיס סטנדרטי, בלי המוטות המחברים",
+      "en": "Standard basis, Without the connecting rods"
+     },
+     "files": []
+    },
+    {
+     "key": "standard-print",
+     "glb": true,
+     "opts": {
+      "basis": "standard",
+      "kind": "print"
+     },
+     "name": {
+      "he": "בסיס סטנדרטי, להדפסה, עם המוטות המחברים",
+      "en": "Standard basis, For printing, with the connecting rods"
+     },
+     "files": [
+      {
+       "src": "sl2_orbits/sl2_orbits.wrl",
+       "name": {
+        "he": "המודל להדפסה, בבסיס הסטנדרטי (VRML, עם צבעים)",
+        "en": "The model for printing, standard basis (VRML, with colors)"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ehf-clean",
+     "glb": true,
+     "opts": {
+      "basis": "ehf",
+      "kind": "clean"
+     },
+     "name": {
+      "he": "בסיס E, H, F, בלי המוטות המחברים",
+      "en": "Basis E, H, F, Without the connecting rods"
+     },
+     "files": []
+    },
+    {
+     "key": "ehf-print",
+     "glb": true,
+     "opts": {
+      "basis": "ehf",
+      "kind": "print"
+     },
+     "name": {
+      "he": "בסיס E, H, F, להדפסה, עם המוטות המחברים",
+      "en": "Basis E, H, F, For printing, with the connecting rods"
+     },
+     "files": [
+      {
+       "src": "../regenerated/sl2/sl2_orbits_ehf.stl",
+       "name": {
+        "he": "המודל להדפסה, בבסיס E, H, F",
+        "en": "The model for printing, basis E, H, F"
+       }
+      }
+     ]
     }
    ],
    "see_also": [
     "conic-sections",
     "cubic-discriminant"
+   ],
+   "options": [
+    {
+     "id": "basis",
+     "name": {
+      "he": "בסיס",
+      "en": "Basis"
+     },
+     "values": [
+      {
+       "v": "standard",
+       "he": "בסיס סטנדרטי",
+       "en": "Standard basis"
+      },
+      {
+       "v": "ehf",
+       "he": "בסיס E, H, F",
+       "en": "Basis E, H, F"
+      }
+     ]
+    },
+    {
+     "id": "kind",
+     "name": {
+      "he": "גרסה",
+      "en": "Version"
+     },
+     "values": [
+      {
+       "v": "clean",
+       "he": "בלי המוטות המחברים",
+       "en": "Without the connecting rods"
+      },
+      {
+       "v": "print",
+       "he": "להדפסה, עם המוטות המחברים",
+       "en": "For printing, with the connecting rods"
+      }
+     ]
+    }
    ]
   }
  ]

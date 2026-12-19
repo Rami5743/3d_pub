@@ -129,6 +129,14 @@
   <p class="hint js-only"><span data-l="he">גררו כדי לסובב, גללו או צבטו כדי להתקרב.</span><span data-l="en" lang="en-US">Drag to rotate; scroll or pinch to zoom.</span></p>
 </section>
 <section class="panel js-only">
+<div class="group" role="group" aria-labelledby="ol-basis"><h2 id="ol-basis"><span data-l="he">בסיס</span><span data-l="en" lang="en-US">Basis</span></h2><div class="choices">
+  <button type="button" class="choice" data-opt="basis" data-val="standard" aria-pressed="false"><span data-l="he">בסיס סטנדרטי</span><span data-l="en" lang="en-US">Standard basis</span></button>
+  <button type="button" class="choice" data-opt="basis" data-val="ehf" aria-pressed="false"><span data-l="he">בסיס <span translate="no">E</span>, <span translate="no">H</span>, <span translate="no">F</span></span><span data-l="en" lang="en-US">Basis E, H, F</span></button>
+</div></div>
+<div class="group" role="group" aria-labelledby="ol-kind"><h2 id="ol-kind"><span data-l="he">גרסה</span><span data-l="en" lang="en-US">Version</span></h2><div class="choices">
+  <button type="button" class="choice" data-opt="kind" data-val="clean" aria-pressed="false"><span data-l="he">בלי המוטות המחברים</span><span data-l="en" lang="en-US">Without the connecting rods</span></button>
+  <button type="button" class="choice" data-opt="kind" data-val="print" aria-pressed="false"><span data-l="he">להדפסה, עם המוטות המחברים</span><span data-l="en" lang="en-US">For printing, with the connecting rods</span></button>
+</div></div>
 <div class="group" role="group" aria-labelledby="cl"><h2 id="cl"><span data-l="he">צבע</span><span data-l="en" lang="en-US">Color</span></h2><div class="swatches">
   <button type="button" class="swatch original" data-color="original" aria-pressed="false"><span class="chip"></span><span data-l="he">הצבעים של המודל</span><span data-l="en" lang="en-US">Model colors</span></button>
   <button type="button" class="swatch" data-color="#d9a441" aria-pressed="false"><span class="chip" style="background:#d9a441"></span><span class="sr"><span data-l="he">זהב</span><span data-l="en" lang="en-US">Gold</span></span></button>
@@ -142,17 +150,20 @@
 </div></div>
 </section>
 <section class="downloads"><h2><span data-l="he">הורדת קבצים</span><span data-l="en" lang="en-US">Download files</span></h2>
-<p class="note"><span data-l="he">קבצי <span translate="no">STL</span> מתאימים להדפסה בתלת־ממד. קבצי <span translate="no">VRML</span> שומרים גם את הצבעים.</span><span data-l="en" lang="en-US">STL files are ready for 3D printing. VRML files also keep the colors.</span></p>
+<p class="note"><span data-l="he">הקבצים של הבחירה הנוכחית. קבצי <span translate="no">STL</span> מתאימים להדפסה בתלת־ממד. קבצי <span translate="no">3MF</span> שומרים גם את הצבעים.</span><span data-l="en" lang="en-US">The files of the current choice. STL files are ready for 3D printing. 3MF files also keep the colors.</span></p>
 <ul>
-  <li><a href="../../files/sl2-orbits/download/sl2-orbits-main.wrl" download><span class="name"><span data-l="he">המסלולים</span><span data-l="en" lang="en-US">The orbits</span></span><span class="fmt" translate="no">VRML</span><span class="size"><span data-l="he">7.3 מ״ב</span><span data-l="en" lang="en-US">7.3 MB</span></span></a></li>
+  <li data-versions="standard-print"><a href="../../files/sl2-orbits/download/sl2_orbits.wrl" download><span class="name"><span data-l="he">המודל להדפסה, בבסיס הסטנדרטי (<span translate="no">VRML</span>, עם צבעים)</span><span data-l="en" lang="en-US">The model for printing, standard basis (VRML, with colors)</span></span><span class="fmt" translate="no">VRML</span><span class="size"><span data-l="he">7.3 מ״ב</span><span data-l="en" lang="en-US">7.3 MB</span></span></a></li>
+  <li data-versions="ehf-print"><a href="../../files/sl2-orbits/download/sl2_orbits_ehf.stl" download><span class="name"><span data-l="he">המודל להדפסה, בבסיס <span translate="no">E</span>, <span translate="no">H</span>, <span translate="no">F</span></span><span data-l="en" lang="en-US">The model for printing, basis E, H, F</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">6.2 מ״ב</span><span data-l="en" lang="en-US">6.2 MB</span></span></a></li>
 </ul></section>
 <article class="text">
 <div data-l="he">
 <h2>על המודל</h2>
 <p>המרחב של מטריצות ממשיות <span class="m" translate="no">2×2</span> שהעקבה שלהן אפס הוא תלת־ממדי. המודל מציג בו כמה מסלולים של פעולת ההצמדה <span class="m" translate="no">X ↦ gXg⁻¹</span>, כש־<span class="m" translate="no">g</span> עובר על החבורה <span class="m" translate="no">SL₂(ℝ)</span>. ההיפרבולואיד הדו־יריעתי כחול, ההיפרבולואיד החד־יריעתי אדום, הקונוס ירוק, והראשית שחורה. חלק מהמשטחים חתוכים, כדי שאפשר יהיה לראות את מה שבפנים.</p>
+<p>אפשר לבחור בסיס. בבסיס הסטנדרטי הצירים הם <span class="m" translate="no">x, y, z</span> שבהמשך, והמשטחים הם משטחי סיבוב סביב הציר האנכי. בבסיס <span class="m" translate="no">E, H, F</span> כותבים <span class="m" translate="no">X = aE + bH + cF</span>, והצירים הם <span class="m" translate="no">a, b, c</span>, כש־<span class="m" translate="no">H</span> בציר האנכי. המעבר בין שני הבסיסים אינו שומר על מרחקים, ולכן הגרסה הזאת לא נבנתה ממתיחה של הקודמת: המשטחים הועברו לבסיס החדש, והדפנות נבנו סביבם מחדש, באותו עובי. בכל בסיס יש גרסה להדפסה, עם המוטות שמחברים את המשטחים זה לזה, וגרסה בלי המוטות.</p>
 <h2>הרקע המתמטי</h2>
 <p>נכתוב מטריצה כזאת בצורה</p>
 <p class="m" translate="no">X = [[x, y + z], [y − z, −x]],   det X = z² − x² − y².</p>
+<p>בבסיס <span class="m" translate="no">E, H, F</span>, כלומר <span class="m" translate="no">X = [[b, a], [c, −b]]</span>, הדטרמיננטה היא <span class="m" translate="no">det X = −b² − ac</span>.</p>
 <p>הדטרמיננטה אינה משתנה בהצמדה, ולכן כל מסלול מוכל במשטח שעליו הדטרמיננטה קבועה. ואכן המסלולים הם בדיוק המשטחים האלה, או חלקים שלהם:</p>
 <ul>
 <li>כש־<span class="m" translate="no">det X > 0</span>, הערכים העצמיים של <span class="m" translate="no">X</span> מדומים. המשטח הוא <a href="https://he.wikipedia.org/wiki/%D7%94%D7%99%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%95%D7%90%D7%99%D7%93">היפרבולואיד</a> דו־יריעתי, וכל אחת משתי היריעות היא מסלול.</li>
@@ -164,9 +175,11 @@
 <div data-l="en" lang="en-US">
 <h2>About the model</h2>
 <p>The space of real <span class="m" translate="no">2×2</span> matrices with trace zero is three-dimensional. The model shows some of the orbits in it of the conjugation action <span class="m" translate="no">X ↦ gXg⁻¹</span>, where <span class="m" translate="no">g</span> runs over the group <span class="m" translate="no">SL₂(ℝ)</span>. The two-sheeted hyperboloid is blue, the one-sheeted hyperboloid is red, the cone is green, and the origin is black. Some of the surfaces are cut, so that the inside can be seen.</p>
+<p>The basis can be chosen. In the standard basis the axes are the <span class="m" translate="no">x, y, z</span> below, and the surfaces are surfaces of revolution about the vertical axis. In the basis <span class="m" translate="no">E, H, F</span> one writes <span class="m" translate="no">X = aE + bH + cF</span>, and the axes are <span class="m" translate="no">a, b, c</span>, with <span class="m" translate="no">H</span> vertical. The change of basis does not preserve distances, so this version was not made by stretching the other one: the surfaces were carried to the new basis, and the walls were built around them again, with the same thickness. In each basis there is a version for printing, with the rods that connect the surfaces to each other, and a version without the rods.</p>
 <h2>The mathematics</h2>
 <p>Write such a matrix as</p>
 <p class="m" translate="no">X = [[x, y + z], [y − z, −x]],   det X = z² − x² − y².</p>
+<p>In the basis <span class="m" translate="no">E, H, F</span>, that is <span class="m" translate="no">X = [[b, a], [c, −b]]</span>, the determinant is <span class="m" translate="no">det X = −b² − ac</span>.</p>
 <p>The determinant does not change under conjugation, so every orbit lies in a surface on which the determinant is constant. In fact the orbits are exactly these surfaces, or parts of them:</p>
 <ul>
 <li>When <span class="m" translate="no">det X > 0</span>, the eigenvalues of <span class="m" translate="no">X</span> are imaginary. The surface is a two-sheeted <a href="https://grokipedia.com/page/Hyperboloid">hyperboloid</a>, and each of its two sheets is an orbit.</li>
@@ -186,7 +199,7 @@
 <p class="meta cats-bottom"><span data-l="he">קטגוריות:</span><span data-l="en" lang="en-US">Categories:</span> <a class="cat-link" href="../../?cat=geometry" data-href-en="../../?cat=geometry&amp;lang=en"><span data-l="he">גאומטריה קלאסית</span><span data-l="en" lang="en-US">Classical geometry</span></a> · <a class="cat-link" href="../../?cat=lie-theory" data-href-en="../../?cat=lie-theory&amp;lang=en"><span data-l="he">תורת לי</span><span data-l="en" lang="en-US">Lie theory</span></a></p>
 <p class="back-bottom"><a class="back" href="../../" data-href-en="../../?lang=en"><span class="arrow" aria-hidden="true">←</span><span data-l="he">חזרה למודלים</span><span data-l="en" lang="en-US">Back to the models</span></a></p>
 </main>
-<script type="application/json" id="model-data">{"versions": [{"key": "main", "glb": "../../files/sl2-orbits/main.glb", "colored": true, "flip": false}], "default": "main", "color": "#d9a441", "view": {"el": 10}}</script>
+<script type="application/json" id="model-data">{"versions": [{"key": "standard-clean", "glb": "../../files/sl2-orbits/standard-clean.glb", "colored": true, "flip": false, "opts": {"basis": "standard", "kind": "clean"}}, {"key": "standard-print", "glb": "../../files/sl2-orbits/standard-print.glb", "colored": true, "flip": false, "opts": {"basis": "standard", "kind": "print"}}, {"key": "ehf-clean", "glb": "../../files/sl2-orbits/ehf-clean.glb", "colored": true, "flip": false, "opts": {"basis": "ehf", "kind": "clean"}}, {"key": "ehf-print", "glb": "../../files/sl2-orbits/ehf-print.glb", "colored": true, "flip": false, "opts": {"basis": "ehf", "kind": "print"}}], "default": "standard-clean", "color": "#d9a441", "view": {}, "options": ["basis", "kind"]}</script>
 <script type="module" src="../../assets/model.js"></script>
 </body>
 </html>
