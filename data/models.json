@@ -76,7 +76,7 @@
    "versions": [
     {
      "key": "grid",
-     "src": "boy_surfece/Boy_greed.stl",
+     "src": "../regenerated/boy/Boy_grid.stl",
      "name": {
       "he": "עם קווי רשת",
       "en": "With grid lines"
