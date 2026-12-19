@@ -64,7 +64,7 @@
     },
     {
      "key": "smooth",
-     "src": "boy_surfece/Boy.stl",
+     "src": "../regenerated/boy/Boy_smooth.stl",
      "name": {
       "he": "חלק",
       "en": "Smooth"
@@ -603,91 +603,1580 @@
     "en": "The symmetry group of the icosahedron: the five octahedra"
    },
    "thumb": {
-    "version": "body"
+    "version": "axis5-axis",
+    "el": 15
    },
    "versions": [
     {
-     "key": "body",
-     "src": "../sources/PSolidsSym/icosahedron_solid_octahedra.wrl",
-     "name": {
-      "he": "הגוף",
-      "en": "The body"
+     "key": "axis5-simple",
+     "glb": true,
+     "opts": {
+      "axis": "axis5",
+      "kind": "simple",
+      "relief": ""
      },
-     "extra": [
+     "turn": {
+      "step": 72,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 5, גרסה פשוטה, עם תבליט",
+      "en": "Axis of order 5, Simple version, With relief"
+     },
+     "files": [
       {
-       "src": "../sources/PSolidsSym/icosahedron_solid_octahedra.stl",
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
        "name": {
-        "he": "בצבע אחד",
-        "en": "one color"
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
        }
       }
      ]
     },
     {
-     "key": "thick",
-     "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_thick.wrl",
-     "name": {
-      "he": "גרסה עבה",
-      "en": "Thick version"
+     "key": "axis5-simple-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis5",
+      "kind": "simple",
+      "relief": "flat"
      },
-     "extra": [
+     "turn": {
+      "step": 72,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 5, גרסה פשוטה, בלי תבליט",
+      "en": "Axis of order 5, Simple version, Without relief"
+     },
+     "files": [
       {
-       "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_thick.stl",
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
        "name": {
-        "he": "בצבע אחד",
-        "en": "one color"
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
        }
       }
      ]
     },
     {
-     "key": "axis5",
-     "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_axis5.wrl",
-     "name": {
-      "he": "על ציר מסדר 5",
-      "en": "On an axis of order 5"
+     "key": "axis5-bare",
+     "glb": true,
+     "opts": {
+      "axis": "axis5",
+      "kind": "bare",
+      "relief": ""
      },
-     "extra": [
+     "turn": {
+      "step": 72,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 5, גרסה בלי חיזוק, עם תבליט",
+      "en": "Axis of order 5, Unreinforced version, With relief"
+     },
+     "files": [
       {
-       "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_axis5.stl",
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
        "name": {
-        "he": "בצבע אחד",
-        "en": "one color"
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_unreinforced.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_unreinforced.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
        }
       }
      ]
     },
     {
-     "key": "axis3",
-     "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_axis3.wrl",
-     "name": {
-      "he": "על ציר מסדר 3",
-      "en": "On an axis of order 3"
+     "key": "axis5-bare-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis5",
+      "kind": "bare",
+      "relief": "flat"
      },
-     "extra": [
+     "turn": {
+      "step": 72,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 5, גרסה בלי חיזוק, בלי תבליט",
+      "en": "Axis of order 5, Unreinforced version, Without relief"
+     },
+     "files": [
       {
-       "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_axis3.stl",
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
        "name": {
-        "he": "בצבע אחד",
-        "en": "one color"
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_unreinforced_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_unreinforced_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
        }
       }
      ]
     },
     {
-     "key": "axis2",
-     "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_axis2.wrl",
-     "name": {
-      "he": "על ציר מסדר 2",
-      "en": "On an axis of order 2"
+     "key": "axis5-bare-rounded",
+     "glb": true,
+     "opts": {
+      "axis": "axis5",
+      "kind": "bare-rounded",
+      "relief": ""
      },
-     "extra": [
+     "turn": {
+      "step": 72,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 5, בלי חיזוק, עם עיגול פינות, עם תבליט",
+      "en": "Axis of order 5, Unreinforced, with rounded corners, With relief"
+     },
+     "files": [
       {
-       "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_axis2.stl",
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
        "name": {
-        "he": "בצבע אחד",
-        "en": "one color"
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
        }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_unreinforced_rounded.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_unreinforced_rounded.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis5-bare-rounded-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis5",
+      "kind": "bare-rounded",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 72,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 5, בלי חיזוק, עם עיגול פינות, בלי תבליט",
+      "en": "Axis of order 5, Unreinforced, with rounded corners, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_unreinforced_rounded_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_unreinforced_rounded_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis5-thick",
+     "glb": true,
+     "opts": {
+      "axis": "axis5",
+      "kind": "thick",
+      "relief": ""
+     },
+     "turn": {
+      "step": 72,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 5, גרסה עבה, עם תבליט",
+      "en": "Axis of order 5, Thick version, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick_orca.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים (OrcaSlicer)",
+        "en": "The icosahedron and the octahedra (OrcaSlicer)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick_yazmaku.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים (יזמקו)",
+        "en": "The icosahedron and the octahedra (Yazmaku)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_thick.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_thick.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_thick_orca.3mf",
+       "name": {
+        "he": "המעמד (OrcaSlicer)",
+        "en": "The stand (OrcaSlicer)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_thick_yazmaku.3mf",
+       "name": {
+        "he": "המעמד (יזמקו)",
+        "en": "The stand (Yazmaku)"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis5-thick-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis5",
+      "kind": "thick",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 72,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 5, גרסה עבה, בלי תבליט",
+      "en": "Axis of order 5, Thick version, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick_orca.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים (OrcaSlicer)",
+        "en": "The icosahedron and the octahedra (OrcaSlicer)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick_yazmaku.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים (יזמקו)",
+        "en": "The icosahedron and the octahedra (Yazmaku)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_thick_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_thick_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_thick_flat_orca.3mf",
+       "name": {
+        "he": "המעמד (OrcaSlicer)",
+        "en": "The stand (OrcaSlicer)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis5_thick_flat_yazmaku.3mf",
+       "name": {
+        "he": "המעמד (יזמקו)",
+        "en": "The stand (Yazmaku)"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis5-axis",
+     "glb": true,
+     "opts": {
+      "axis": "axis5",
+      "kind": "axis",
+      "relief": ""
+     },
+     "turn": {
+      "step": 72,
+      "mode": "axis"
+     },
+     "name": {
+      "he": "ציר מסדר 5, גרסה עם ציר, עם תבליט",
+      "en": "Axis of order 5, Version with an axis, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_axis5.stl",
+       "name": {
+        "he": "העשרימון עם הציר",
+        "en": "The icosahedron with the axis"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_axis5.3mf",
+       "name": {
+        "he": "העשרימון עם הציר",
+        "en": "The icosahedron with the axis"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis5-axis-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis5",
+      "kind": "axis",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 72,
+      "mode": "axis"
+     },
+     "name": {
+      "he": "ציר מסדר 5, גרסה עם ציר, בלי תבליט",
+      "en": "Axis of order 5, Version with an axis, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_axis5_flat.stl",
+       "name": {
+        "he": "העשרימון עם הציר",
+        "en": "The icosahedron with the axis"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_axis5_flat.3mf",
+       "name": {
+        "he": "העשרימון עם הציר",
+        "en": "The icosahedron with the axis"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3-simple",
+     "glb": true,
+     "opts": {
+      "axis": "axis3",
+      "kind": "simple",
+      "relief": ""
+     },
+     "turn": {
+      "step": 120,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 3, גרסה פשוטה, עם תבליט",
+      "en": "Axis of order 3, Simple version, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3-simple-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis3",
+      "kind": "simple",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 120,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 3, גרסה פשוטה, בלי תבליט",
+      "en": "Axis of order 3, Simple version, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3-bare",
+     "glb": true,
+     "opts": {
+      "axis": "axis3",
+      "kind": "bare",
+      "relief": ""
+     },
+     "turn": {
+      "step": 120,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 3, גרסה בלי חיזוק, עם תבליט",
+      "en": "Axis of order 3, Unreinforced version, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_unreinforced.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_unreinforced.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3-bare-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis3",
+      "kind": "bare",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 120,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 3, גרסה בלי חיזוק, בלי תבליט",
+      "en": "Axis of order 3, Unreinforced version, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_unreinforced_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_unreinforced_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3-bare-rounded",
+     "glb": true,
+     "opts": {
+      "axis": "axis3",
+      "kind": "bare-rounded",
+      "relief": ""
+     },
+     "turn": {
+      "step": 120,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 3, בלי חיזוק, עם עיגול פינות, עם תבליט",
+      "en": "Axis of order 3, Unreinforced, with rounded corners, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_unreinforced_rounded.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_unreinforced_rounded.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3-bare-rounded-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis3",
+      "kind": "bare-rounded",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 120,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 3, בלי חיזוק, עם עיגול פינות, בלי תבליט",
+      "en": "Axis of order 3, Unreinforced, with rounded corners, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_unreinforced_rounded_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_unreinforced_rounded_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3-thick",
+     "glb": true,
+     "opts": {
+      "axis": "axis3",
+      "kind": "thick",
+      "relief": ""
+     },
+     "turn": {
+      "step": 120,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 3, גרסה עבה, עם תבליט",
+      "en": "Axis of order 3, Thick version, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick_orca.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים (OrcaSlicer)",
+        "en": "The icosahedron and the octahedra (OrcaSlicer)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick_yazmaku.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים (יזמקו)",
+        "en": "The icosahedron and the octahedra (Yazmaku)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_thick.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_thick.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_thick_orca.3mf",
+       "name": {
+        "he": "המעמד (OrcaSlicer)",
+        "en": "The stand (OrcaSlicer)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_thick_yazmaku.3mf",
+       "name": {
+        "he": "המעמד (יזמקו)",
+        "en": "The stand (Yazmaku)"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3-thick-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis3",
+      "kind": "thick",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 120,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 3, גרסה עבה, בלי תבליט",
+      "en": "Axis of order 3, Thick version, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick_orca.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים (OrcaSlicer)",
+        "en": "The icosahedron and the octahedra (OrcaSlicer)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick_yazmaku.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים (יזמקו)",
+        "en": "The icosahedron and the octahedra (Yazmaku)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_thick_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_thick_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_thick_flat_orca.3mf",
+       "name": {
+        "he": "המעמד (OrcaSlicer)",
+        "en": "The stand (OrcaSlicer)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis3_thick_flat_yazmaku.3mf",
+       "name": {
+        "he": "המעמד (יזמקו)",
+        "en": "The stand (Yazmaku)"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3-axis",
+     "glb": true,
+     "opts": {
+      "axis": "axis3",
+      "kind": "axis",
+      "relief": ""
+     },
+     "turn": {
+      "step": 120,
+      "mode": "axis"
+     },
+     "name": {
+      "he": "ציר מסדר 3, גרסה עם ציר, עם תבליט",
+      "en": "Axis of order 3, Version with an axis, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_axis3.stl",
+       "name": {
+        "he": "העשרימון עם הציר",
+        "en": "The icosahedron with the axis"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_axis3.3mf",
+       "name": {
+        "he": "העשרימון עם הציר",
+        "en": "The icosahedron with the axis"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3-axis-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis3",
+      "kind": "axis",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 120,
+      "mode": "axis"
+     },
+     "name": {
+      "he": "ציר מסדר 3, גרסה עם ציר, בלי תבליט",
+      "en": "Axis of order 3, Version with an axis, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_axis3_flat.stl",
+       "name": {
+        "he": "העשרימון עם הציר",
+        "en": "The icosahedron with the axis"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_axis3_flat.3mf",
+       "name": {
+        "he": "העשרימון עם הציר",
+        "en": "The icosahedron with the axis"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2-simple",
+     "glb": true,
+     "opts": {
+      "axis": "axis2",
+      "kind": "simple",
+      "relief": ""
+     },
+     "turn": {
+      "step": 180,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 2, גרסה פשוטה, עם תבליט",
+      "en": "Axis of order 2, Simple version, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2-simple-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis2",
+      "kind": "simple",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 180,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 2, גרסה פשוטה, בלי תבליט",
+      "en": "Axis of order 2, Simple version, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2-bare",
+     "glb": true,
+     "opts": {
+      "axis": "axis2",
+      "kind": "bare",
+      "relief": ""
+     },
+     "turn": {
+      "step": 180,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 2, גרסה בלי חיזוק, עם תבליט",
+      "en": "Axis of order 2, Unreinforced version, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_unreinforced.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_unreinforced.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2-bare-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis2",
+      "kind": "bare",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 180,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 2, גרסה בלי חיזוק, בלי תבליט",
+      "en": "Axis of order 2, Unreinforced version, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_unreinforced_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_unreinforced_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2-bare-rounded",
+     "glb": true,
+     "opts": {
+      "axis": "axis2",
+      "kind": "bare-rounded",
+      "relief": ""
+     },
+     "turn": {
+      "step": 180,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 2, בלי חיזוק, עם עיגול פינות, עם תבליט",
+      "en": "Axis of order 2, Unreinforced, with rounded corners, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_unreinforced_rounded.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_unreinforced_rounded.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2-bare-rounded-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis2",
+      "kind": "bare-rounded",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 180,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 2, בלי חיזוק, עם עיגול פינות, בלי תבליט",
+      "en": "Axis of order 2, Unreinforced, with rounded corners, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_unreinforced_rounded_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_unreinforced_rounded_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2-thick",
+     "glb": true,
+     "opts": {
+      "axis": "axis2",
+      "kind": "thick",
+      "relief": ""
+     },
+     "turn": {
+      "step": 180,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 2, גרסה עבה, עם תבליט",
+      "en": "Axis of order 2, Thick version, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick_orca.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים (OrcaSlicer)",
+        "en": "The icosahedron and the octahedra (OrcaSlicer)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick_yazmaku.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים (יזמקו)",
+        "en": "The icosahedron and the octahedra (Yazmaku)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_thick.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_thick.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_thick_orca.3mf",
+       "name": {
+        "he": "המעמד (OrcaSlicer)",
+        "en": "The stand (OrcaSlicer)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_thick_yazmaku.3mf",
+       "name": {
+        "he": "המעמד (יזמקו)",
+        "en": "The stand (Yazmaku)"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2-thick-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis2",
+      "kind": "thick",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 180,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 2, גרסה עבה, בלי תבליט",
+      "en": "Axis of order 2, Thick version, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick.stl",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים",
+        "en": "The icosahedron and the octahedra"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick_orca.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים (OrcaSlicer)",
+        "en": "The icosahedron and the octahedra (OrcaSlicer)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_thick_yazmaku.3mf",
+       "name": {
+        "he": "העשרימון והתמניונים (יזמקו)",
+        "en": "The icosahedron and the octahedra (Yazmaku)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_thick_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_thick_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_thick_flat_orca.3mf",
+       "name": {
+        "he": "המעמד (OrcaSlicer)",
+        "en": "The stand (OrcaSlicer)"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_stand_axis2_thick_flat_yazmaku.3mf",
+       "name": {
+        "he": "המעמד (יזמקו)",
+        "en": "The stand (Yazmaku)"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2-axis",
+     "glb": true,
+     "opts": {
+      "axis": "axis2",
+      "kind": "axis",
+      "relief": ""
+     },
+     "turn": {
+      "step": 180,
+      "mode": "axis"
+     },
+     "name": {
+      "he": "ציר מסדר 2, גרסה עם ציר, עם תבליט",
+      "en": "Axis of order 2, Version with an axis, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_axis2.stl",
+       "name": {
+        "he": "העשרימון עם הציר",
+        "en": "The icosahedron with the axis"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_axis2.3mf",
+       "name": {
+        "he": "העשרימון עם הציר",
+        "en": "The icosahedron with the axis"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2-axis-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis2",
+      "kind": "axis",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 180,
+      "mode": "axis"
+     },
+     "name": {
+      "he": "ציר מסדר 2, גרסה עם ציר, בלי תבליט",
+      "en": "Axis of order 2, Version with an axis, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_axis2_flat.stl",
+       "name": {
+        "he": "העשרימון עם הציר",
+        "en": "The icosahedron with the axis"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/icosahedron_solid_octahedra_axis2_flat.3mf",
+       "name": {
+        "he": "העשרימון עם הציר",
+        "en": "The icosahedron with the axis"
+       }
+      }
+     ]
+    }
+   ],
+   "options": [
+    {
+     "id": "axis",
+     "name": {
+      "he": "ציר",
+      "en": "Axis"
+     },
+     "values": [
+      {
+       "v": "axis5",
+       "he": "ציר מסדר 5",
+       "en": "Axis of order 5"
+      },
+      {
+       "v": "axis3",
+       "he": "ציר מסדר 3",
+       "en": "Axis of order 3"
+      },
+      {
+       "v": "axis2",
+       "he": "ציר מסדר 2",
+       "en": "Axis of order 2"
+      }
+     ]
+    },
+    {
+     "id": "kind",
+     "name": {
+      "he": "גרסה",
+      "en": "Version"
+     },
+     "values": [
+      {
+       "v": "simple",
+       "he": "גרסה פשוטה",
+       "en": "Simple version"
+      },
+      {
+       "v": "bare",
+       "he": "גרסה בלי חיזוק",
+       "en": "Unreinforced version"
+      },
+      {
+       "v": "bare-rounded",
+       "he": "בלי חיזוק, עם עיגול פינות",
+       "en": "Unreinforced, with rounded corners"
+      },
+      {
+       "v": "thick",
+       "he": "גרסה עבה",
+       "en": "Thick version"
+      },
+      {
+       "v": "axis",
+       "he": "גרסה עם ציר",
+       "en": "Version with an axis"
+      }
+     ]
+    },
+    {
+     "id": "relief",
+     "name": {
+      "he": "תבליט",
+      "en": "Relief"
+     },
+     "values": [
+      {
+       "v": "",
+       "he": "עם תבליט",
+       "en": "With relief"
+      },
+      {
+       "v": "flat",
+       "he": "בלי תבליט",
+       "en": "Without relief"
       }
      ]
     }

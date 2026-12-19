@@ -25,6 +25,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".stl": "applica
   const report = {};
   for (const m of data.models) for (const v of m.versions) {
     if (only && m.id !== only) continue;
+    if (!v.src) continue;                // made by another script (tools/psolids.py)
     const r = await page.evaluate(u => window.convert(u), "http://conv.local/src/" + encodeURIComponent(v.src));
     const out = path.join(ROOT, "files", m.id, v.key + ".glb");
     fs.mkdirSync(path.dirname(out), { recursive: true });

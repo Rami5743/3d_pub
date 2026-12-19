@@ -54,14 +54,45 @@ function paint() {
   if (orig) orig.hidden = !version.colored;
 }
 
+// A model with several choices (data.options): each version has a value for each of them.
+function pick(opt, val) {
+  const want = Object.assign({}, version.opts, { [opt]: val });
+  return data.versions.find(v => data.options.every(o => v.opts[o] === want[o])) || version;
+}
+
+const turn = document.getElementById('turn');
+const turnval = document.getElementById('turnval');
+const ease = x => x * x * (3 - 2 * x);
+function setTurn() {
+  if (!turn || !version.turn) return;
+  const { step, mode } = version.turn;
+  const p = +turn.value / 1000;
+  let deg = step * p, lift = 0;
+  if (mode === 'lift') {            // lift (first quarter), turn (middle half), put back (last quarter)
+    lift = 22 * (p < 0.25 ? ease(p / 0.25) : p > 0.75 ? ease((1 - p) / 0.25) : 1);
+    deg = step * (p <= 0.25 ? 0 : p >= 0.75 ? 1 : ease((p - 0.25) / 0.5));
+  }
+  turnval.textContent = (Math.round(deg * 10) / 10) + '°';
+  viewer.setTurn(deg, lift);
+}
+if (turn) turn.addEventListener('input', setTurn);
+
 async function show(v) {
   version = v;
   document.querySelectorAll('[data-version]').forEach(b => {
     b.setAttribute('aria-pressed', String(b.dataset.version === v.key));
   });
+  document.querySelectorAll('[data-opt]').forEach(b => {
+    b.setAttribute('aria-pressed', String(v.opts && v.opts[b.dataset.opt] === b.dataset.val));
+  });
+  document.querySelectorAll('[data-versions]').forEach(li => {
+    li.hidden = !li.dataset.versions.split(' ').includes(v.key);
+  });
+  if (turn) { turn.value = 0; turnval.textContent = '0°'; }
   paint();
   try {
     await viewer.load(v.glb, { flip: v.flip });
+    setTurn();
     el.classList.add('ready');
     el.querySelector('.error').hidden = true;
   } catch (err) {
@@ -72,6 +103,12 @@ async function show(v) {
 }
 
 document.addEventListener('click', e => {
+  const ob = e.target.closest('[data-opt]');
+  if (ob) {
+    show(pick(ob.dataset.opt, ob.dataset.val));
+    writeAddress();
+    return;
+  }
   const vb = e.target.closest('[data-version]');
   if (vb) {
     show(data.versions.find(v => v.key === vb.dataset.version));

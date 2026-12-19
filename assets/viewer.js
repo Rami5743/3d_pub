@@ -12,20 +12,27 @@ function loadGeometry(url, flip = false) {
   const id = url + (flip ? '#flip' : '');
   if (!cache.has(id)) {
     cache.set(id, loader.loadAsync(url).then(gltf => {
-      let mesh = null;
-      gltf.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
-      const src = mesh.geometry;
-      const hasColor = !!src.getAttribute('color');
-      // flat where the surface folds sharply, smooth elsewhere
-      const g = toCreasedNormals(src, Math.PI / 6);
-      if (flip) g.rotateX(Math.PI);
-      g.computeBoundingBox();
-      g.computeBoundingSphere();
-      const c = g.boundingSphere.center.clone();
-      g.translate(-c.x, -c.y, -c.z);
-      g.computeBoundingBox();
-      g.computeBoundingSphere();
-      if (hasColor) g.userData.original = g.getAttribute('color').clone();
+      // a file may hold a second mesh, "moving", which turns about the vertical axis through the origin
+      let mesh = null, moving = null;
+      gltf.scene.traverse(o => {
+        if (!o.isMesh) return;
+        if (o.name === 'moving') moving = o; else if (!mesh) mesh = o;
+      });
+      const prep = src => {
+        // flat where the surface folds sharply, smooth elsewhere
+        const g = toCreasedNormals(src, Math.PI / 6);
+        if (flip) g.rotateX(Math.PI);
+        if (src.getAttribute('color')) g.userData.original = g.getAttribute('color').clone();
+        return g;
+      };
+      const g = prep(mesh.geometry), gm = moving ? prep(moving.geometry) : null;
+      const box = new THREE.Box3().setFromBufferAttribute(g.getAttribute('position'));
+      if (gm) box.union(new THREE.Box3().setFromBufferAttribute(gm.getAttribute('position')));
+      const c = box.getCenter(new THREE.Vector3());
+      for (const x of [g, gm]) if (x) { x.translate(-c.x, -c.y, -c.z); x.computeBoundingBox(); x.computeBoundingSphere(); }
+      g.userData.radius = box.getSize(new THREE.Vector3()).length() / 2;
+      g.userData.moving = gm;
+      g.userData.axis = new THREE.Vector3(-c.x, 0, -c.z);   // where the vertical axis through the origin went
       return g;
     }));
   }
@@ -55,6 +62,11 @@ export class Viewer {
     this.material = new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.5, metalness: 0.05, side: THREE.DoubleSide });
     this.mesh = new THREE.Mesh(new THREE.BufferGeometry(), this.material);
     this.scene.add(this.mesh);
+    // the part that the slider turns: a pivot on the axis, holding the moving mesh
+    this.pivot = new THREE.Group();
+    this.moving = new THREE.Mesh(new THREE.BufferGeometry(), this.material);
+    this.pivot.add(this.moving);
+    this.mesh.add(this.pivot);
 
     // Trackball controls turn the model freely in every direction: unlike
     // orbit controls they do not stop at the top and the bottom.
@@ -92,6 +104,11 @@ export class Viewer {
     try {
       const g = await loadGeometry(url, flip);
       this.mesh.geometry = g;
+      const gm = g.userData.moving;
+      this.moving.geometry = gm || new THREE.BufferGeometry();
+      this.moving.visible = !!gm;
+      if (gm) { this.pivot.position.copy(g.userData.axis); this.moving.position.copy(g.userData.axis).negate(); }
+      this.setTurn(0, 0);
       this.hasOriginalColors = !!g.userData.original;
       this.applyColor();
       this.frame();
@@ -101,7 +118,8 @@ export class Viewer {
   }
 
   frame() {
-    const r = this.mesh.geometry.boundingSphere.radius;
+    const g = this.mesh.geometry;
+    const r = g.userData.radius || g.boundingSphere.radius;
     // fit the bounding sphere in the narrower of the two fields of view
     const vfov = THREE.MathUtils.degToRad(this.camera.fov / 2);
     const hfov = Math.atan(Math.tan(vfov) * this.camera.aspect);
@@ -128,6 +146,12 @@ export class Viewer {
     this.applyColor();
   }
 
+  // the moving part: turned by deg degrees about the axis, and lifted by lift
+  setTurn(deg, lift = 0) {
+    this.pivot.rotation.y = THREE.MathUtils.degToRad(deg);
+    this.pivot.position.y = (this.mesh.geometry.userData.axis || { y: 0 }).y + lift;
+  }
+
   applyColor() {
     const g = this.mesh.geometry;
     if (!g.getAttribute('position')) return;  // nothing loaded yet
@@ -135,6 +159,8 @@ export class Viewer {
     if (kind === 'original' && !g.userData.original) kind = 'solid', value = value || '#d9a441';
     if (kind === 'original') {
       g.setAttribute('color', g.userData.original);
+      const gm = g.userData.moving;
+      if (gm && gm.userData.original) gm.setAttribute('color', gm.userData.original);
       this.material.vertexColors = true;
       this.material.color.set(0xffffff);
     } else {

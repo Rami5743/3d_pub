@@ -220,3 +220,6 @@ p.m { white-space: normal; text-align: center; font-size: 1.1em; }
   .viewer { block-size: min(62vh, 115vw); }
 }
 .display { text-align: center; }
+.turn { display: flex; align-items: center; gap: 12px; margin-block: 14px 0; }
+.turn input { flex: 1; accent-color: var(--accent); }
+.turn output { min-inline-size: 4.5em; font-variant-numeric: tabular-nums; direction: ltr; }

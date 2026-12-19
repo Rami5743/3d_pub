@@ -33,7 +33,7 @@ PALETTE = [
     ("#4a4a4a", "אפור כהה", "Dark gray"),
 ]
 
-FORMAT = {".stl": "STL", ".wrl": "VRML"}
+FORMAT = {".stl": "STL", ".wrl": "VRML", ".3mf": "3MF"}
 
 
 def esc(s):
@@ -125,6 +125,15 @@ def stl_to_binary(src, dst):
 def downloads_of(m):
     """(file name, source path in To_print, name he, name en) for each download."""
     out = []
+    if "options" in m:
+        # versions with a list of files share them: one download per file, named as it is
+        seen = {}
+        for v in m["versions"]:
+            for x in v["files"]:
+                fname = Path(x["src"]).name
+                if fname not in seen:
+                    seen[fname] = (fname, x["src"], x["name"]["he"], x["name"]["en"])
+        return list(seen.values())
     for v in m["versions"]:
         ext = Path(v["src"]).suffix.lower()
         out.append((f'{m["id"]}-{v["key"]}{ext}', v["src"], v["name"]["he"], v["name"]["en"]))
@@ -178,10 +187,15 @@ def model_page(m, fields):
         glb = ROOT / "files" / mid / f'{v["key"]}.glb'
         versions.append({"key": v["key"], "glb": f'{pre}files/{mid}/{v["key"]}.glb', "colored": glb_has_color(glb),
                          "flip": v.get("flip", False)})
+        for k in ("opts", "turn"):
+            if k in v:
+                versions[-1][k] = v[k]
     default_v = m.get("thumb", {}).get("version", m["versions"][0]["key"])
     any_colored = any(v["colored"] for v in versions)
     view = {k: m["thumb"][k] for k in ("az", "el", "zoom") if k in m.get("thumb", {})}
     data = {"versions": versions, "default": default_v, "color": m["color"], "view": view}
+    if "options" in m:
+        data["options"] = [o["id"] for o in m["options"]]
 
     importmap = f"""<script type="importmap">{{"imports": {{"three": "{pre}assets/vendor/three/three.module.js", "three/addons/": "{pre}assets/vendor/three/addons/"}}}}</script>
 <link rel="modulepreload" href="{pre}assets/vendor/three/three.core.js">
@@ -209,10 +223,21 @@ def model_page(m, fields):
   <p class="hint js-only">{bi("גררו כדי לסובב, גללו או צבטו כדי להתקרב.", "Drag to rotate; scroll or pinch to zoom.")}</p>
 </section>
 """)
+    if any("turn" in v for v in m["versions"]):
+        out.append(f'''<div class="turn js-only"><label for="turn">{bi("סיבוב סביב הציר", "Turn about the axis")}</label>
+  <input id="turn" type="range" min="0" max="1000" step="1" value="0"><output id="turnval" translate="no">0°</output></div>
+<p class="hint js-only">{bi("בגרסה עם ציר, הסרגל מסובב את הגוף סביב הציר. בשאר הגרסאות הוא מרים את הגוף מהמעמד, מסובב אותו ומוריד אותו בחזרה.", "In the version with an axis, the slider turns the body about the axis. In the other versions it lifts the body off the stand, turns it, and puts it back.")}</p>
+''')
 
     # controls
     out.append('<section class="panel js-only">\n')
-    if len(m["versions"]) > 1:
+    if "options" in m:
+        for o in m["options"]:
+            out.append(f'<div class="group" role="group" aria-labelledby="ol-{o["id"]}"><h2 id="ol-{o["id"]}">{bi(o["name"]["he"], o["name"]["en"])}</h2><div class="choices">\n')
+            for x in o["values"]:
+                out.append(f'  <button type="button" class="choice" data-opt="{o["id"]}" data-val="{x["v"]}" aria-pressed="false">{bi(he_text(x["he"]), esc(x["en"]))}</button>\n')
+            out.append("</div></div>\n")
+    elif len(m["versions"]) > 1:
         out.append(f'<div class="group" role="group" aria-labelledby="vl"><h2 id="vl">{bi("גרסה", "Version")}</h2><div class="choices">\n')
         for v in m["versions"]:
             out.append(f'  <button type="button" class="choice" data-version="{v["key"]}" aria-pressed="false">{bi(he_text(v["name"]["he"]), esc(v["name"]["en"]))}</button>\n')
@@ -227,12 +252,21 @@ def model_page(m, fields):
 
     # downloads
     out.append(f'<section class="downloads"><h2>{bi("הורדת קבצים", "Download files")}</h2>\n')
-    out.append(f'<p class="note">{bi("קבצי <span translate=\"no\">STL</span> מתאימים להדפסה בתלת־ממד. קבצי <span translate=\"no\">VRML</span> שומרים גם את הצבעים.", "STL files are ready for 3D printing. VRML files also keep the colors.")}</p>\n<ul>\n')
+    if "options" in m:
+        out.append(f'<p class="note">{bi("הקבצים של הבחירה הנוכחית. קבצי <span translate=\"no\">STL</span> מתאימים להדפסה בתלת־ממד. קבצי <span translate=\"no\">3MF</span> שומרים גם את הצבעים.", "The files of the current choice. STL files are ready for 3D printing. 3MF files also keep the colors.")}</p>\n<ul>\n')
+    else:
+        out.append(f'<p class="note">{bi("קבצי <span translate=\"no\">STL</span> מתאימים להדפסה בתלת־ממד. קבצי <span translate=\"no\">VRML</span> שומרים גם את הצבעים.", "STL files are ready for 3D printing. VRML files also keep the colors.")}</p>\n<ul>\n')
+    users = {}
+    if "options" in m:
+        for v in m["versions"]:
+            for x in v["files"]:
+                users.setdefault(Path(x["src"]).name, []).append(v["key"])
     for fname, src, he, en in downloads_of(m):
         p = ROOT / "files" / mid / "download" / fname
         ext = Path(fname).suffix.lower()
         sh, se = size_text(p.stat().st_size) if p.exists() else ("", "")
-        out.append(f'  <li><a href="{pre}files/{mid}/download/{fname}" download>'
+        dv = f' data-versions="{" ".join(users[fname])}"' if fname in users else ""
+        out.append(f'  <li{dv}><a href="{pre}files/{mid}/download/{fname}" download>'
                    f'<span class="name">{bi(he_text(he), esc(en))}</span>'
                    f'<span class="fmt" translate="no">{FORMAT[ext]}</span>'
                    f'<span class="size">{bi(sh, se)}</span></a></li>\n')
