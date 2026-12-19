@@ -555,95 +555,561 @@
     "en": "The symmetry group of the cube: the four diagonals"
    },
    "thumb": {
-    "version": "body"
+    "version": "axis4-axis",
+    "el": 15
    },
    "versions": [
     {
-     "key": "body",
-     "src": "../sources/PSolidsSym/cube_diagonals.wrl",
-     "name": {
-      "he": "הגוף",
-      "en": "The body"
+     "key": "axis4-simple",
+     "glb": true,
+     "opts": {
+      "axis": "axis4",
+      "kind": "simple",
+      "relief": ""
      },
-     "extra": [
+     "turn": {
+      "step": 90,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 4, גרסה פשוטה, עם תבליט",
+      "en": "Axis of order 4, Simple version, With relief"
+     },
+     "files": [
       {
-       "src": "../sources/PSolidsSym/cube_diagonals.stl",
+       "src": "../sources/PSolidsSym/models/cube_diagonals.stl",
        "name": {
-        "he": "בצבע אחד",
-        "en": "one color"
+        "he": "הקובייה והאלכסונים",
+        "en": "The cube and the diagonals"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals.3mf",
+       "name": {
+        "he": "הקובייה והאלכסונים",
+        "en": "The cube and the diagonals"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_stand_axis4.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_stand_axis4.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
        }
       }
      ]
     },
     {
-     "key": "thick",
-     "src": "../sources/PSolidsSym/cube_diagonals_thick.wrl",
-     "name": {
-      "he": "גרסה עבה",
-      "en": "Thick version"
+     "key": "axis4-simple-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis4",
+      "kind": "simple",
+      "relief": "flat"
      },
-     "extra": [
+     "turn": {
+      "step": 90,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 4, גרסה פשוטה, בלי תבליט",
+      "en": "Axis of order 4, Simple version, Without relief"
+     },
+     "files": [
       {
-       "src": "../sources/PSolidsSym/cube_diagonals_thick.stl",
+       "src": "../sources/PSolidsSym/models/cube_diagonals.stl",
        "name": {
-        "he": "בצבע אחד",
-        "en": "one color"
+        "he": "הקובייה והאלכסונים",
+        "en": "The cube and the diagonals"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals.3mf",
+       "name": {
+        "he": "הקובייה והאלכסונים",
+        "en": "The cube and the diagonals"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_stand_axis4_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_stand_axis4_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
        }
       }
      ]
     },
     {
-     "key": "axis4",
-     "src": "../sources/PSolidsSym/cube_diagonals_axis4.wrl",
-     "name": {
-      "he": "על ציר מסדר 4",
-      "en": "On an axis of order 4"
+     "key": "axis4-axis",
+     "glb": true,
+     "opts": {
+      "axis": "axis4",
+      "kind": "axis",
+      "relief": ""
      },
-     "extra": [
+     "turn": {
+      "step": 90,
+      "mode": "axis"
+     },
+     "name": {
+      "he": "ציר מסדר 4, גרסה עם ציר, עם תבליט",
+      "en": "Axis of order 4, Version with an axis, With relief"
+     },
+     "files": [
       {
-       "src": "../sources/PSolidsSym/cube_diagonals_axis4.stl",
+       "src": "../sources/PSolidsSym/models/cube_diagonals_axis4.stl",
        "name": {
-        "he": "בצבע אחד",
-        "en": "one color"
+        "he": "הקובייה עם הציר",
+        "en": "The cube with the axis"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals_axis4.3mf",
+       "name": {
+        "he": "הקובייה עם הציר",
+        "en": "The cube with the axis"
        }
       }
      ]
     },
     {
-     "key": "axis3",
-     "src": "../sources/PSolidsSym/cube_diagonals_axis3.wrl",
-     "name": {
-      "he": "על ציר מסדר 3",
-      "en": "On an axis of order 3"
+     "key": "axis4-axis-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis4",
+      "kind": "axis",
+      "relief": "flat"
      },
-     "extra": [
+     "turn": {
+      "step": 90,
+      "mode": "axis"
+     },
+     "name": {
+      "he": "ציר מסדר 4, גרסה עם ציר, בלי תבליט",
+      "en": "Axis of order 4, Version with an axis, Without relief"
+     },
+     "files": [
       {
-       "src": "../sources/PSolidsSym/cube_diagonals_axis3.stl",
+       "src": "../sources/PSolidsSym/models/cube_diagonals_axis4_flat.stl",
        "name": {
-        "he": "בצבע אחד",
-        "en": "one color"
+        "he": "הקובייה עם הציר",
+        "en": "The cube with the axis"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals_axis4_flat.3mf",
+       "name": {
+        "he": "הקובייה עם הציר",
+        "en": "The cube with the axis"
        }
       }
      ]
     },
     {
-     "key": "axis2",
-     "src": "../sources/PSolidsSym/cube_diagonals_axis2.wrl",
-     "name": {
-      "he": "על ציר מסדר 2",
-      "en": "On an axis of order 2"
+     "key": "axis3-simple",
+     "glb": true,
+     "opts": {
+      "axis": "axis3",
+      "kind": "simple",
+      "relief": ""
      },
-     "extra": [
+     "turn": {
+      "step": 120,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 3, גרסה פשוטה, עם תבליט",
+      "en": "Axis of order 3, Simple version, With relief"
+     },
+     "files": [
       {
-       "src": "../sources/PSolidsSym/cube_diagonals_axis2.stl",
+       "src": "../sources/PSolidsSym/models/cube_diagonals.stl",
        "name": {
-        "he": "בצבע אחד",
-        "en": "one color"
+        "he": "הקובייה והאלכסונים",
+        "en": "The cube and the diagonals"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals.3mf",
+       "name": {
+        "he": "הקובייה והאלכסונים",
+        "en": "The cube and the diagonals"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_stand_axis3.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_stand_axis3.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3-simple-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis3",
+      "kind": "simple",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 120,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 3, גרסה פשוטה, בלי תבליט",
+      "en": "Axis of order 3, Simple version, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals.stl",
+       "name": {
+        "he": "הקובייה והאלכסונים",
+        "en": "The cube and the diagonals"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals.3mf",
+       "name": {
+        "he": "הקובייה והאלכסונים",
+        "en": "The cube and the diagonals"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_stand_axis3_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_stand_axis3_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3-axis",
+     "glb": true,
+     "opts": {
+      "axis": "axis3",
+      "kind": "axis",
+      "relief": ""
+     },
+     "turn": {
+      "step": 120,
+      "mode": "axis"
+     },
+     "name": {
+      "he": "ציר מסדר 3, גרסה עם ציר, עם תבליט",
+      "en": "Axis of order 3, Version with an axis, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals_axis3.stl",
+       "name": {
+        "he": "הקובייה עם הציר",
+        "en": "The cube with the axis"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals_axis3.3mf",
+       "name": {
+        "he": "הקובייה עם הציר",
+        "en": "The cube with the axis"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3-axis-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis3",
+      "kind": "axis",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 120,
+      "mode": "axis"
+     },
+     "name": {
+      "he": "ציר מסדר 3, גרסה עם ציר, בלי תבליט",
+      "en": "Axis of order 3, Version with an axis, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals_axis3_flat.stl",
+       "name": {
+        "he": "הקובייה עם הציר",
+        "en": "The cube with the axis"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals_axis3_flat.3mf",
+       "name": {
+        "he": "הקובייה עם הציר",
+        "en": "The cube with the axis"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2-simple",
+     "glb": true,
+     "opts": {
+      "axis": "axis2",
+      "kind": "simple",
+      "relief": ""
+     },
+     "turn": {
+      "step": 180,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 2, גרסה פשוטה, עם תבליט",
+      "en": "Axis of order 2, Simple version, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals.stl",
+       "name": {
+        "he": "הקובייה והאלכסונים",
+        "en": "The cube and the diagonals"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals.3mf",
+       "name": {
+        "he": "הקובייה והאלכסונים",
+        "en": "The cube and the diagonals"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_stand_axis2.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_stand_axis2.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2-simple-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis2",
+      "kind": "simple",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 180,
+      "mode": "lift"
+     },
+     "name": {
+      "he": "ציר מסדר 2, גרסה פשוטה, בלי תבליט",
+      "en": "Axis of order 2, Simple version, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals.stl",
+       "name": {
+        "he": "הקובייה והאלכסונים",
+        "en": "The cube and the diagonals"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals.3mf",
+       "name": {
+        "he": "הקובייה והאלכסונים",
+        "en": "The cube and the diagonals"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_stand_axis2_flat.stl",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_stand_axis2_flat.3mf",
+       "name": {
+        "he": "המעמד",
+        "en": "The stand"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2-axis",
+     "glb": true,
+     "opts": {
+      "axis": "axis2",
+      "kind": "axis",
+      "relief": ""
+     },
+     "turn": {
+      "step": 180,
+      "mode": "axis"
+     },
+     "name": {
+      "he": "ציר מסדר 2, גרסה עם ציר, עם תבליט",
+      "en": "Axis of order 2, Version with an axis, With relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals_axis2.stl",
+       "name": {
+        "he": "הקובייה עם הציר",
+        "en": "The cube with the axis"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals_axis2.3mf",
+       "name": {
+        "he": "הקובייה עם הציר",
+        "en": "The cube with the axis"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2-axis-flat",
+     "glb": true,
+     "opts": {
+      "axis": "axis2",
+      "kind": "axis",
+      "relief": "flat"
+     },
+     "turn": {
+      "step": 180,
+      "mode": "axis"
+     },
+     "name": {
+      "he": "ציר מסדר 2, גרסה עם ציר, בלי תבליט",
+      "en": "Axis of order 2, Version with an axis, Without relief"
+     },
+     "files": [
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals_axis2_flat.stl",
+       "name": {
+        "he": "הקובייה עם הציר",
+        "en": "The cube with the axis"
+       }
+      },
+      {
+       "src": "../sources/PSolidsSym/models/cube_diagonals_axis2_flat.3mf",
+       "name": {
+        "he": "הקובייה עם הציר",
+        "en": "The cube with the axis"
        }
       }
      ]
     }
-   ]
+   ],
+   "options": [
+    {
+     "id": "axis",
+     "name": {
+      "he": "ציר",
+      "en": "Axis"
+     },
+     "values": [
+      {
+       "v": "axis4",
+       "he": "ציר מסדר 4",
+       "en": "Axis of order 4"
+      },
+      {
+       "v": "axis3",
+       "he": "ציר מסדר 3",
+       "en": "Axis of order 3"
+      },
+      {
+       "v": "axis2",
+       "he": "ציר מסדר 2",
+       "en": "Axis of order 2"
+      }
+     ]
+    },
+    {
+     "id": "kind",
+     "name": {
+      "he": "גרסה",
+      "en": "Version"
+     },
+     "values": [
+      {
+       "v": "simple",
+       "he": "גרסה פשוטה",
+       "en": "Simple version"
+      },
+      {
+       "v": "axis",
+       "he": "גרסה עם ציר",
+       "en": "Version with an axis"
+      }
+     ]
+    },
+    {
+     "id": "relief",
+     "name": {
+      "he": "תבליט",
+      "en": "Relief"
+     },
+     "values": [
+      {
+       "v": "",
+       "he": "עם תבליט",
+       "en": "With relief"
+      },
+      {
+       "v": "flat",
+       "he": "בלי תבליט",
+       "en": "Without relief"
+      }
+     ]
+    }
+   ],
+   "slider": {
+    "he": "סיבוב סביב הציר",
+    "en": "Turn about the axis",
+    "hint_he": "בגרסה עם ציר, הסרגל מסובב את הגוף סביב הציר. בשאר הגרסאות הוא מרים את הגוף מהמעמד, מסובב אותו ומוריד אותו בחזרה.",
+    "hint_en": "In the version with an axis, the slider turns the body about the axis. In the other versions it lifts the body off the stand, turns it, and puts it back."
+   }
   },
   {
    "id": "icosahedron-symmetries",

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""The icosahedron of the repository PSolidsSym, with all the choices of its own page.
+"""The cube and the icosahedron of the repository PSolidsSym, with the choices of its own page
+(the unreinforced, rounded and thick versions left out).
 
     python3 tools/psolids.py <folder holding PSolidsSym's web/ and models/>
 
-Writes the versions of "icosahedron-symmetries" into data/models.json, and
-files/icosahedron-symmetries/<key>.glb from PSolidsSym's web/*.glb. Each of
+Writes the versions of "cube-symmetries" and "icosahedron-symmetries" into data/models.json,
+and files/<id>/<key>.glb from PSolidsSym's web/*.glb. Each of
 those files has two meshes: "fixed" (the base, or the ring) and "moving"
 (the body, or the stand with the body), which the page's slider turns about
 the vertical axis through the origin, as on PSolidsSym's own page.
@@ -15,12 +16,19 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(sys.argv[1]).resolve()
-MID = "icosahedron-symmetries"
 REL = "../sources/PSolidsSym/"          # the same folder, as build.py reaches it from To_print
 
-AXES = [("axis5", 72, "ציר מסדר 5", "Axis of order 5"),
-        ("axis3", 120, "ציר מסדר 3", "Axis of order 3"),
-        ("axis2", 180, "ציר מסדר 2", "Axis of order 2")]
+# id: (web prefix, body file, body name he/en, body-with-axis name he/en, axes (name, turn step), thumb)
+SOLIDS = {
+    "icosahedron-symmetries": ("", "icosahedron_solid_octahedra", "icosahedron_stand_",
+                               ("העשרימון והתמניונים", "The icosahedron and the octahedra"),
+                               ("העשרימון עם הציר", "The icosahedron with the axis"),
+                               [("axis5", 72), ("axis3", 120), ("axis2", 180)]),
+    "cube-symmetries": ("cube_", "cube_diagonals", "cube_stand_",
+                        ("הקובייה והאלכסונים", "The cube and the diagonals"),
+                        ("הקובייה עם הציר", "The cube with the axis"),
+                        [("axis4", 90), ("axis3", 120), ("axis2", 180)]),
+}
 KINDS = [("simple", "גרסה פשוטה", "Simple version"),
          ("axis", "גרסה עם ציר", "Version with an axis")]
 RELIEF = [("", "עם תבליט", "With relief"), ("flat", "בלי תבליט", "Without relief")]
@@ -92,55 +100,61 @@ def write(path, parts):
                      struct.pack("<II", len(j), 0x4E4F534A) + j + struct.pack("<II", len(binb), 0x004E4942) + binb)
 
 
-def files_of(axis, kind, flat):
+def files_of(solid, axis, kind, flat):
     """The downloads of a choice, as on PSolidsSym's page: (file base, name he, name en)."""
+    _, body, stand, bn, an, _ = solid
     f = "_flat" if flat else ""
     if kind == "axis":
-        return [(f"icosahedron_solid_octahedra_{axis}{f}", "העשרימון עם הציר", "The icosahedron with the axis")]
-    t = "_thick" if kind == "thick" else ""
-    s = {"simple": "", "bare": "_unreinforced", "bare-rounded": "_unreinforced_rounded", "thick": "_thick"}[kind] + f
-    return [(f"icosahedron_solid_octahedra{t}", "העשרימון והתמניונים", "The icosahedron and the octahedra"),
-            (f"icosahedron_stand_{axis}{s}", "המעמד", "The stand")]
+        return [(f"{body}_{axis}{f}", *an)]
+    return [(body, *bn), (f"{stand}{axis}{f}", "המעמד", "The stand")]
+
+
+def order(axis):
+    n = axis[-1]
+    return (f"ציר מסדר {n}", f"Axis of order {n}")
 
 
 def main():
     data = json.loads((ROOT / "data/models.json").read_text())
-    m = next(x for x in data["models"] if x["id"] == MID)
-    out = ROOT / "files" / MID
+    for mid, solid in SOLIDS.items():
+        build(data, mid, solid)
+    (ROOT / "data/models.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
+
+
+def build(data, mid, solid):
+    m = next(x for x in data["models"] if x["id"] == mid)
+    web_prefix, axes = solid[0], solid[5]
+    out = ROOT / "files" / mid
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.glb"):
         old.unlink()
     versions = []
-    for axis, step, ah, ae in AXES:
+    for axis, step in axes:
+        ah, ae = order(axis)
         for kind, kh, ke in KINDS:
             for flat, rh, re_ in RELIEF:
                 key = "-".join(x for x in (axis, kind, flat) if x)
-                web = (axis if kind == "axis" else "simple_" + axis) + \
-                    {"simple": "", "bare": "_unreinforced", "bare-rounded": "_unreinforced_rounded", "thick": "_thick", "axis": ""}[kind] + \
-                    ("_flat" if flat else "")
+                web = ("" if kind == "axis" else "simple_") + web_prefix + axis + ("_flat" if flat else "")
                 write(out / f"{key}.glb", read_parts(SRC / "web" / f"{web}.glb"))
                 files = []
-                for base, nh, ne in files_of(axis, kind, flat):
-                    exts = [".stl", ".3mf"] + (["_orca.3mf", "_yazmaku.3mf"] if kind == "thick" else [])
-                    for ext in exts:
+                for base, nh, ne in files_of(solid, axis, kind, flat):
+                    for ext in (".stl", ".3mf"):
                         assert (SRC / "models" / f"{base}{ext}").exists(), base + ext
-                        what = {"_orca.3mf": (" (OrcaSlicer)", " (OrcaSlicer)"), "_yazmaku.3mf": (" (יזמקו)", " (Yazmaku)")}.get(ext, ("", ""))
-                        files.append({"src": f"{REL}models/{base}{ext}", "name": {"he": nh + what[0], "en": ne + what[1]}})
+                        files.append({"src": f"{REL}models/{base}{ext}", "name": {"he": nh, "en": ne}})
                 versions.append({"key": key, "glb": True, "opts": {"axis": axis, "kind": kind, "relief": flat},
                                  "turn": {"step": step, "mode": "axis" if kind == "axis" else "lift"},
                                  "name": {"he": f"{ah}, {kh}, {rh}", "en": f"{ae}, {ke}, {re_}"},
                                  "files": files})
     m["options"] = [
-        {"id": "axis", "name": {"he": "ציר", "en": "Axis"}, "values": [{"v": a, "he": h, "en": e} for a, _, h, e in AXES]},
+        {"id": "axis", "name": {"he": "ציר", "en": "Axis"}, "values": [{"v": a, "he": order(a)[0], "en": order(a)[1]} for a, _ in axes]},
         {"id": "kind", "name": {"he": "גרסה", "en": "Version"}, "values": [{"v": k, "he": h, "en": e} for k, h, e in KINDS]},
         {"id": "relief", "name": {"he": "תבליט", "en": "Relief"}, "values": [{"v": k, "he": h, "en": e} for k, h, e in RELIEF]}]
     m["versions"] = versions
     m["slider"] = {"he": "סיבוב סביב הציר", "en": "Turn about the axis",
                    "hint_he": "בגרסה עם ציר, הסרגל מסובב את הגוף סביב הציר. בשאר הגרסאות הוא מרים את הגוף מהמעמד, מסובב אותו ומוריד אותו בחזרה.",
                    "hint_en": "In the version with an axis, the slider turns the body about the axis. In the other versions it lifts the body off the stand, turns it, and puts it back."}
-    m["thumb"] = {"version": "axis5-axis", "el": 15}
-    (ROOT / "data/models.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
-    print(len(versions), "versions")
+    m["thumb"] = {"version": f"{axes[0][0]}-axis", "el": 15}
+    print(mid, len(versions), "versions")
 
 
 if __name__ == "__main__":
