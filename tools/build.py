@@ -181,6 +181,19 @@ def size_text(nbytes):
     return f"{s} מ״ב", f"{s} MB"
 
 
+def see_also(m, pre):
+    """Links to related models, or nothing."""
+    ids = m.get("see_also", [])
+    if not ids:
+        return ""
+    items = "".join(f'<li><a href="{pre}models/{i}/" data-href-en="{pre}models/{i}/?lang=en">'
+                    f'{bi(he_text(BY_ID[i]["full"]["he"]), esc(BY_ID[i]["full"]["en"]))}</a></li>\n' for i in ids)
+    return f'<section class="see-also">\n<h2>{bi("ראו גם", "See also")}</h2>\n<ul>\n{items}</ul>\n</section>\n'
+
+
+BY_ID = {}
+
+
 def model_page(m, fields):
     mid = m["id"]
     title_he = f'{m["full"]["he"]} · {SITE["he"]}'
@@ -281,6 +294,7 @@ def model_page(m, fields):
     he_txt = (ROOT / "content" / f"{mid}.he.html").read_text().strip()
     en_txt = (ROOT / "content" / f"{mid}.en.html").read_text().strip()
     out.append(f'<article class="text">\n<div data-l="he">\n{he_txt}\n</div>\n<div data-l="en" lang="en-US">\n{en_txt}\n</div>\n</article>\n')
+    out.append(see_also(m, pre))
     out.append(f'<p class="meta cats-bottom">{bi("קטגוריות:", "Categories:")} {field_links(m, fields, pre)}</p>\n')
     out.append(f'<p class="back-bottom">{back}</p>\n')
     out.append("</main>\n")
@@ -367,6 +381,7 @@ def main():
     args = ap.parse_args()
     d = json.loads((ROOT / "data" / "models.json").read_text())
     fields, models = d["fields"], d["models"]
+    BY_ID.update({m["id"]: m for m in models})
     if args.downloads:
         make_downloads(models, args.downloads)
     (ROOT / "index.html").write_text(index_page(models, fields))

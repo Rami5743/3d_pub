@@ -60,9 +60,9 @@ h1 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); line-height: 1.25; margin-block: 8
 }
 .controls .group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .controls .label { font-weight: 700; font-size: 0.95rem; margin-inline-end: 4px; }
-.ctl-side { display: flex; flex-direction: column; gap: 12px; }
+.ctl-side { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
 .search { display: flex; align-items: center; gap: 8px; }
-.cats { flex: 1 1 420px; display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; }
+.cats { flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; }
 .cats-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .cat-tree { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 10px; }
 .cat {
@@ -224,3 +224,8 @@ p.m { white-space: normal; text-align: center; font-size: 1.1em; }
 .cat-link { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .cat-link:hover { color: var(--link); text-decoration-color: currentColor; }
 .cats-bottom { margin-block-start: 32px; }
+
+.see-also { margin-block-start: 32px; }
+.see-also h2 { font-size: 1.15rem; margin-block: 0 8px; }
+.see-also ul { margin: 0; padding-inline-start: 1.2em; }
+.see-also li { margin-block: 4px; }

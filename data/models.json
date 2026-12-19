@@ -4,6 +4,11 @@
    "he": "טופולוגיה אלגברית",
    "en": "Algebraic topology"
   },
+  "hopf": {
+   "he": "פיברציית הופף",
+   "en": "Hopf fibration",
+   "parent": "topology"
+  },
   "surfaces": {
    "he": "משטחים",
    "en": "Surfaces"
@@ -79,6 +84,10 @@
       "en": "Smooth"
      }
     }
+   ],
+   "see_also": [
+    "mobius-sudanese",
+    "moore-space"
    ]
   },
   {
@@ -145,13 +154,19 @@
       "en": "Stand"
      }
     }
+   ],
+   "see_also": [
+    "boy-surface",
+    "hopf-fibration",
+    "moore-space"
    ]
   },
   {
    "id": "hopf-fibration",
    "year": 2015,
    "fields": [
-    "topology"
+    "topology",
+    "hopf"
    ],
    "color": "#c0504d",
    "name": {
@@ -190,13 +205,18 @@
       "en": "Spinning top"
      }
     }
+   ],
+   "see_also": [
+    "hopf-spider",
+    "mobius-sudanese"
    ]
   },
   {
    "id": "hopf-spider",
    "year": 2015,
    "fields": [
-    "topology"
+    "topology",
+    "hopf"
    ],
    "color": "#3f7fbf",
    "name": {
@@ -244,6 +264,9 @@
       "en": "30 fibers"
      }
     }
+   ],
+   "see_also": [
+    "hopf-fibration"
    ]
   },
   {
@@ -275,6 +298,10 @@
       "en": "Half model"
      }
     }
+   ],
+   "see_also": [
+    "boy-surface",
+    "mobius-sudanese"
    ]
   },
   {
@@ -329,6 +356,9 @@
       "en": "Second subdivision, triangles"
      }
     }
+   ],
+   "see_also": [
+    "prism-pyramids"
    ]
   },
   {
@@ -367,6 +397,9 @@
       "en": "Thin"
      }
     }
+   ],
+   "see_also": [
+    "sl2-orbits"
    ]
   },
   {
@@ -398,6 +431,10 @@
       "en": "Tetrahedron in a tetrahedron"
      }
     }
+   ],
+   "see_also": [
+    "octahedron-in-cube",
+    "icosahedron-in-dodecahedron"
    ]
   },
   {
@@ -439,6 +476,11 @@
      },
      "flip": true
     }
+   ],
+   "see_also": [
+    "cube-in-octahedron",
+    "cube-symmetries",
+    "tetrahedron-dual"
    ]
   },
   {
@@ -471,6 +513,11 @@
      },
      "flip": true
     }
+   ],
+   "see_also": [
+    "octahedron-in-cube",
+    "cube-symmetries",
+    "tetrahedron-dual"
    ]
   },
   {
@@ -503,6 +550,11 @@
      },
      "flip": true
     }
+   ],
+   "see_also": [
+    "dodecahedron-in-icosahedron",
+    "icosahedron-symmetries",
+    "tetrahedron-dual"
    ]
   },
   {
@@ -535,6 +587,11 @@
      },
      "flip": true
     }
+   ],
+   "see_also": [
+    "icosahedron-in-dodecahedron",
+    "icosahedron-symmetries",
+    "tetrahedron-dual"
    ]
   },
   {
@@ -1109,7 +1166,13 @@
     "en": "Turn about the axis",
     "hint_he": "בגרסה עם ציר, הסרגל מסובב את הגוף סביב הציר. בשאר הגרסאות הוא מרים את הגוף מהמעמד, מסובב אותו ומוריד אותו בחזרה.",
     "hint_en": "In the version with an axis, the slider turns the body about the axis. In the other versions it lifts the body off the stand, turns it, and puts it back."
-   }
+   },
+   "see_also": [
+    "octahedron-in-cube",
+    "icosahedron-symmetries",
+    "root-system-a3",
+    "root-system-b3"
+   ]
   },
   {
    "id": "icosahedron-symmetries",
@@ -1683,7 +1746,11 @@
     "en": "Turn about the axis",
     "hint_he": "בגרסה עם ציר, הסרגל מסובב את הגוף סביב הציר. בשאר הגרסאות הוא מרים את הגוף מהמעמד, מסובב אותו ומוריד אותו בחזרה.",
     "hint_en": "In the version with an axis, the slider turns the body about the axis. In the other versions it lifts the body off the stand, turns it, and puts it back."
-   }
+   },
+   "see_also": [
+    "icosahedron-in-dodecahedron",
+    "cube-symmetries"
+   ]
   },
   {
    "id": "prism-pyramids",
@@ -1782,7 +1849,10 @@
     "en": "Take the pyramids out",
     "hint_he": "הסרגל מרים את שלוש הפירמידות מתוך המנסרה ומרחיק אותן זו מזו.",
     "hint_en": "The slider lifts the three pyramids out of the prism and moves them apart."
-   }
+   },
+   "see_also": [
+    "barycentric-subdivision"
+   ]
   },
   {
    "id": "cubic-discriminant",
@@ -1884,6 +1954,9 @@
       ]
      ]
     }
+   ],
+   "see_also": [
+    "sl2-orbits"
    ]
   },
   {
@@ -1947,6 +2020,11 @@
       "en": "The model"
      }
     }
+   ],
+   "see_also": [
+    "root-system-b3",
+    "root-system-c3",
+    "cube-symmetries"
    ]
   },
   {
@@ -1990,6 +2068,11 @@
       ]
      ]
     }
+   ],
+   "see_also": [
+    "root-system-a3",
+    "root-system-c3",
+    "cube-symmetries"
    ]
   },
   {
@@ -2033,6 +2116,11 @@
       ]
      ]
     }
+   ],
+   "see_also": [
+    "root-system-a3",
+    "root-system-b3",
+    "cube-symmetries"
    ]
   },
   {
@@ -2063,6 +2151,10 @@
       "en": "The orbits"
      }
     }
+   ],
+   "see_also": [
+    "conic-sections",
+    "cubic-discriminant"
    ]
   }
  ]
