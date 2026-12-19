@@ -6,7 +6,8 @@
   },
   "surfaces": {
    "he": "משטחים",
-   "en": "Surfaces"
+   "en": "Surfaces",
+   "parent": "topology"
   },
   "geometry": {
    "he": "גאומטריה קלאסית",
@@ -14,7 +15,8 @@
   },
   "platonic-solids": {
    "he": "גופים אפלטוניים",
-   "en": "Platonic solids"
+   "en": "Platonic solids",
+   "parent": "geometry"
   },
   "algebraic-geometry": {
    "he": "גאומטריה אלגברית",
@@ -26,7 +28,8 @@
   },
   "root-systems": {
    "he": "מערכות שורשים",
-   "en": "Root systems"
+   "en": "Root systems",
+   "parent": "lie-theory"
   }
  },
  "models": [
@@ -79,11 +82,11 @@
    ],
    "color": "#3f7fbf",
    "name": {
-    "he": "טבעת מביוס הסודנית",
+    "he": "טבעת מביוס של גודמן ואסימוב",
     "en": "The Sudanese Möbius band"
    },
    "full": {
-    "he": "טבעת מביוס הסודנית: טבעת מביוס ששפתה מעגל",
+    "he": "טבעת מביוס של גודמן ואסימוב: טבעת מביוס ששפתה מעגל",
     "en": "The Sudanese Möbius band: a Möbius band whose edge is a round circle"
    },
    "thumb": {
@@ -522,6 +525,7 @@
    "id": "toric-fan",
    "year": 2018,
    "fields": [
+    "geometry",
     "algebraic-geometry"
    ],
    "color": "#3f7fbf",

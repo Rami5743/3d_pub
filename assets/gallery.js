@@ -55,7 +55,24 @@
     } else { state.sort = b.getAttribute("data-sort"); pressSort(); }
     render();
   });
-  boxes.forEach(function (x) { x.addEventListener("change", render); });
+  // The categories form a tree, of any depth. A model counts only under its
+  // deepest categories (data-fields), so clearing a subcategory removes the
+  // models that are in it and in no other checked category, even while the
+  // category above it stays checked. Checking a category checks everything
+  // below it; clearing it leaves the boxes below as they are.
+  function below(p) {
+    var out = [];
+    boxes.forEach(function (x) {
+      if (x.getAttribute("data-parent") === p.value) out.push(x, ...below(x));
+    });
+    return out;
+  }
+  boxes.forEach(function (x) {
+    x.addEventListener("change", function () {
+      if (x.checked) below(x).forEach(function (c) { c.checked = true; });
+      render();
+    });
+  });
   q.addEventListener("input", function () { state.text = q.value; render(); });
 
   // names sort differently in the two languages

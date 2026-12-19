@@ -249,6 +249,34 @@ def model_page(m, fields):
     return "".join(out)
 
 
+def ancestors(f, fields):
+    """The categories above f in the tree, nearest first."""
+    out = []
+    while fields[f].get("parent"):
+        f = fields[f]["parent"]
+        out.append(f)
+    return out
+
+
+def leaf_fields(m, fields):
+    """A model's categories without those implied by a deeper category it has:
+    a model in "surfaces" is shown or hidden by that box, not by "topology"."""
+    above = {a for f in m["fields"] for a in ancestors(f, fields)}
+    return [f for f in m["fields"] if f not in above]
+
+
+def cat_tree(k, fields, depth=0):
+    """The box of category k, followed by the boxes of its subcategories, at any depth."""
+    f = fields[k]
+    par = f' data-parent="{f["parent"]}"' if f.get("parent") else ""
+    cls = "cat sub" if depth else "cat"
+    out = [f'{"  " * (depth + 3)}<label class="{cls}" style="--depth:{depth}"><input type="checkbox" value="{k}"{par} checked>{bi(f["he"], f["en"])}</label>\n']
+    for c, g in fields.items():
+        if g.get("parent") == k:
+            out += cat_tree(c, fields, depth + 1)
+    return out
+
+
 def index_page(models, fields):
     out = [head(SITE["he"], SITE["en"], "", "")]
     out.append('<main class="gallery">\n')
@@ -260,8 +288,10 @@ def index_page(models, fields):
     out.append('<div class="controls js-only">\n')
     out.append(f'  <label class="search"><span class="label">{bi("חיפוש", "Search")}</span><input type="search" id="q" autocomplete="off"></label>\n')
     out.append(f'  <fieldset class="cats"><legend class="label">{bi("קטגוריות", "Categories")}</legend>\n')
+    # a tree: each top category with its subcategories indented under it
     for k, f in fields.items():
-        out.append(f'    <label class="cat"><input type="checkbox" value="{k}" checked>{bi(f["he"], f["en"])}</label>\n')
+        if not f.get("parent"):
+            out.append('    <div class="cat-group">\n' + "".join(cat_tree(k, fields)) + "    </div>\n")
     out.append(f'    <span class="cat-actions"><button type="button" class="link-btn" id="cats-all">{bi("בחר הכל", "Select all")}</button>'
                f'<button type="button" class="link-btn" id="cats-none">{bi("נקה הכל", "Clear all")}</button></span>\n')
     out.append("  </fieldset>\n")
@@ -278,7 +308,7 @@ def index_page(models, fields):
                           + [fields[f][l] for f in m["fields"] for l in ("he", "en")]).lower()
         href = f'models/{m["id"]}/'
         out.append(
-            f'<li class="card" data-i="{i}" data-year="{m["year"]}" data-fields="{" ".join(m["fields"])}" '
+            f'<li class="card" data-i="{i}" data-year="{m["year"]}" data-fields="{" ".join(leaf_fields(m, fields))}" '
             f'data-field-rank="{order.index(m["fields"][0])}" '
             f'data-name-he="{esc(m["full"]["he"])}" data-name-en="{esc(m["full"]["en"])}" data-search="{esc(search)}">\n'
             f'  <a class="thumb" href="{href}" data-href-en="{href}?lang=en" tabindex="-1" aria-hidden="true">'
