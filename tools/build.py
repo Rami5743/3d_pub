@@ -281,9 +281,6 @@ def index_page(models, fields):
     out = [head(SITE["he"], SITE["en"], "", "")]
     out.append('<main class="gallery">\n')
     out.append(f'<h1>{bi(SITE["he"], SITE["en"])}</h1>\n')
-    out.append(bi("מודלים של אובייקטים מתמטיים, שנבנו להדפסה בתלת־ממד. לחצו על שם של מודל כדי לסובב אותו, לבחור גרסה וצבע, להוריד את הקבצים ולקרוא על המתמטיקה שמאחוריו.",
-                  "Models of mathematical objects, built for 3D printing. Click the name of a model to turn it around, choose a version and a color, download the files, and read about the math behind it.",
-                  "p", 'class="lead"') + "\n")
 
     out.append('<div class="controls js-only">\n')
     out.append(f'  <label class="search"><span class="label">{bi("חיפוש", "Search")}</span><input type="search" id="q" autocomplete="off"></label>\n')

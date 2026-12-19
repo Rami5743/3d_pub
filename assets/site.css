@@ -219,3 +219,4 @@ p.m { white-space: normal; text-align: center; font-size: 1.1em; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 14px; }
   .viewer { block-size: min(62vh, 115vw); }
 }
+.display { text-align: center; }

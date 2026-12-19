@@ -6,8 +6,7 @@
   },
   "surfaces": {
    "he": "משטחים",
-   "en": "Surfaces",
-   "parent": "topology"
+   "en": "Surfaces"
   },
   "geometry": {
    "he": "גאומטריה קלאסית",
@@ -86,7 +85,7 @@
     "en": "The Sudanese Möbius band"
    },
    "full": {
-    "he": "טבעת מביוס של גודמן ואסימוב: טבעת מביוס ששפתה מעגל",
+    "he": "טבעת מביוס של גודמן ואסימוב: טבעת מביוס ששפתה מעגל גאומטרי",
     "en": "The Sudanese Möbius band: a Möbius band whose edge is a round circle"
    },
    "thumb": {
@@ -164,7 +163,15 @@
      "name": {
       "he": "צבעונית",
       "en": "In color"
-     }
+     },
+     "glbfix": [
+      [
+       "up",
+       "0",
+       "0",
+       "0"
+      ]
+     ]
     },
     {
      "key": "dreidel",
@@ -212,7 +219,13 @@
      "name": {
       "he": "25 סיבים",
       "en": "25 fibers"
-     }
+     },
+     "glbfix": [
+      [
+       "drop-small",
+       "0.01"
+      ]
+     ]
     },
     {
      "key": "fibers-30",
@@ -467,6 +480,220 @@
    ]
   },
   {
+   "id": "cube-symmetries",
+   "year": 2026,
+   "fields": [
+    "geometry",
+    "platonic-solids"
+   ],
+   "color": "#d9a441",
+   "name": {
+    "he": "הקובייה וארבעת האלכסונים",
+    "en": "The cube and its four diagonals"
+   },
+   "full": {
+    "he": "חבורת הסימטריות של הקובייה: ארבעת האלכסונים",
+    "en": "The symmetry group of the cube: the four diagonals"
+   },
+   "thumb": {
+    "version": "body"
+   },
+   "versions": [
+    {
+     "key": "body",
+     "src": "../sources/PSolidsSym/cube_diagonals.wrl",
+     "name": {
+      "he": "הגוף",
+      "en": "The body"
+     },
+     "extra": [
+      {
+       "src": "../sources/PSolidsSym/cube_diagonals.stl",
+       "name": {
+        "he": "בצבע אחד",
+        "en": "one color"
+       }
+      }
+     ]
+    },
+    {
+     "key": "thick",
+     "src": "../sources/PSolidsSym/cube_diagonals_thick.wrl",
+     "name": {
+      "he": "גרסה עבה",
+      "en": "Thick version"
+     },
+     "extra": [
+      {
+       "src": "../sources/PSolidsSym/cube_diagonals_thick.stl",
+       "name": {
+        "he": "בצבע אחד",
+        "en": "one color"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis4",
+     "src": "../sources/PSolidsSym/cube_diagonals_axis4.wrl",
+     "name": {
+      "he": "על ציר מסדר 4",
+      "en": "On an axis of order 4"
+     },
+     "extra": [
+      {
+       "src": "../sources/PSolidsSym/cube_diagonals_axis4.stl",
+       "name": {
+        "he": "בצבע אחד",
+        "en": "one color"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3",
+     "src": "../sources/PSolidsSym/cube_diagonals_axis3.wrl",
+     "name": {
+      "he": "על ציר מסדר 3",
+      "en": "On an axis of order 3"
+     },
+     "extra": [
+      {
+       "src": "../sources/PSolidsSym/cube_diagonals_axis3.stl",
+       "name": {
+        "he": "בצבע אחד",
+        "en": "one color"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2",
+     "src": "../sources/PSolidsSym/cube_diagonals_axis2.wrl",
+     "name": {
+      "he": "על ציר מסדר 2",
+      "en": "On an axis of order 2"
+     },
+     "extra": [
+      {
+       "src": "../sources/PSolidsSym/cube_diagonals_axis2.stl",
+       "name": {
+        "he": "בצבע אחד",
+        "en": "one color"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "icosahedron-symmetries",
+   "year": 2026,
+   "fields": [
+    "geometry",
+    "platonic-solids"
+   ],
+   "color": "#d9a441",
+   "name": {
+    "he": "העשרימון וחמשת התמניונים",
+    "en": "The icosahedron and the five octahedra"
+   },
+   "full": {
+    "he": "חבורת הסימטריות של העשרימון: חמשת התמניונים",
+    "en": "The symmetry group of the icosahedron: the five octahedra"
+   },
+   "thumb": {
+    "version": "body"
+   },
+   "versions": [
+    {
+     "key": "body",
+     "src": "../sources/PSolidsSym/icosahedron_solid_octahedra.wrl",
+     "name": {
+      "he": "הגוף",
+      "en": "The body"
+     },
+     "extra": [
+      {
+       "src": "../sources/PSolidsSym/icosahedron_solid_octahedra.stl",
+       "name": {
+        "he": "בצבע אחד",
+        "en": "one color"
+       }
+      }
+     ]
+    },
+    {
+     "key": "thick",
+     "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_thick.wrl",
+     "name": {
+      "he": "גרסה עבה",
+      "en": "Thick version"
+     },
+     "extra": [
+      {
+       "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_thick.stl",
+       "name": {
+        "he": "בצבע אחד",
+        "en": "one color"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis5",
+     "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_axis5.wrl",
+     "name": {
+      "he": "על ציר מסדר 5",
+      "en": "On an axis of order 5"
+     },
+     "extra": [
+      {
+       "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_axis5.stl",
+       "name": {
+        "he": "בצבע אחד",
+        "en": "one color"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis3",
+     "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_axis3.wrl",
+     "name": {
+      "he": "על ציר מסדר 3",
+      "en": "On an axis of order 3"
+     },
+     "extra": [
+      {
+       "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_axis3.stl",
+       "name": {
+        "he": "בצבע אחד",
+        "en": "one color"
+       }
+      }
+     ]
+    },
+    {
+     "key": "axis2",
+     "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_axis2.wrl",
+     "name": {
+      "he": "על ציר מסדר 2",
+      "en": "On an axis of order 2"
+     },
+     "extra": [
+      {
+       "src": "../sources/PSolidsSym/icosahedron_solid_octahedra_axis2.stl",
+       "name": {
+        "he": "בצבע אחד",
+        "en": "one color"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "prism-pyramids",
    "year": 2017,
    "fields": [
@@ -517,6 +744,60 @@
      "name": {
       "he": "מסגרת המנסרה",
       "en": "Frame of the prism"
+     }
+    }
+   ]
+  },
+  {
+   "id": "cubic-discriminant",
+   "year": 2016,
+   "fields": [
+    "algebraic-geometry",
+    "surfaces"
+   ],
+   "color": "#e3c62b",
+   "name": {
+    "he": "הדיסקרימיננטה של פולינום ממעלה שלישית",
+    "en": "The discriminant of a cubic"
+   },
+   "full": {
+    "he": "קבוצת האפסים של הדיסקרימיננטה של פולינום ממעלה שלישית",
+    "en": "The zero set of the discriminant of a cubic polynomial"
+   },
+   "thumb": {
+    "version": "colored"
+   },
+   "versions": [
+    {
+     "key": "colored",
+     "src": "../sources/qubic_eq/qubic_eq_3d_bord_no_ax.wrl",
+     "name": {
+      "he": "צבעונית",
+      "en": "In color"
+     }
+    },
+    {
+     "key": "axes",
+     "src": "../sources/qubic_eq/qubic_eq_3d_bord.wrl",
+     "name": {
+      "he": "צבעונית, עם צירים",
+      "en": "In color, with axes"
+     }
+    },
+    {
+     "key": "print",
+     "src": "../sources/qubic_eq/qubic_eq_3d_wider_tubs_bord_no_ax_re_ex2_fixed.stl",
+     "name": {
+      "he": "להדפסה",
+      "en": "For printing"
+     }
+    },
+    {
+     "key": "plain",
+     "src": "../sources/qubic_eq/qubic_eq_3d_wider_tubs_no_greed_bord_no_ax_re_exp_fixed.stl",
+     "name": {
+      "he": "להדפסה, בלי קווי רשת",
+      "en": "For printing, without grid lines"
      }
     }
    ]
@@ -612,7 +893,18 @@
      "name": {
       "he": "המודל",
       "en": "The model"
-     }
+     },
+     "glbfix": [
+      [
+       "align",
+       "255",
+       "0",
+       "0",
+       "0.288",
+       "0.794",
+       "-0.536"
+      ]
+     ]
     }
    ]
   },
@@ -644,7 +936,18 @@
      "name": {
       "he": "המודל",
       "en": "The model"
-     }
+     },
+     "glbfix": [
+      [
+       "align",
+       "255",
+       "0",
+       "0",
+       "0.288",
+       "0.794",
+       "-0.536"
+      ]
+     ]
     }
    ]
   },

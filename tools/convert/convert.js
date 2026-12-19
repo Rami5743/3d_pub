@@ -25,10 +25,12 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".stl": "applica
   const report = {};
   for (const m of data.models) for (const v of m.versions) {
     if (only && m.id !== only) continue;
-    const r = await page.evaluate(u => window.convert(u), "http://conv.local/src/" + v.src);
+    const r = await page.evaluate(u => window.convert(u), "http://conv.local/src/" + encodeURIComponent(v.src));
     const out = path.join(ROOT, "files", m.id, v.key + ".glb");
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, Buffer.from(r.b64, "base64"));
+    // fixes listed in models.json ("glbfix"), done by tools/glbfix.py
+    for (const f of v.glbfix || []) require("child_process").execFileSync("python3", [path.join(ROOT, "tools/glbfix.py"), out, ...f], { stdio: "inherit" });
     report[m.id + "/" + v.key] = { tris: r.tris, verts: r.verts, colored: r.colored, box: r.box, kb: Math.round(fs.statSync(out).size / 1024) };
     console.log(m.id, v.key, r.tris, "tris", report[m.id + "/" + v.key].kb, "KB");
   }
