@@ -229,3 +229,7 @@ p.m { white-space: normal; text-align: center; font-size: 1.1em; }
 .see-also h2 { font-size: 1.15rem; margin-block: 0 8px; }
 .see-also ul { margin: 0; padding-inline-start: 1.2em; }
 .see-also li { margin-block: 4px; }
+
+/* a choice that does not apply to the version shown */
+.group.inactive { opacity: 0.45; }
+.choice:disabled { cursor: not-allowed; }

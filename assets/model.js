@@ -54,10 +54,15 @@ function paint() {
   if (orig) orig.hidden = !version.colored;
 }
 
-// A model with several choices (data.options): each version has a value for each of them.
+// A model with several choices (data.options): each version has a value for each choice that
+// applies to it; a choice it has no value for is inactive while it is shown. The last value
+// chosen for every choice is kept, so it comes back when the choice is active again.
+const chosen = Object.assign({}, version.opts);
 function pick(opt, val) {
-  const want = Object.assign({}, version.opts, { [opt]: val });
-  return data.versions.find(v => data.options.every(o => v.opts[o] === want[o])) || version;
+  chosen[opt] = val;
+  const fits = v => data.options.every(o => !(o in v.opts) || v.opts[o] === chosen[o]);
+  return data.versions.find(v => v.opts[opt] === val && fits(v))
+      || data.versions.find(v => v.opts[opt] === val) || version;
 }
 
 const turn = document.getElementById('turn');
@@ -91,8 +96,14 @@ async function show(v) {
   document.querySelectorAll('[data-version]').forEach(b => {
     b.setAttribute('aria-pressed', String(b.dataset.version === v.key));
   });
+  if (v.opts) Object.assign(chosen, v.opts);
   document.querySelectorAll('[data-opt]').forEach(b => {
-    b.setAttribute('aria-pressed', String(v.opts && v.opts[b.dataset.opt] === b.dataset.val));
+    const active = !!v.opts && b.dataset.opt in v.opts;
+    b.disabled = !active;
+    b.setAttribute('aria-pressed', String(chosen[b.dataset.opt] === b.dataset.val));
+  });
+  document.querySelectorAll('[data-optgroup]').forEach(g => {
+    g.classList.toggle('inactive', !(v.opts && g.dataset.optgroup in v.opts));
   });
   document.querySelectorAll('[data-versions]').forEach(li => {
     li.hidden = !li.dataset.versions.split(' ').includes(v.key);

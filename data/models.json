@@ -304,6 +304,7 @@
      "key": "t1-f4-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "1",
       "fibers": "4",
       "width": "thin"
@@ -326,6 +327,7 @@
      "key": "t1-f4-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "1",
       "fibers": "4",
       "width": "mid"
@@ -348,6 +350,7 @@
      "key": "t1-f4-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "1",
       "fibers": "4",
       "width": "thick"
@@ -370,6 +373,7 @@
      "key": "t1-f6-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "1",
       "fibers": "6",
       "width": "thin"
@@ -392,6 +396,7 @@
      "key": "t1-f6-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "1",
       "fibers": "6",
       "width": "mid"
@@ -414,6 +419,7 @@
      "key": "t1-f6-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "1",
       "fibers": "6",
       "width": "thick"
@@ -436,6 +442,7 @@
      "key": "t1-f8-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "1",
       "fibers": "8",
       "width": "thin"
@@ -458,6 +465,7 @@
      "key": "t1-f8-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "1",
       "fibers": "8",
       "width": "mid"
@@ -480,6 +488,7 @@
      "key": "t1-f8-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "1",
       "fibers": "8",
       "width": "thick"
@@ -502,6 +511,7 @@
      "key": "t1-f10-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "1",
       "fibers": "10",
       "width": "thin"
@@ -524,6 +534,7 @@
      "key": "t1-f10-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "1",
       "fibers": "10",
       "width": "mid"
@@ -546,6 +557,7 @@
      "key": "t1-f10-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "1",
       "fibers": "10",
       "width": "thick"
@@ -568,6 +580,7 @@
      "key": "t2-f4-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "2",
       "fibers": "4",
       "width": "thin"
@@ -590,6 +603,7 @@
      "key": "t2-f4-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "2",
       "fibers": "4",
       "width": "mid"
@@ -612,6 +626,7 @@
      "key": "t2-f4-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "2",
       "fibers": "4",
       "width": "thick"
@@ -634,6 +649,7 @@
      "key": "t2-f6-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "2",
       "fibers": "6",
       "width": "thin"
@@ -656,6 +672,7 @@
      "key": "t2-f6-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "2",
       "fibers": "6",
       "width": "mid"
@@ -678,6 +695,7 @@
      "key": "t2-f6-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "2",
       "fibers": "6",
       "width": "thick"
@@ -700,6 +718,7 @@
      "key": "t2-f8-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "2",
       "fibers": "8",
       "width": "thin"
@@ -722,6 +741,7 @@
      "key": "t2-f8-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "2",
       "fibers": "8",
       "width": "mid"
@@ -744,6 +764,7 @@
      "key": "t2-f8-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "2",
       "fibers": "8",
       "width": "thick"
@@ -766,6 +787,7 @@
      "key": "t2-f10-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "2",
       "fibers": "10",
       "width": "thin"
@@ -788,6 +810,7 @@
      "key": "t2-f10-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "2",
       "fibers": "10",
       "width": "mid"
@@ -810,6 +833,7 @@
      "key": "t2-f10-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "2",
       "fibers": "10",
       "width": "thick"
@@ -832,6 +856,7 @@
      "key": "t3-f4-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "3",
       "fibers": "4",
       "width": "thin"
@@ -854,6 +879,7 @@
      "key": "t3-f4-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "3",
       "fibers": "4",
       "width": "mid"
@@ -876,6 +902,7 @@
      "key": "t3-f4-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "3",
       "fibers": "4",
       "width": "thick"
@@ -898,6 +925,7 @@
      "key": "t3-f6-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "3",
       "fibers": "6",
       "width": "thin"
@@ -920,6 +948,7 @@
      "key": "t3-f6-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "3",
       "fibers": "6",
       "width": "mid"
@@ -942,6 +971,7 @@
      "key": "t3-f6-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "3",
       "fibers": "6",
       "width": "thick"
@@ -964,6 +994,7 @@
      "key": "t3-f8-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "3",
       "fibers": "8",
       "width": "thin"
@@ -986,6 +1017,7 @@
      "key": "t3-f8-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "3",
       "fibers": "8",
       "width": "mid"
@@ -1008,6 +1040,7 @@
      "key": "t3-f8-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "3",
       "fibers": "8",
       "width": "thick"
@@ -1030,6 +1063,7 @@
      "key": "t3-f10-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "3",
       "fibers": "10",
       "width": "thin"
@@ -1052,6 +1086,7 @@
      "key": "t3-f10-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "3",
       "fibers": "10",
       "width": "mid"
@@ -1074,6 +1109,7 @@
      "key": "t3-f10-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "3",
       "fibers": "10",
       "width": "thick"
@@ -1096,6 +1132,7 @@
      "key": "t4-f4-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "4",
       "fibers": "4",
       "width": "thin"
@@ -1118,6 +1155,7 @@
      "key": "t4-f4-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "4",
       "fibers": "4",
       "width": "mid"
@@ -1140,6 +1178,7 @@
      "key": "t4-f4-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "4",
       "fibers": "4",
       "width": "thick"
@@ -1162,6 +1201,7 @@
      "key": "t4-f6-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "4",
       "fibers": "6",
       "width": "thin"
@@ -1184,6 +1224,7 @@
      "key": "t4-f6-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "4",
       "fibers": "6",
       "width": "mid"
@@ -1206,6 +1247,7 @@
      "key": "t4-f6-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "4",
       "fibers": "6",
       "width": "thick"
@@ -1228,6 +1270,7 @@
      "key": "t4-f8-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "4",
       "fibers": "8",
       "width": "thin"
@@ -1250,6 +1293,7 @@
      "key": "t4-f8-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "4",
       "fibers": "8",
       "width": "mid"
@@ -1272,6 +1316,7 @@
      "key": "t4-f8-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "4",
       "fibers": "8",
       "width": "thick"
@@ -1294,6 +1339,7 @@
      "key": "t4-f10-thin",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "4",
       "fibers": "10",
       "width": "thin"
@@ -1316,6 +1362,7 @@
      "key": "t4-f10-mid",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "4",
       "fibers": "10",
       "width": "mid"
@@ -1338,6 +1385,7 @@
      "key": "t4-f10-thick",
      "glb": true,
      "opts": {
+      "kind": "colored",
       "tori": "4",
       "fibers": "10",
       "width": "thick"
@@ -1355,14 +1403,52 @@
        }
       }
      ]
+    },
+    {
+     "key": "dreidel",
+     "src": "hopf_fibration/hopf_dridle.stl",
+     "opts": {
+      "kind": "dreidel"
+     },
+     "name": {
+      "he": "סביבון",
+      "en": "Spinning top"
+     },
+     "files": [
+      {
+       "src": "hopf_fibration/hopf_dridle.stl",
+       "name": {
+        "he": "סביבון",
+        "en": "Spinning top"
+       }
+      }
+     ]
     }
    ],
    "see_also": [
-    "hopf-dreidel",
     "hopf-spider",
     "mobius-sudanese"
    ],
    "options": [
+    {
+     "id": "kind",
+     "name": {
+      "he": "גרסה",
+      "en": "Version"
+     },
+     "values": [
+      {
+       "v": "colored",
+       "he": "צבעונית",
+       "en": "In color"
+      },
+      {
+       "v": "dreidel",
+       "he": "סביבון",
+       "en": "Spinning top"
+      }
+     ]
+    },
     {
      "id": "tori",
      "name": {
@@ -1448,40 +1534,6 @@
    ]
   },
   {
-   "id": "hopf-dreidel",
-   "year": 2015,
-   "fields": [
-    "topology",
-    "hopf"
-   ],
-   "color": "#c0504d",
-   "name": {
-    "he": "סביבון הופף",
-    "en": "The Hopf spinning top"
-   },
-   "full": {
-    "he": "סביבון הופף: סיבים של פיברציית הופף על ציר",
-    "en": "The Hopf spinning top: fibers of the Hopf fibration on an axis"
-   },
-   "thumb": {
-    "version": "main"
-   },
-   "versions": [
-    {
-     "key": "main",
-     "src": "hopf_fibration/hopf_dridle.stl",
-     "name": {
-      "he": "סביבון",
-      "en": "Spinning top"
-     }
-    }
-   ],
-   "see_also": [
-    "hopf-fibration",
-    "hopf-spider"
-   ]
-  },
-  {
    "id": "hopf-spider",
    "year": 2015,
    "fields": [
@@ -1536,8 +1588,7 @@
     }
    ],
    "see_also": [
-    "hopf-fibration",
-    "hopf-dreidel"
+    "hopf-fibration"
    ]
   },
   {

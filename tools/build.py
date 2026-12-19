@@ -259,7 +259,7 @@ def model_page(m, fields):
     out.append('<section class="panel js-only">\n')
     if "options" in m:
         for o in m["options"]:
-            out.append(f'<div class="group" role="group" aria-labelledby="ol-{o["id"]}"><h2 id="ol-{o["id"]}">{bi(o["name"]["he"], o["name"]["en"])}</h2><div class="choices">\n')
+            out.append(f'<div class="group" role="group" data-optgroup="{o["id"]}" aria-labelledby="ol-{o["id"]}"><h2 id="ol-{o["id"]}">{bi(o["name"]["he"], o["name"]["en"])}</h2><div class="choices">\n')
             for x in o["values"]:
                 out.append(f'  <button type="button" class="choice" data-opt="{o["id"]}" data-val="{x["v"]}" aria-pressed="false">{bi(he_text(x["he"]), esc(x["en"]))}</button>\n')
             out.append("</div></div>\n")
