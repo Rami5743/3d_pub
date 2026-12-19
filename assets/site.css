@@ -92,8 +92,14 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .empty { color: var(--muted); }
 
 /* model page */
-.back { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 0.95rem; }
-.back:hover { text-decoration: underline; }
+.back {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding-block: 6px; padding-inline: 12px 14px;
+  border: 1px solid var(--line); border-radius: 999px;
+  color: inherit; text-decoration: none; font-size: 0.95rem;
+}
+.back:hover { border-color: var(--accent); color: var(--link); }
+.back-bottom { margin-block: 36px 0; }
 html[dir="rtl"] .back .arrow { transform: scaleX(-1); }
 .back .arrow { display: inline-block; }
 

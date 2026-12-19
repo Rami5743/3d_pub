@@ -187,7 +187,9 @@ def model_page(m, fields):
 """
     out = [head(title_he, title_en, f"models/{mid}/", pre, importmap)]
     out.append('<main class="model">\n')
-    out.append(f'<a class="back" href="{pre}" data-href-en="{pre}?lang=en"><span class="arrow" aria-hidden="true">←</span>{bi("כל המודלים", "All models")}</a>\n')
+    back = (f'<a class="back" href="{pre}" data-href-en="{pre}?lang=en"><span class="arrow" aria-hidden="true">←</span>'
+            f'{bi("חזרה למודלים", "Back to the models")}</a>')
+    out.append(back + "\n")
     out.append(f'<h1>{bi(he_text(m["full"]["he"]), esc(m["full"]["en"]))}</h1>\n')
     out.append(f'<p class="meta">{bi(field_names(m, fields, "he"), field_names(m, fields, "en"))} · {m["year"]}</p>\n')
 
@@ -240,6 +242,7 @@ def model_page(m, fields):
     he_txt = (ROOT / "content" / f"{mid}.he.html").read_text().strip()
     en_txt = (ROOT / "content" / f"{mid}.en.html").read_text().strip()
     out.append(f'<article class="text">\n<div data-l="he">\n{he_txt}\n</div>\n<div data-l="en" lang="en-US">\n{en_txt}\n</div>\n</article>\n')
+    out.append(f'<p class="back-bottom">{back}</p>\n')
     out.append("</main>\n")
     out.append(f'<script type="application/json" id="model-data">{json.dumps(data)}</script>\n')
     out.append(f'<script type="module" src="{pre}assets/model.js"></script>\n</body>\n</html>\n')

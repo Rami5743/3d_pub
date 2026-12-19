@@ -130,7 +130,7 @@
     "en": "The Hopf fibration"
    },
    "full": {
-    "he": "פיברציית הופף: הספירה התלת־ממדית כאיחוד של מעגלים",
+    "he": "פיברציית הופף: הספרה התלת־ממדית כאיחוד של מעגלים",
     "en": "The Hopf fibration: the 3-sphere as a union of circles"
    },
    "thumb": {
@@ -152,29 +152,53 @@
       "he": "סביבון",
       "en": "Spinning top"
      }
-    },
+    }
+   ]
+  },
+  {
+   "id": "hopf-spider",
+   "year": 2015,
+   "fields": [
+    "topology"
+   ],
+   "color": "#3f7fbf",
+   "name": {
+    "he": "עכביש הופף",
+    "en": "The Hopf spider"
+   },
+   "full": {
+    "he": "עכביש הופף: סיבי פיברציית הופף מעל מעגל גדול",
+    "en": "The Hopf spider: the fibers of the Hopf fibration over a great circle"
+   },
+   "thumb": {
+    "version": "fibers-25",
+    "az": 30,
+    "el": 80,
+    "zoom": 1.4
+   },
+   "versions": [
     {
-     "key": "spider-20",
+     "key": "fibers-20",
      "src": "hopf_fibration/hopf_spider/hopf_v1_l_w_2.5_nphi_20_ntheta_2_low_res.stl",
      "name": {
-      "he": "מעגל גדול, 20 סיבים",
-      "en": "Great circle, 20 fibers"
+      "he": "20 סיבים",
+      "en": "20 fibers"
      }
     },
     {
-     "key": "spider-25",
+     "key": "fibers-25",
      "src": "hopf_fibration/hopf_spider/hopf_v1_l_w_2.5_nphi_25_ntheta_2_low_res.stl",
      "name": {
-      "he": "מעגל גדול, 25 סיבים",
-      "en": "Great circle, 25 fibers"
+      "he": "25 סיבים",
+      "en": "25 fibers"
      }
     },
     {
-     "key": "spider-30",
+     "key": "fibers-30",
      "src": "hopf_fibration/hopf_spider/hopf_v1_l_w_2.5_nphi_30_ntheta_2_low_res.stl",
      "name": {
-      "he": "מעגל גדול, 30 סיבים",
-      "en": "Great circle, 30 fibers"
+      "he": "30 סיבים",
+      "en": "30 fibers"
      }
     }
    ]
@@ -270,11 +294,11 @@
    ],
    "color": "#d9a441",
    "name": {
-    "he": "כדורי דנדלן",
+    "he": "ספרות דנדלן",
     "en": "Dandelin spheres"
    },
    "full": {
-    "he": "כדורי דנדלן: למה מישור חותך חרוט באליפסה",
+    "he": "ספרות דנדלן: למה מישור חותך חרוט באליפסה",
     "en": "Dandelin spheres: why a plane cuts a cone in an ellipse"
    },
    "thumb": {
@@ -301,32 +325,53 @@
    ]
   },
   {
-   "id": "platonic-duals",
+   "id": "tetrahedron-dual",
    "year": 2022,
    "fields": [
     "geometry"
    ],
    "color": "#d9a441",
    "name": {
-    "he": "גופים אפלטוניים ודואליים",
-    "en": "Platonic solids and their duals"
+    "he": "ארבעון ודואלי לו",
+    "en": "Tetrahedron and its dual"
    },
    "full": {
-    "he": "חמשת הגופים האפלטוניים, כל אחד עם הגוף הדואלי לו",
-    "en": "The five Platonic solids, each with its dual"
+    "he": "הארבעון והגוף הדואלי לו, ארבעון נוסף",
+    "en": "The tetrahedron and its dual, another tetrahedron"
    },
    "thumb": {
-    "version": "dodecahedron"
+    "version": "tetrahedron"
    },
    "versions": [
     {
      "key": "tetrahedron",
      "src": "dual_platonic_solids/tet.wrl",
      "name": {
-      "he": "ארבעון",
-      "en": "Tetrahedron"
+      "he": "ארבעון בתוך ארבעון",
+      "en": "Tetrahedron in a tetrahedron"
      }
-    },
+    }
+   ]
+  },
+  {
+   "id": "cube-octahedron",
+   "year": 2022,
+   "fields": [
+    "geometry"
+   ],
+   "color": "#d9a441",
+   "name": {
+    "he": "קובייה ותמניון",
+    "en": "Cube and octahedron"
+   },
+   "full": {
+    "he": "הקובייה והתמניון: זוג של גופים אפלטוניים דואליים",
+    "en": "The cube and the octahedron: a dual pair of Platonic solids"
+   },
+   "thumb": {
+    "version": "cube"
+   },
+   "versions": [
     {
      "key": "cube",
      "src": "dual_platonic_solids/cube.wrl",
@@ -340,32 +385,53 @@
       }
      ],
      "name": {
-      "he": "קובייה",
-      "en": "Cube"
+      "he": "תמניון בתוך קובייה",
+      "en": "Octahedron in a cube"
      }
     },
     {
      "key": "octahedron",
      "src": "dual_platonic_solids/oct.wrl",
      "name": {
-      "he": "תמניון",
-      "en": "Octahedron"
+      "he": "קובייה בתוך תמניון",
+      "en": "Cube in an octahedron"
      }
-    },
+    }
+   ]
+  },
+  {
+   "id": "dodecahedron-icosahedron",
+   "year": 2022,
+   "fields": [
+    "geometry"
+   ],
+   "color": "#d9a441",
+   "name": {
+    "he": "תריסרון ועשרימון",
+    "en": "Dodecahedron and icosahedron"
+   },
+   "full": {
+    "he": "התריסרון והעשרימון: זוג של גופים אפלטוניים דואליים",
+    "en": "The dodecahedron and the icosahedron: a dual pair of Platonic solids"
+   },
+   "thumb": {
+    "version": "dodecahedron"
+   },
+   "versions": [
     {
      "key": "dodecahedron",
      "src": "dual_platonic_solids/ded.wrl",
      "name": {
-      "he": "תריסרון",
-      "en": "Dodecahedron"
+      "he": "עשרימון בתוך תריסרון",
+      "en": "Icosahedron in a dodecahedron"
      }
     },
     {
      "key": "icosahedron",
      "src": "dual_platonic_solids/ico.wrl",
      "name": {
-      "he": "עשרימון",
-      "en": "Icosahedron"
+      "he": "תריסרון בתוך עשרימון",
+      "en": "Dodecahedron in an icosahedron"
      }
     }
    ]
