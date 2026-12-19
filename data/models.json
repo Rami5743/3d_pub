@@ -2140,39 +2140,39 @@
     "en": "The adjoint orbits of SL₂(ℝ)"
    },
    "thumb": {
-    "version": "standard-clean"
+    "version": "symmetric-clean"
    },
    "versions": [
     {
-     "key": "standard-clean",
+     "key": "symmetric-clean",
      "glb": true,
      "opts": {
-      "basis": "standard",
+      "basis": "symmetric",
       "kind": "clean"
      },
      "name": {
-      "he": "בסיס סטנדרטי, בלי המוטות המחברים",
-      "en": "Standard basis, Without the connecting rods"
+      "he": "בסיס סימטרי, בלי המוטות המחברים",
+      "en": "Symmetric basis, without the connecting rods"
      },
      "files": []
     },
     {
-     "key": "standard-print",
+     "key": "symmetric-print",
      "glb": true,
      "opts": {
-      "basis": "standard",
+      "basis": "symmetric",
       "kind": "print"
      },
      "name": {
-      "he": "בסיס סטנדרטי, להדפסה, עם המוטות המחברים",
-      "en": "Standard basis, For printing, with the connecting rods"
+      "he": "בסיס סימטרי, להדפסה, עם המוטות המחברים",
+      "en": "Symmetric basis, for printing, with the connecting rods"
      },
      "files": [
       {
        "src": "sl2_orbits/sl2_orbits.wrl",
        "name": {
-        "he": "המודל להדפסה, בבסיס הסטנדרטי (VRML, עם צבעים)",
-        "en": "The model for printing, standard basis (VRML, with colors)"
+        "he": "המודל להדפסה, בבסיס הסימטרי (VRML, עם צבעים)",
+        "en": "The model for printing, symmetric basis (VRML, with colors)"
        }
       }
      ]
@@ -2186,7 +2186,7 @@
      },
      "name": {
       "he": "בסיס E, H, F, בלי המוטות המחברים",
-      "en": "Basis E, H, F, Without the connecting rods"
+      "en": "Basis E, H, F, without the connecting rods"
      },
      "files": []
     },
@@ -2199,7 +2199,7 @@
      },
      "name": {
       "he": "בסיס E, H, F, להדפסה, עם המוטות המחברים",
-      "en": "Basis E, H, F, For printing, with the connecting rods"
+      "en": "Basis E, H, F, for printing, with the connecting rods"
      },
      "files": [
       {
@@ -2225,9 +2225,9 @@
      },
      "values": [
       {
-       "v": "standard",
-       "he": "בסיס סטנדרטי",
-       "en": "Standard basis"
+       "v": "symmetric",
+       "he": "בסיס סימטרי",
+       "en": "Symmetric basis"
       },
       {
        "v": "ehf",
