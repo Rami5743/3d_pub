@@ -1,0 +1,118 @@
+<!--
+  bilingual-page: the three pieces every Hebrew/English page carries.
+  Copy each block to the place its heading names. Nothing here depends on
+  the page's own styles beyond two optional custom properties,
+  --line (a border colour) and --accent (the active flag's border).
+-->
+
+<!-- ============================================================
+     1. In <head>, right after <title>. Runs before the first paint,
+        so the page is never shown in the wrong language.
+     ============================================================ -->
+<script>
+(function () {
+  "use strict";
+  // The address uses the short codes; <html lang> carries the full tag,
+  // because the English is American English, as the flag says.
+  var DIR = { he: "rtl", en: "ltr" };
+  var TAG = { he: "he", en: "en-US" };
+  var DEFAULT = "he";
+  var root = document.documentElement;
+
+  // The address alone decides: bare = Hebrew, ?lang=en = English.
+  // #en is accepted too, for pages that used to switch by hash.
+  function fromAddress() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (DIR[q]) return q;
+    if (location.hash === "#en") return "en";
+    return DEFAULT;
+  }
+
+  function apply(lang) {
+    root.lang = TAG[lang];
+    root.dir = DIR[lang];
+    var t = root.getAttribute("data-title-" + lang);
+    if (t) document.title = t;
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
+    });
+    // A link whose target has an English version of its own says so in
+    // data-href-en; the Hebrew target is remembered the first time round.
+    document.querySelectorAll("a[data-href-en]").forEach(function (a) {
+      if (!a.hasAttribute("data-href-he")) a.setAttribute("data-href-he", a.getAttribute("href"));
+      a.setAttribute("href", a.getAttribute("data-href-" + lang));
+    });
+  }
+
+  function choose(lang) {
+    var url = new URL(location.href);
+    url.searchParams.delete("lang");
+    if (url.hash === "#en") url.hash = "";
+    if (lang !== DEFAULT) url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+    apply(lang);
+  }
+
+  var lang = fromAddress();
+  root.lang = TAG[lang];
+  root.dir = DIR[lang];
+  document.addEventListener("DOMContentLoaded", function () { apply(lang); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-set-lang]");
+    if (!b || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    lang = b.getAttribute("data-set-lang");
+    choose(lang);
+  });
+})();
+</script>
+
+<!-- ============================================================
+     2. In the page's <style>.
+     ============================================================ -->
+<style>
+  /* Each text exists twice, marked data-l="he" and data-l="en";
+     only the one matching the page's language is shown. */
+  html[lang="he"] [data-l="en"],
+  html[lang|="en"] [data-l="he"] { display: none !important; }
+
+  /* Text kept in the other script is isolated, so the commas and spaces
+     around it keep their places: "ק, ו, פ and ט" stays in that order. */
+  [translate="no"] { unicode-bidi: isolate; }
+
+  .lang-switch { display: flex; gap: 6px; }
+  .lang-switch a {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding-block: 3px; padding-inline: 4px 9px;
+    border: 1px solid var(--line, #d9d6cd); border-radius: 7px;
+    color: inherit; text-decoration: none; font-size: 0.85rem; line-height: 1.4;
+    opacity: 0.55; transition: opacity .15s ease, border-color .15s ease;
+  }
+  .lang-switch a:hover { opacity: 0.85; }
+  .lang-switch a:focus-visible { outline: 2px solid var(--accent, #333); outline-offset: 2px; }
+  html[lang="he"] .lang-switch [data-set-lang="he"],
+  html[lang|="en"] .lang-switch [data-set-lang="en"] {
+    opacity: 1; border-color: var(--accent, #333);
+  }
+  .lang-switch svg { width: 24px; height: 17px; display: block; flex: none; border-radius: 2px; }
+</style>
+
+<!-- ============================================================
+     3. In <body>, where the switch should sit (usually a top bar,
+        pushed to the inline end). Each button is a flag and the name of
+        the language in that language; neither name has data-l, so both
+        stay visible whatever the page's language. Each button has its own
+        dir, so it reads the same way in a Hebrew page and an English one. The links are the
+        direct addresses, so they also work as plain links and can be
+        opened in a new tab.
+     ============================================================ -->
+<nav class="lang-switch" aria-label="שפה · Language">
+  <a href="?lang=he" data-set-lang="he" hreflang="he" lang="he" dir="rtl">
+    <svg viewBox="0 0 33 24" aria-hidden="true"><rect width="33" height="24" fill="#fff"/><rect y="2.5" width="33" height="3" fill="#0038b8"/><rect y="18.5" width="33" height="3" fill="#0038b8"/><g fill="none" stroke="#0038b8" stroke-width="1.1"><path d="M16.5 7.6l3.4 5.9h-6.8z"/><path d="M16.5 16.4l-3.4-5.9h6.8z"/></g></svg>
+    <span>עברית</span>
+  </a>
+  <a href="?lang=en" data-set-lang="en" hreflang="en-US" lang="en-US" dir="ltr">
+    <svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#b22234"/><rect y="2.308" width="60" height="2.308" fill="#fff"/><rect y="6.923" width="60" height="2.308" fill="#fff"/><rect y="11.538" width="60" height="2.308" fill="#fff"/><rect y="16.154" width="60" height="2.308" fill="#fff"/><rect y="20.769" width="60" height="2.308" fill="#fff"/><rect y="25.385" width="60" height="2.308" fill="#fff"/><rect width="24" height="16.154" fill="#3c3b6e"/><g fill="#fff"><circle cx="3.43" cy="1.62" r="0.62"/><circle cx="6.86" cy="1.62" r="0.62"/><circle cx="10.29" cy="1.62" r="0.62"/><circle cx="13.71" cy="1.62" r="0.62"/><circle cx="17.14" cy="1.62" r="0.62"/><circle cx="20.57" cy="1.62" r="0.62"/><circle cx="4.0" cy="3.23" r="0.62"/><circle cx="8.0" cy="3.23" r="0.62"/><circle cx="12.0" cy="3.23" r="0.62"/><circle cx="16.0" cy="3.23" r="0.62"/><circle cx="20.0" cy="3.23" r="0.62"/><circle cx="3.43" cy="4.85" r="0.62"/><circle cx="6.86" cy="4.85" r="0.62"/><circle cx="10.29" cy="4.85" r="0.62"/><circle cx="13.71" cy="4.85" r="0.62"/><circle cx="17.14" cy="4.85" r="0.62"/><circle cx="20.57" cy="4.85" r="0.62"/><circle cx="4.0" cy="6.46" r="0.62"/><circle cx="8.0" cy="6.46" r="0.62"/><circle cx="12.0" cy="6.46" r="0.62"/><circle cx="16.0" cy="6.46" r="0.62"/><circle cx="20.0" cy="6.46" r="0.62"/><circle cx="3.43" cy="8.08" r="0.62"/><circle cx="6.86" cy="8.08" r="0.62"/><circle cx="10.29" cy="8.08" r="0.62"/><circle cx="13.71" cy="8.08" r="0.62"/><circle cx="17.14" cy="8.08" r="0.62"/><circle cx="20.57" cy="8.08" r="0.62"/><circle cx="4.0" cy="9.69" r="0.62"/><circle cx="8.0" cy="9.69" r="0.62"/><circle cx="12.0" cy="9.69" r="0.62"/><circle cx="16.0" cy="9.69" r="0.62"/><circle cx="20.0" cy="9.69" r="0.62"/><circle cx="3.43" cy="11.31" r="0.62"/><circle cx="6.86" cy="11.31" r="0.62"/><circle cx="10.29" cy="11.31" r="0.62"/><circle cx="13.71" cy="11.31" r="0.62"/><circle cx="17.14" cy="11.31" r="0.62"/><circle cx="20.57" cy="11.31" r="0.62"/><circle cx="4.0" cy="12.92" r="0.62"/><circle cx="8.0" cy="12.92" r="0.62"/><circle cx="12.0" cy="12.92" r="0.62"/><circle cx="16.0" cy="12.92" r="0.62"/><circle cx="20.0" cy="12.92" r="0.62"/><circle cx="3.43" cy="14.54" r="0.62"/><circle cx="6.86" cy="14.54" r="0.62"/><circle cx="10.29" cy="14.54" r="0.62"/><circle cx="13.71" cy="14.54" r="0.62"/><circle cx="17.14" cy="14.54" r="0.62"/><circle cx="20.57" cy="14.54" r="0.62"/></g></svg>
+    <span>English</span>
+  </a>
+</nav>

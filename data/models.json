@@ -1,0 +1,535 @@
+{
+ "fields": {
+  "topology": {
+   "he": "טופולוגיה",
+   "en": "Topology"
+  },
+  "geometry": {
+   "he": "גאומטריה",
+   "en": "Geometry"
+  },
+  "algebraic-geometry": {
+   "he": "גאומטריה אלגברית",
+   "en": "Algebraic geometry"
+  },
+  "lie-theory": {
+   "he": "תורת לי",
+   "en": "Lie theory"
+  }
+ },
+ "models": [
+  {
+   "id": "boy-surface",
+   "year": 2020,
+   "fields": [
+    "topology"
+   ],
+   "color": "#d9a441",
+   "name": {
+    "he": "משטח בוי",
+    "en": "Boy's surface"
+   },
+   "full": {
+    "he": "משטח בוי: המישור הפרויקטיבי הממשי במרחב",
+    "en": "Boy's surface: the real projective plane in space"
+   },
+   "thumb": {
+    "version": "smooth",
+    "az": 35,
+    "el": 20
+   },
+   "versions": [
+    {
+     "key": "grid",
+     "src": "boy_surfece/Boy_greed.stl",
+     "name": {
+      "he": "עם קווי רשת",
+      "en": "With grid lines"
+     }
+    },
+    {
+     "key": "smooth",
+     "src": "boy_surfece/Boy.stl",
+     "name": {
+      "he": "חלק",
+      "en": "Smooth"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mobius-sudanese",
+   "year": 2018,
+   "fields": [
+    "topology"
+   ],
+   "color": "#3f7fbf",
+   "name": {
+    "he": "טבעת מביוס הסודנית",
+    "en": "The Sudanese Möbius band"
+   },
+   "full": {
+    "he": "טבעת מביוס הסודנית: טבעת מביוס ששפתה מעגל",
+    "en": "The Sudanese Möbius band: a Möbius band whose edge is a round circle"
+   },
+   "thumb": {
+    "version": "grid"
+   },
+   "versions": [
+    {
+     "key": "smooth",
+     "src": "mobius_shell/mobius_shell.stl",
+     "name": {
+      "he": "חלקה",
+      "en": "Smooth"
+     }
+    },
+    {
+     "key": "smooth-base",
+     "src": "mobius_shell/mobius_shell_with_flat_base.stl",
+     "name": {
+      "he": "חלקה, עם בסיס שטוח",
+      "en": "Smooth, with a flat base"
+     }
+    },
+    {
+     "key": "grid",
+     "src": "mobius_shell/mobius_shell_with_greed_lines.stl",
+     "name": {
+      "he": "עם קווי רשת",
+      "en": "With grid lines"
+     }
+    },
+    {
+     "key": "grid-base",
+     "src": "mobius_shell/mobius_shell_with_greed_lines_and_flat_base.stl",
+     "name": {
+      "he": "עם קווי רשת ובסיס שטוח",
+      "en": "With grid lines and a flat base"
+     }
+    },
+    {
+     "key": "stand",
+     "src": "mobius_shell/base.stl",
+     "name": {
+      "he": "מעמד",
+      "en": "Stand"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hopf-fibration",
+   "year": 2015,
+   "fields": [
+    "topology"
+   ],
+   "color": "#c0504d",
+   "name": {
+    "he": "פיברציית הופף",
+    "en": "The Hopf fibration"
+   },
+   "full": {
+    "he": "פיברציית הופף: הספירה התלת־ממדית כאיחוד של מעגלים",
+    "en": "The Hopf fibration: the 3-sphere as a union of circles"
+   },
+   "thumb": {
+    "version": "colored"
+   },
+   "versions": [
+    {
+     "key": "colored",
+     "src": "hopf_fibration/hopf_fibration.wrl",
+     "name": {
+      "he": "צבעונית",
+      "en": "In color"
+     }
+    },
+    {
+     "key": "dreidel",
+     "src": "hopf_fibration/hopf_dridle.stl",
+     "name": {
+      "he": "סביבון",
+      "en": "Spinning top"
+     }
+    },
+    {
+     "key": "spider-20",
+     "src": "hopf_fibration/hopf_spider/hopf_v1_l_w_2.5_nphi_20_ntheta_2_low_res.stl",
+     "name": {
+      "he": "מעגל גדול, 20 סיבים",
+      "en": "Great circle, 20 fibers"
+     }
+    },
+    {
+     "key": "spider-25",
+     "src": "hopf_fibration/hopf_spider/hopf_v1_l_w_2.5_nphi_25_ntheta_2_low_res.stl",
+     "name": {
+      "he": "מעגל גדול, 25 סיבים",
+      "en": "Great circle, 25 fibers"
+     }
+    },
+    {
+     "key": "spider-30",
+     "src": "hopf_fibration/hopf_spider/hopf_v1_l_w_2.5_nphi_30_ntheta_2_low_res.stl",
+     "name": {
+      "he": "מעגל גדול, 30 סיבים",
+      "en": "Great circle, 30 fibers"
+     }
+    }
+   ]
+  },
+  {
+   "id": "moore-space",
+   "year": 2023,
+   "fields": [
+    "topology"
+   ],
+   "color": "#5a9e6f",
+   "name": {
+    "he": "מרחב מור",
+    "en": "A Moore space"
+   },
+   "full": {
+    "he": "מרחב מור: דיסק ששפתו מלופפת שלוש פעמים סביב מעגל",
+    "en": "A Moore space: a disk whose edge winds three times around a circle"
+   },
+   "thumb": {
+    "el": 20,
+    "az": 120
+   },
+   "versions": [
+    {
+     "key": "main",
+     "src": "moor_space/moor_space.stl",
+     "name": {
+      "he": "חצי מודל",
+      "en": "Half model"
+     }
+    }
+   ]
+  },
+  {
+   "id": "barycentric-subdivision",
+   "year": 2022,
+   "fields": [
+    "topology"
+   ],
+   "color": "#8e6bbf",
+   "name": {
+    "he": "חלוקה בריצנטרית",
+    "en": "Barycentric subdivision"
+   },
+   "full": {
+    "he": "חלוקה בריצנטרית של ארבעון: החלוקה הראשונה והשנייה",
+    "en": "Barycentric subdivision of a tetrahedron: the first and the second"
+   },
+   "thumb": {
+    "version": "skeleton-1"
+   },
+   "versions": [
+    {
+     "key": "skeleton-1",
+     "src": "baricentric_subdivisions/bari_skal_1.stl",
+     "name": {
+      "he": "חלוקה ראשונה, מקצועות",
+      "en": "First subdivision, edges"
+     }
+    },
+    {
+     "key": "skeleton-2",
+     "src": "baricentric_subdivisions/bari_skal_2.stl",
+     "name": {
+      "he": "חלוקה שנייה, מקצועות",
+      "en": "Second subdivision, edges"
+     }
+    },
+    {
+     "key": "solid-1",
+     "src": "baricentric_subdivisions/bari_1.stl",
+     "name": {
+      "he": "חלוקה ראשונה, משולשים",
+      "en": "First subdivision, triangles"
+     }
+    },
+    {
+     "key": "solid-2",
+     "src": "baricentric_subdivisions/bari_2.stl",
+     "name": {
+      "he": "חלוקה שנייה, משולשים",
+      "en": "Second subdivision, triangles"
+     }
+    }
+   ]
+  },
+  {
+   "id": "conic-sections",
+   "year": 2022,
+   "fields": [
+    "geometry"
+   ],
+   "color": "#d9a441",
+   "name": {
+    "he": "כדורי דנדלן",
+    "en": "Dandelin spheres"
+   },
+   "full": {
+    "he": "כדורי דנדלן: למה מישור חותך חרוט באליפסה",
+    "en": "Dandelin spheres: why a plane cuts a cone in an ellipse"
+   },
+   "thumb": {
+    "version": "thick",
+    "el": 15
+   },
+   "versions": [
+    {
+     "key": "thick",
+     "src": "Cone_section/Cone_section.wrl",
+     "name": {
+      "he": "עבה",
+      "en": "Thick"
+     }
+    },
+    {
+     "key": "thin",
+     "src": "Cone_section/Cone_section_thin.wrl",
+     "name": {
+      "he": "דק",
+      "en": "Thin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "platonic-duals",
+   "year": 2022,
+   "fields": [
+    "geometry"
+   ],
+   "color": "#d9a441",
+   "name": {
+    "he": "גופים אפלטוניים ודואליים",
+    "en": "Platonic solids and their duals"
+   },
+   "full": {
+    "he": "חמשת הגופים האפלטוניים, כל אחד עם הגוף הדואלי לו",
+    "en": "The five Platonic solids, each with its dual"
+   },
+   "thumb": {
+    "version": "dodecahedron"
+   },
+   "versions": [
+    {
+     "key": "tetrahedron",
+     "src": "dual_platonic_solids/tet.wrl",
+     "name": {
+      "he": "ארבעון",
+      "en": "Tetrahedron"
+     }
+    },
+    {
+     "key": "cube",
+     "src": "dual_platonic_solids/cube.wrl",
+     "extra": [
+      {
+       "src": "dual_platonic_solids/cube.stl",
+       "name": {
+        "he": "בצבע אחד",
+        "en": "one color"
+       }
+      }
+     ],
+     "name": {
+      "he": "קובייה",
+      "en": "Cube"
+     }
+    },
+    {
+     "key": "octahedron",
+     "src": "dual_platonic_solids/oct.wrl",
+     "name": {
+      "he": "תמניון",
+      "en": "Octahedron"
+     }
+    },
+    {
+     "key": "dodecahedron",
+     "src": "dual_platonic_solids/ded.wrl",
+     "name": {
+      "he": "תריסרון",
+      "en": "Dodecahedron"
+     }
+    },
+    {
+     "key": "icosahedron",
+     "src": "dual_platonic_solids/ico.wrl",
+     "name": {
+      "he": "עשרימון",
+      "en": "Icosahedron"
+     }
+    }
+   ]
+  },
+  {
+   "id": "prism-pyramids",
+   "year": 2017,
+   "fields": [
+    "geometry"
+   ],
+   "color": "#d9a441",
+   "name": {
+    "he": "מנסרה ושלוש פירמידות",
+    "en": "A prism and three pyramids"
+   },
+   "full": {
+    "he": "חלוקת מנסרה משולשת לשלוש פירמידות שוות נפח",
+    "en": "A triangular prism cut into three pyramids of equal volume"
+   },
+   "thumb": {
+    "version": "frame",
+    "el": 40,
+    "az": 70
+   },
+   "versions": [
+    {
+     "key": "pyramid-1",
+     "src": "prisem_patition_peramids_of_equle_vol/pyr1_rnd_1.stl",
+     "name": {
+      "he": "פירמידה ראשונה",
+      "en": "First pyramid"
+     }
+    },
+    {
+     "key": "pyramid-2",
+     "src": "prisem_patition_peramids_of_equle_vol/pyr2_rnd_1.stl",
+     "name": {
+      "he": "פירמידה שנייה",
+      "en": "Second pyramid"
+     }
+    },
+    {
+     "key": "pyramid-3",
+     "src": "prisem_patition_peramids_of_equle_vol/pyr3_rnd_1.stl",
+     "name": {
+      "he": "פירמידה שלישית",
+      "en": "Third pyramid"
+     }
+    },
+    {
+     "key": "frame",
+     "src": "prisem_patition_peramids_of_equle_vol/box_greed_frame_based_10_rnd.stl",
+     "name": {
+      "he": "מסגרת המנסרה",
+      "en": "Frame of the prism"
+     }
+    }
+   ]
+  },
+  {
+   "id": "toric-fan",
+   "year": 2018,
+   "fields": [
+    "algebraic-geometry"
+   ],
+   "color": "#3f7fbf",
+   "name": {
+    "he": "מניפה של יריעה טורית",
+    "en": "The fan of a toric variety"
+   },
+   "full": {
+    "he": "המניפה של יריעה טורית שלמה שאינה פרויקטיבית",
+    "en": "The fan of a complete toric variety that is not projective"
+   },
+   "thumb": {
+    "el": 40,
+    "az": 120
+   },
+   "versions": [
+    {
+     "key": "main",
+     "src": "fan_of_non_proj_var/fan_of_non_proj_var.stl",
+     "name": {
+      "he": "המניפה",
+      "en": "The fan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "root-systems",
+   "year": 2022,
+   "fields": [
+    "lie-theory"
+   ],
+   "color": "#d9a441",
+   "name": {
+    "he": "מערכות שורשים",
+    "en": "Root systems"
+   },
+   "full": {
+    "he": "מערכות השורשים A₃, B₃ ו־C₃",
+    "en": "The root systems A₃, B₃ and C₃"
+   },
+   "thumb": {
+    "version": "b3",
+    "el": 25,
+    "az": 30
+   },
+   "versions": [
+    {
+     "key": "a3",
+     "src": "root_systems/A3.wrl",
+     "name": {
+      "he": "A₃",
+      "en": "A₃"
+     }
+    },
+    {
+     "key": "b3",
+     "src": "root_systems/B3.wrl",
+     "name": {
+      "he": "B₃",
+      "en": "B₃"
+     }
+    },
+    {
+     "key": "c3",
+     "src": "root_systems/C3.wrl",
+     "name": {
+      "he": "C₃",
+      "en": "C₃"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sl2-orbits",
+   "year": 2022,
+   "fields": [
+    "lie-theory"
+   ],
+   "color": "#d9a441",
+   "name": {
+    "he": "מסלולי SL₂",
+    "en": "Orbits of SL₂"
+   },
+   "full": {
+    "he": "מסלולי הפעולה הצמודה של SL₂(ℝ)",
+    "en": "The adjoint orbits of SL₂(ℝ)"
+   },
+   "thumb": {
+    "el": 10
+   },
+   "versions": [
+    {
+     "key": "main",
+     "src": "sl2_orbits/sl2_orbits.wrl",
+     "name": {
+      "he": "המסלולים",
+      "en": "The orbits"
+     }
+    }
+   ]
+  }
+ ]
+}

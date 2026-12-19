@@ -1,0 +1,307 @@
+#!/usr/bin/env python3
+"""Build the site from data/models.json and content/.
+
+    python3 tools/build.py                 # pages only
+    python3 tools/build.py --downloads DIR # also the download files, from the
+                                           # To_print folder of the archive
+
+Writes index.html, models/<id>/index.html and, with --downloads,
+files/<id>/download/*.
+"""
+import argparse
+import html
+import json
+import re
+import shutil
+import struct
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE_URL = "https://rami5743.github.io/3d_pub/"
+
+SITE = {"he": "מודלים מתמטיים בתלת־ממד", "en": "Mathematical models in 3D"}
+
+PALETTE = [
+    ("#d9a441", "זהב", "Gold"),
+    ("#c0504d", "אדום", "Red"),
+    ("#3f7fbf", "כחול", "Blue"),
+    ("#5a9e6f", "ירוק", "Green"),
+    ("#8e6bbf", "סגול", "Purple"),
+    ("#ebe6da", "לבן שבור", "Off-white"),
+    ("#4a4a4a", "אפור כהה", "Dark gray"),
+]
+
+FORMAT = {".stl": "STL", ".wrl": "VRML"}
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def he_text(s):
+    """Escape a Hebrew string and mark the Latin symbols in it (SL₂(ℝ), A₃) as kept on purpose."""
+    out, pos = [], 0
+    for m in re.finditer(r"[A-Za-z][A-Za-z0-9₀-₉ℝ()]*", s):
+        out.append(esc(s[pos:m.start()]))
+        out.append(f'<span translate="no">{esc(m.group(0))}</span>')
+        pos = m.end()
+    out.append(esc(s[pos:]))
+    return "".join(out)
+
+
+def bi(he, en, tag="span", attrs=""):
+    """The same text twice, one per language."""
+    a = f" {attrs}" if attrs else ""
+    return f'<{tag}{a} data-l="he">{he}</{tag}><{tag}{a} data-l="en" lang="en-US">{en}</{tag}>'
+
+
+def lang_pieces():
+    src = (ROOT / "tools" / "lang-switch.html").read_text()
+    # each piece starts at the beginning of a line; the comments only mention them
+    script = re.search(r"^<script>$.*?^</script>", src, re.S | re.M).group(0)
+    style = re.search(r"^<style>$(.*?)^</style>", src, re.S | re.M).group(1)
+    nav = re.search(r'^<nav class="lang-switch".*?^</nav>', src, re.S | re.M).group(0)
+    return script, style, nav
+
+
+LANG_SCRIPT, LANG_STYLE, LANG_NAV = lang_pieces()
+
+
+def head(title_he, title_en, path, prefix, extra=""):
+    url = BASE_URL + path
+    return f"""<!doctype html>
+<html lang="he" dir="rtl" data-title-he="{esc(title_he)}" data-title-en="{esc(title_en)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title_he)}</title>
+{LANG_SCRIPT}
+<script>document.documentElement.classList.add("js");</script>
+<link rel="alternate" hreflang="he" href="{url}">
+<link rel="alternate" hreflang="en-US" href="{url}?lang=en">
+<link rel="alternate" hreflang="x-default" href="{url}">
+<link rel="stylesheet" href="{prefix}assets/site.css">
+<style>{LANG_STYLE}</style>
+{extra}</head>
+<body>
+<header class="top">
+  <a class="brand" href="{prefix}" data-href-en="{prefix}?lang=en">{bi(SITE["he"], SITE["en"])}</a>
+  {LANG_NAV}
+</header>
+"""
+
+
+def field_names(m, fields, lang):
+    return " · ".join(fields[f][lang] for f in m["fields"])
+
+
+# ---------------------------------------------------------------- downloads
+
+def stl_to_binary(src, dst):
+    """Write an STL as binary STL (ASCII files are five times larger)."""
+    data = src.read_bytes()
+    is_ascii = data[:5].lower() == b"solid" and b"facet" in data[:1000]
+    if not is_ascii:
+        # some binary files carry color in the header; keep the geometry only
+        n = struct.unpack("<I", data[80:84])[0]
+        body = np.frombuffer(data, dtype=np.uint8, count=n * 50, offset=84).reshape(n, 50).copy()
+        body[:, 48:50] = 0
+        dst.write_bytes(b"binary STL".ljust(80, b" ") + struct.pack("<I", n) + body.tobytes())
+        return
+    nums = re.findall(rb"vertex\s+(\S+)\s+(\S+)\s+(\S+)", data)
+    v = np.array(nums, dtype=np.float32).reshape(-1, 3, 3)
+    nrm = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0])
+    ln = np.linalg.norm(nrm, axis=1, keepdims=True)
+    nrm = np.divide(nrm, ln, out=np.zeros_like(nrm), where=ln > 0)
+    rec = np.zeros(len(v), dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
+    rec["n"], rec["v"] = nrm, v
+    dst.write_bytes(b"binary STL".ljust(80, b" ") + struct.pack("<I", len(v)) + rec.tobytes())
+
+
+def downloads_of(m):
+    """(file name, source path in To_print, name he, name en) for each download."""
+    out = []
+    for v in m["versions"]:
+        ext = Path(v["src"]).suffix.lower()
+        out.append((f'{m["id"]}-{v["key"]}{ext}', v["src"], v["name"]["he"], v["name"]["en"]))
+        for x in v.get("extra", []):
+            ext = Path(x["src"]).suffix.lower()
+            slug = re.sub(r"[^a-z0-9]+", "-", x["name"]["en"].lower()).strip("-")
+            out.append((f'{m["id"]}-{v["key"]}-{slug}{ext}', x["src"],
+                        f'{v["name"]["he"]}, {x["name"]["he"]}', f'{v["name"]["en"]}, {x["name"]["en"]}'))
+    return out
+
+
+def make_downloads(models, src_dir):
+    for m in models:
+        d = ROOT / "files" / m["id"] / "download"
+        if d.exists():
+            shutil.rmtree(d)
+        d.mkdir(parents=True)
+        for fname, src, _, _ in downloads_of(m):
+            s = src_dir / src
+            if s.suffix.lower() == ".stl":
+                stl_to_binary(s, d / fname)
+            else:
+                shutil.copyfile(s, d / fname)
+            print(f"  {d / fname}  {(d / fname).stat().st_size / 1e6:.1f} MB")
+
+
+# ---------------------------------------------------------------- pages
+
+def glb_has_color(path):
+    data = path.read_bytes()
+    n = struct.unpack("<I", data[12:16])[0]
+    gltf = json.loads(data[20:20 + n])
+    return any("COLOR_0" in p["attributes"] for mesh in gltf["meshes"] for p in mesh["primitives"])
+
+
+def size_text(nbytes):
+    if nbytes < 1e6:
+        k = max(1, round(nbytes / 1e3))
+        return f"{k} ק״ב", f"{k} KB"
+    s = f"{nbytes / 1e6:.1f}"
+    return f"{s} מ״ב", f"{s} MB"
+
+
+def model_page(m, fields):
+    mid = m["id"]
+    title_he = f'{m["full"]["he"]} · {SITE["he"]}'
+    title_en = f'{m["full"]["en"]} · {SITE["en"]}'
+    pre = "../../"
+    versions = []
+    for v in m["versions"]:
+        glb = ROOT / "files" / mid / f'{v["key"]}.glb'
+        versions.append({"key": v["key"], "glb": f'{pre}files/{mid}/{v["key"]}.glb', "colored": glb_has_color(glb)})
+    default_v = m.get("thumb", {}).get("version", m["versions"][0]["key"])
+    any_colored = any(v["colored"] for v in versions)
+    view = {k: m["thumb"][k] for k in ("az", "el", "zoom") if k in m.get("thumb", {})}
+    data = {"versions": versions, "default": default_v, "color": m["color"], "view": view}
+
+    importmap = f"""<script type="importmap">{{"imports": {{"three": "{pre}assets/vendor/three/three.module.js", "three/addons/": "{pre}assets/vendor/three/addons/"}}}}</script>
+<link rel="modulepreload" href="{pre}assets/vendor/three/three.core.js">
+"""
+    out = [head(title_he, title_en, f"models/{mid}/", pre, importmap)]
+    out.append('<main class="model">\n')
+    out.append(f'<a class="back" href="{pre}" data-href-en="{pre}?lang=en"><span class="arrow" aria-hidden="true">←</span>{bi("כל המודלים", "All models")}</a>\n')
+    out.append(f'<h1>{bi(he_text(m["full"]["he"]), esc(m["full"]["en"]))}</h1>\n')
+    out.append(f'<p class="meta">{bi(field_names(m, fields, "he"), field_names(m, fields, "en"))} · {m["year"]}</p>\n')
+
+    # viewer
+    out.append(f"""<section class="stage" id="stage">
+  <div class="viewer" id="viewer">
+    <img class="poster" src="{pre}thumbs/{mid}.jpg" alt="{esc(m["full"]["he"])}" width="640" height="640">
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="error" hidden>{bi("לא הצלחנו להציג את המודל בדפדפן הזה.", "The model could not be shown in this browser.")}</p>
+  </div>
+  <div class="tools js-only">
+    <button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4.5h4.5"/></svg>{bi("מבט התחלתי", "Reset view")}</button>
+    <button type="button" id="rotate" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c4.4 0 8 1.8 8 4s-3.6 4-8 4-8-1.8-8-4 3.6-4 8-4z"/><path d="M14 16l-2 2.5 2 2.5"/><path d="M20 9v4c0 2.2-3.6 4-8 4"/></svg>{bi("סיבוב אוטומטי", "Auto-rotate")}</button>
+    <button type="button" id="fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>{bi("מסך מלא", "Full screen")}</button>
+  </div>
+  <p class="hint js-only">{bi("גררו כדי לסובב, גללו או צבטו כדי להתקרב.", "Drag to rotate; scroll or pinch to zoom.")}</p>
+</section>
+""")
+
+    # controls
+    out.append('<section class="panel js-only">\n')
+    if len(m["versions"]) > 1:
+        out.append(f'<div class="group" role="group" aria-labelledby="vl"><h2 id="vl">{bi("גרסה", "Version")}</h2><div class="choices">\n')
+        for v in m["versions"]:
+            out.append(f'  <button type="button" class="choice" data-version="{v["key"]}" aria-pressed="false">{bi(he_text(v["name"]["he"]), esc(v["name"]["en"]))}</button>\n')
+        out.append("</div></div>\n")
+    out.append(f'<div class="group" role="group" aria-labelledby="cl"><h2 id="cl">{bi("צבע", "Color")}</h2><div class="swatches">\n')
+    if any_colored:
+        out.append(f'  <button type="button" class="swatch original" data-color="original" aria-pressed="false"><span class="chip"></span>{bi("הצבעים של המודל", "Model colors")}</button>\n')
+    for hexc, he, en in PALETTE:
+        out.append(f'  <button type="button" class="swatch" data-color="{hexc}" aria-pressed="false"><span class="chip" style="background:{hexc}"></span><span class="sr">{bi(he, en)}</span></button>\n')
+    out.append(f'  <button type="button" class="swatch height" data-color="height" aria-pressed="false"><span class="chip"></span>{bi("לפי גובה", "By height")}</button>\n')
+    out.append(f'  <label class="swatch custom"><input type="color" id="custom" value="{m["color"]}"><span>{bi("צבע אחר", "Other color")}</span></label>\n')
+    out.append("</div></div>\n</section>\n")
+
+    # downloads
+    out.append(f'<section class="downloads"><h2>{bi("הורדת קבצים", "Download files")}</h2>\n')
+    out.append(f'<p class="note">{bi("קבצי <span translate=\"no\">STL</span> מתאימים להדפסה בתלת־ממד. קבצי <span translate=\"no\">VRML</span> שומרים גם את הצבעים.", "STL files are ready for 3D printing. VRML files also keep the colors.")}</p>\n<ul>\n')
+    for fname, src, he, en in downloads_of(m):
+        p = ROOT / "files" / mid / "download" / fname
+        ext = Path(fname).suffix.lower()
+        sh, se = size_text(p.stat().st_size) if p.exists() else ("", "")
+        out.append(f'  <li><a href="{pre}files/{mid}/download/{fname}" download>'
+                   f'<span class="name">{bi(he_text(he), esc(en))}</span>'
+                   f'<span class="fmt" translate="no">{FORMAT[ext]}</span>'
+                   f'<span class="size">{bi(sh, se)}</span></a></li>\n')
+    out.append("</ul></section>\n")
+
+    # text
+    he_txt = (ROOT / "content" / f"{mid}.he.html").read_text().strip()
+    en_txt = (ROOT / "content" / f"{mid}.en.html").read_text().strip()
+    out.append(f'<article class="text">\n<div data-l="he">\n{he_txt}\n</div>\n<div data-l="en" lang="en-US">\n{en_txt}\n</div>\n</article>\n')
+    out.append("</main>\n")
+    out.append(f'<script type="application/json" id="model-data">{json.dumps(data)}</script>\n')
+    out.append(f'<script type="module" src="{pre}assets/model.js"></script>\n</body>\n</html>\n')
+    return "".join(out)
+
+
+def index_page(models, fields):
+    out = [head(SITE["he"], SITE["en"], "", "")]
+    out.append('<main class="gallery">\n')
+    out.append(f'<h1>{bi(SITE["he"], SITE["en"])}</h1>\n')
+    out.append(bi("מודלים של אובייקטים מתמטיים, שנבנו להדפסה בתלת־ממד. לחצו על שם של מודל כדי לסובב אותו, לבחור גרסה וצבע, להוריד את הקבצים ולקרוא על המתמטיקה שמאחוריו.",
+                  "Models of mathematical objects, built for 3D printing. Click the name of a model to turn it around, choose a version and a color, download the files, and read about the math behind it.",
+                  "p", 'class="lead"') + "\n")
+
+    out.append('<div class="controls js-only">\n')
+    out.append(f'  <label class="search"><span class="label">{bi("חיפוש", "Search")}</span><input type="search" id="q" autocomplete="off"></label>\n')
+    out.append(f'  <div class="group" role="group" aria-labelledby="fl"><span class="label" id="fl">{bi("תחום", "Field")}</span>\n')
+    out.append(f'    <button type="button" class="chip-btn" data-field="" aria-pressed="true">{bi("הכל", "All")}</button>\n')
+    for k, f in fields.items():
+        out.append(f'    <button type="button" class="chip-btn" data-field="{k}" aria-pressed="false">{bi(f["he"], f["en"])}</button>\n')
+    out.append("  </div>\n")
+    out.append(f'  <div class="group" role="group" aria-labelledby="sl"><span class="label" id="sl">{bi("מיון", "Sort")}</span>\n')
+    for k, he, en in [("field", "לפי תחום", "By field"), ("name", "לפי שם", "By name"),
+                      ("new", "חדשים קודם", "Newest first"), ("old", "ישנים קודם", "Oldest first")]:
+        out.append(f'    <button type="button" class="chip-btn" data-sort="{k}" aria-pressed="{"true" if k == "field" else "false"}">{bi(he, en)}</button>\n')
+    out.append("  </div>\n</div>\n")
+
+    out.append('<ul class="grid" id="grid">\n')
+    order = list(fields)
+    for i, m in enumerate(models):
+        search = " ".join([m["name"]["he"], m["name"]["en"], m["full"]["he"], m["full"]["en"]]
+                          + [fields[f][l] for f in m["fields"] for l in ("he", "en")]).lower()
+        href = f'models/{m["id"]}/'
+        out.append(
+            f'<li class="card" data-i="{i}" data-year="{m["year"]}" data-fields="{" ".join(m["fields"])}" '
+            f'data-field-rank="{order.index(m["fields"][0])}" '
+            f'data-name-he="{esc(m["full"]["he"])}" data-name-en="{esc(m["full"]["en"])}" data-search="{esc(search)}">\n'
+            f'  <a class="thumb" href="{href}" data-href-en="{href}?lang=en" tabindex="-1" aria-hidden="true">'
+            f'<img src="thumbs/{m["id"]}.jpg" alt="{esc(m["full"]["he"])}" width="640" height="640" loading="lazy"></a>\n'
+            f'  <h2><a href="{href}" data-href-en="{href}?lang=en">{bi(he_text(m["full"]["he"]), esc(m["full"]["en"]))}</a></h2>\n'
+            f'  <p class="meta">{bi(field_names(m, fields, "he"), field_names(m, fields, "en"))} · {m["year"]}</p>\n'
+            f"</li>\n")
+    out.append("</ul>\n")
+    out.append(f'<p class="empty" id="empty" hidden>{bi("אין מודלים שמתאימים לחיפוש.", "No models match the search.")}</p>\n')
+    out.append("</main>\n")
+    out.append('<script src="assets/gallery.js" defer></script>\n</body>\n</html>\n')
+    return "".join(out)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--downloads", type=Path, help="the To_print folder of the archive")
+    args = ap.parse_args()
+    d = json.loads((ROOT / "data" / "models.json").read_text())
+    fields, models = d["fields"], d["models"]
+    if args.downloads:
+        make_downloads(models, args.downloads)
+    (ROOT / "index.html").write_text(index_page(models, fields))
+    for m in models:
+        p = ROOT / "models" / m["id"] / "index.html"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(model_page(m, fields))
+    print(f"built index.html and {len(models)} model pages")
+
+
+if __name__ == "__main__":
+    main()

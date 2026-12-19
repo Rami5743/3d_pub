@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-title-he="טבעת מביוס הסודנית: טבעת מביוס ששפתה מעגל · מודלים מתמטיים בתלת־ממד" data-title-en="The Sudanese Möbius band: a Möbius band whose edge is a round circle · Mathematical models in 3D">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>טבעת מביוס הסודנית: טבעת מביוס ששפתה מעגל · מודלים מתמטיים בתלת־ממד</title>
+<script>
+(function () {
+  "use strict";
+  // The address uses the short codes; <html lang> carries the full tag,
+  // because the English is American English, as the flag says.
+  var DIR = { he: "rtl", en: "ltr" };
+  var TAG = { he: "he", en: "en-US" };
+  var DEFAULT = "he";
+  var root = document.documentElement;
+
+  // The address alone decides: bare = Hebrew, ?lang=en = English.
+  // #en is accepted too, for pages that used to switch by hash.
+  function fromAddress() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (DIR[q]) return q;
+    if (location.hash === "#en") return "en";
+    return DEFAULT;
+  }
+
+  function apply(lang) {
+    root.lang = TAG[lang];
+    root.dir = DIR[lang];
+    var t = root.getAttribute("data-title-" + lang);
+    if (t) document.title = t;
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
+    });
+    // A link whose target has an English version of its own says so in
+    // data-href-en; the Hebrew target is remembered the first time round.
+    document.querySelectorAll("a[data-href-en]").forEach(function (a) {
+      if (!a.hasAttribute("data-href-he")) a.setAttribute("data-href-he", a.getAttribute("href"));
+      a.setAttribute("href", a.getAttribute("data-href-" + lang));
+    });
+  }
+
+  function choose(lang) {
+    var url = new URL(location.href);
+    url.searchParams.delete("lang");
+    if (url.hash === "#en") url.hash = "";
+    if (lang !== DEFAULT) url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+    apply(lang);
+  }
+
+  var lang = fromAddress();
+  root.lang = TAG[lang];
+  root.dir = DIR[lang];
+  document.addEventListener("DOMContentLoaded", function () { apply(lang); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-set-lang]");
+    if (!b || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    lang = b.getAttribute("data-set-lang");
+    choose(lang);
+  });
+})();
+</script>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="alternate" hreflang="he" href="https://rami5743.github.io/3d_pub/models/mobius-sudanese/">
+<link rel="alternate" hreflang="en-US" href="https://rami5743.github.io/3d_pub/models/mobius-sudanese/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://rami5743.github.io/3d_pub/models/mobius-sudanese/">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  /* Each text exists twice, marked data-l="he" and data-l="en";
+     only the one matching the page's language is shown. */
+  html[lang="he"] [data-l="en"],
+  html[lang|="en"] [data-l="he"] { display: none !important; }
+
+  /* Text kept in the other script is isolated, so the commas and spaces
+     around it keep their places: "ק, ו, פ and ט" stays in that order. */
+  [translate="no"] { unicode-bidi: isolate; }
+
+  .lang-switch { display: flex; gap: 6px; }
+  .lang-switch a {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding-block: 3px; padding-inline: 4px 9px;
+    border: 1px solid var(--line, #d9d6cd); border-radius: 7px;
+    color: inherit; text-decoration: none; font-size: 0.85rem; line-height: 1.4;
+    opacity: 0.55; transition: opacity .15s ease, border-color .15s ease;
+  }
+  .lang-switch a:hover { opacity: 0.85; }
+  .lang-switch a:focus-visible { outline: 2px solid var(--accent, #333); outline-offset: 2px; }
+  html[lang="he"] .lang-switch [data-set-lang="he"],
+  html[lang|="en"] .lang-switch [data-set-lang="en"] {
+    opacity: 1; border-color: var(--accent, #333);
+  }
+  .lang-switch svg { width: 24px; height: 17px; display: block; flex: none; border-radius: 2px; }
+</style>
+<script type="importmap">{"imports": {"three": "../../assets/vendor/three/three.module.js", "three/addons/": "../../assets/vendor/three/addons/"}}</script>
+<link rel="modulepreload" href="../../assets/vendor/three/three.core.js">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../" data-href-en="../../?lang=en"><span data-l="he">מודלים מתמטיים בתלת־ממד</span><span data-l="en" lang="en-US">Mathematical models in 3D</span></a>
+  <nav class="lang-switch" aria-label="שפה · Language">
+  <a href="?lang=he" data-set-lang="he" hreflang="he" lang="he" dir="rtl">
+    <svg viewBox="0 0 33 24" aria-hidden="true"><rect width="33" height="24" fill="#fff"/><rect y="2.5" width="33" height="3" fill="#0038b8"/><rect y="18.5" width="33" height="3" fill="#0038b8"/><g fill="none" stroke="#0038b8" stroke-width="1.1"><path d="M16.5 7.6l3.4 5.9h-6.8z"/><path d="M16.5 16.4l-3.4-5.9h6.8z"/></g></svg>
+    <span>עברית</span>
+  </a>
+  <a href="?lang=en" data-set-lang="en" hreflang="en-US" lang="en-US" dir="ltr">
+    <svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#b22234"/><rect y="2.308" width="60" height="2.308" fill="#fff"/><rect y="6.923" width="60" height="2.308" fill="#fff"/><rect y="11.538" width="60" height="2.308" fill="#fff"/><rect y="16.154" width="60" height="2.308" fill="#fff"/><rect y="20.769" width="60" height="2.308" fill="#fff"/><rect y="25.385" width="60" height="2.308" fill="#fff"/><rect width="24" height="16.154" fill="#3c3b6e"/><g fill="#fff"><circle cx="3.43" cy="1.62" r="0.62"/><circle cx="6.86" cy="1.62" r="0.62"/><circle cx="10.29" cy="1.62" r="0.62"/><circle cx="13.71" cy="1.62" r="0.62"/><circle cx="17.14" cy="1.62" r="0.62"/><circle cx="20.57" cy="1.62" r="0.62"/><circle cx="4.0" cy="3.23" r="0.62"/><circle cx="8.0" cy="3.23" r="0.62"/><circle cx="12.0" cy="3.23" r="0.62"/><circle cx="16.0" cy="3.23" r="0.62"/><circle cx="20.0" cy="3.23" r="0.62"/><circle cx="3.43" cy="4.85" r="0.62"/><circle cx="6.86" cy="4.85" r="0.62"/><circle cx="10.29" cy="4.85" r="0.62"/><circle cx="13.71" cy="4.85" r="0.62"/><circle cx="17.14" cy="4.85" r="0.62"/><circle cx="20.57" cy="4.85" r="0.62"/><circle cx="4.0" cy="6.46" r="0.62"/><circle cx="8.0" cy="6.46" r="0.62"/><circle cx="12.0" cy="6.46" r="0.62"/><circle cx="16.0" cy="6.46" r="0.62"/><circle cx="20.0" cy="6.46" r="0.62"/><circle cx="3.43" cy="8.08" r="0.62"/><circle cx="6.86" cy="8.08" r="0.62"/><circle cx="10.29" cy="8.08" r="0.62"/><circle cx="13.71" cy="8.08" r="0.62"/><circle cx="17.14" cy="8.08" r="0.62"/><circle cx="20.57" cy="8.08" r="0.62"/><circle cx="4.0" cy="9.69" r="0.62"/><circle cx="8.0" cy="9.69" r="0.62"/><circle cx="12.0" cy="9.69" r="0.62"/><circle cx="16.0" cy="9.69" r="0.62"/><circle cx="20.0" cy="9.69" r="0.62"/><circle cx="3.43" cy="11.31" r="0.62"/><circle cx="6.86" cy="11.31" r="0.62"/><circle cx="10.29" cy="11.31" r="0.62"/><circle cx="13.71" cy="11.31" r="0.62"/><circle cx="17.14" cy="11.31" r="0.62"/><circle cx="20.57" cy="11.31" r="0.62"/><circle cx="4.0" cy="12.92" r="0.62"/><circle cx="8.0" cy="12.92" r="0.62"/><circle cx="12.0" cy="12.92" r="0.62"/><circle cx="16.0" cy="12.92" r="0.62"/><circle cx="20.0" cy="12.92" r="0.62"/><circle cx="3.43" cy="14.54" r="0.62"/><circle cx="6.86" cy="14.54" r="0.62"/><circle cx="10.29" cy="14.54" r="0.62"/><circle cx="13.71" cy="14.54" r="0.62"/><circle cx="17.14" cy="14.54" r="0.62"/><circle cx="20.57" cy="14.54" r="0.62"/></g></svg>
+    <span>English</span>
+  </a>
+</nav>
+</header>
+<main class="model">
+<a class="back" href="../../" data-href-en="../../?lang=en"><span class="arrow" aria-hidden="true">←</span><span data-l="he">כל המודלים</span><span data-l="en" lang="en-US">All models</span></a>
+<h1><span data-l="he">טבעת מביוס הסודנית: טבעת מביוס ששפתה מעגל</span><span data-l="en" lang="en-US">The Sudanese Möbius band: a Möbius band whose edge is a round circle</span></h1>
+<p class="meta"><span data-l="he">טופולוגיה</span><span data-l="en" lang="en-US">Topology</span> · 2018</p>
+<section class="stage" id="stage">
+  <div class="viewer" id="viewer">
+    <img class="poster" src="../../thumbs/mobius-sudanese.jpg" alt="טבעת מביוס הסודנית: טבעת מביוס ששפתה מעגל" width="640" height="640">
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="error" hidden><span data-l="he">לא הצלחנו להציג את המודל בדפדפן הזה.</span><span data-l="en" lang="en-US">The model could not be shown in this browser.</span></p>
+  </div>
+  <div class="tools js-only">
+    <button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4.5h4.5"/></svg><span data-l="he">מבט התחלתי</span><span data-l="en" lang="en-US">Reset view</span></button>
+    <button type="button" id="rotate" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c4.4 0 8 1.8 8 4s-3.6 4-8 4-8-1.8-8-4 3.6-4 8-4z"/><path d="M14 16l-2 2.5 2 2.5"/><path d="M20 9v4c0 2.2-3.6 4-8 4"/></svg><span data-l="he">סיבוב אוטומטי</span><span data-l="en" lang="en-US">Auto-rotate</span></button>
+    <button type="button" id="fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span data-l="he">מסך מלא</span><span data-l="en" lang="en-US">Full screen</span></button>
+  </div>
+  <p class="hint js-only"><span data-l="he">גררו כדי לסובב, גללו או צבטו כדי להתקרב.</span><span data-l="en" lang="en-US">Drag to rotate; scroll or pinch to zoom.</span></p>
+</section>
+<section class="panel js-only">
+<div class="group" role="group" aria-labelledby="vl"><h2 id="vl"><span data-l="he">גרסה</span><span data-l="en" lang="en-US">Version</span></h2><div class="choices">
+  <button type="button" class="choice" data-version="smooth" aria-pressed="false"><span data-l="he">חלקה</span><span data-l="en" lang="en-US">Smooth</span></button>
+  <button type="button" class="choice" data-version="smooth-base" aria-pressed="false"><span data-l="he">חלקה, עם בסיס שטוח</span><span data-l="en" lang="en-US">Smooth, with a flat base</span></button>
+  <button type="button" class="choice" data-version="grid" aria-pressed="false"><span data-l="he">עם קווי רשת</span><span data-l="en" lang="en-US">With grid lines</span></button>
+  <button type="button" class="choice" data-version="grid-base" aria-pressed="false"><span data-l="he">עם קווי רשת ובסיס שטוח</span><span data-l="en" lang="en-US">With grid lines and a flat base</span></button>
+  <button type="button" class="choice" data-version="stand" aria-pressed="false"><span data-l="he">מעמד</span><span data-l="en" lang="en-US">Stand</span></button>
+</div></div>
+<div class="group" role="group" aria-labelledby="cl"><h2 id="cl"><span data-l="he">צבע</span><span data-l="en" lang="en-US">Color</span></h2><div class="swatches">
+  <button type="button" class="swatch" data-color="#d9a441" aria-pressed="false"><span class="chip" style="background:#d9a441"></span><span class="sr"><span data-l="he">זהב</span><span data-l="en" lang="en-US">Gold</span></span></button>
+  <button type="button" class="swatch" data-color="#c0504d" aria-pressed="false"><span class="chip" style="background:#c0504d"></span><span class="sr"><span data-l="he">אדום</span><span data-l="en" lang="en-US">Red</span></span></button>
+  <button type="button" class="swatch" data-color="#3f7fbf" aria-pressed="false"><span class="chip" style="background:#3f7fbf"></span><span class="sr"><span data-l="he">כחול</span><span data-l="en" lang="en-US">Blue</span></span></button>
+  <button type="button" class="swatch" data-color="#5a9e6f" aria-pressed="false"><span class="chip" style="background:#5a9e6f"></span><span class="sr"><span data-l="he">ירוק</span><span data-l="en" lang="en-US">Green</span></span></button>
+  <button type="button" class="swatch" data-color="#8e6bbf" aria-pressed="false"><span class="chip" style="background:#8e6bbf"></span><span class="sr"><span data-l="he">סגול</span><span data-l="en" lang="en-US">Purple</span></span></button>
+  <button type="button" class="swatch" data-color="#ebe6da" aria-pressed="false"><span class="chip" style="background:#ebe6da"></span><span class="sr"><span data-l="he">לבן שבור</span><span data-l="en" lang="en-US">Off-white</span></span></button>
+  <button type="button" class="swatch" data-color="#4a4a4a" aria-pressed="false"><span class="chip" style="background:#4a4a4a"></span><span class="sr"><span data-l="he">אפור כהה</span><span data-l="en" lang="en-US">Dark gray</span></span></button>
+  <button type="button" class="swatch height" data-color="height" aria-pressed="false"><span class="chip"></span><span data-l="he">לפי גובה</span><span data-l="en" lang="en-US">By height</span></button>
+  <label class="swatch custom"><input type="color" id="custom" value="#3f7fbf"><span><span data-l="he">צבע אחר</span><span data-l="en" lang="en-US">Other color</span></span></label>
+</div></div>
+</section>
+<section class="downloads"><h2><span data-l="he">הורדת קבצים</span><span data-l="en" lang="en-US">Download files</span></h2>
+<p class="note"><span data-l="he">קבצי <span translate="no">STL</span> מתאימים להדפסה בתלת־ממד. קבצי <span translate="no">VRML</span> שומרים גם את הצבעים.</span><span data-l="en" lang="en-US">STL files are ready for 3D printing. VRML files also keep the colors.</span></p>
+<ul>
+  <li><a href="../../files/mobius-sudanese/download/mobius-sudanese-smooth.stl" download><span class="name"><span data-l="he">חלקה</span><span data-l="en" lang="en-US">Smooth</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">918 ק״ב</span><span data-l="en" lang="en-US">918 KB</span></span></a></li>
+  <li><a href="../../files/mobius-sudanese/download/mobius-sudanese-smooth-base.stl" download><span class="name"><span data-l="he">חלקה, עם בסיס שטוח</span><span data-l="en" lang="en-US">Smooth, with a flat base</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">922 ק״ב</span><span data-l="en" lang="en-US">922 KB</span></span></a></li>
+  <li><a href="../../files/mobius-sudanese/download/mobius-sudanese-grid.stl" download><span class="name"><span data-l="he">עם קווי רשת</span><span data-l="en" lang="en-US">With grid lines</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">3.8 מ״ב</span><span data-l="en" lang="en-US">3.8 MB</span></span></a></li>
+  <li><a href="../../files/mobius-sudanese/download/mobius-sudanese-grid-base.stl" download><span class="name"><span data-l="he">עם קווי רשת ובסיס שטוח</span><span data-l="en" lang="en-US">With grid lines and a flat base</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">3.8 מ״ב</span><span data-l="en" lang="en-US">3.8 MB</span></span></a></li>
+  <li><a href="../../files/mobius-sudanese/download/mobius-sudanese-stand.stl" download><span class="name"><span data-l="he">מעמד</span><span data-l="en" lang="en-US">Stand</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">9 ק״ב</span><span data-l="en" lang="en-US">9 KB</span></span></a></li>
+</ul></section>
+<article class="text">
+<div data-l="he">
+<h2>על המודל</h2>
+<p>טבעת מביוס שהשפה שלה, העקומה היחידה שתוחמת אותה, היא מעגל עגול ושטוח. יש גרסה חלקה וגרסה עם קווי רשת, כל אחת עם בסיס שטוח לעמידה או בלעדיו, ומעמד נפרד שעליו אפשר להניח את המודל.</p>
+<h2>הרקע המתמטי</h2>
+<p>טבעת מביוס מתקבלת מרצועה כשמדביקים את שני קצותיה אחרי חצי סיבוב. יש לה צד אחד ושפה אחת. בדרך כלל השפה של טבעת מביוס במרחב מתפתלת. כאן היא מעגל.</p>
+<p>הטבעת הסודנית יושבת באופן טבעי בספירה <span class="m" translate="no">S³</span>, כלומר באוסף הנקודות במרחב הארבעה־ממדי שמרחקן מהראשית הוא 1, ושם השפה שלה היא מעגל גדול. המודל הוא ההטלה הסטריאוגרפית שלה למרחב התלת־ממדי. הטלה סטריאוגרפית מעבירה מעגלים למעגלים, ולכן גם במודל השפה היא מעגל.</p>
+<p>את הטבעת מצאו סו גודמן ודניאל אסימוב, והשם שלה הוא משחק מילים על השמות הפרטיים שלהם, סו ודן.</p>
+</div>
+<div data-l="en" lang="en-US">
+<h2>About the model</h2>
+<p>A Möbius band whose edge, the single curve that bounds it, is a round, flat circle. There is a smooth version and a version with grid lines, each with or without a flat base to stand on, and a separate stand on which the model can rest.</p>
+<h2>The mathematics</h2>
+<p>A Möbius band is obtained from a strip by gluing its two ends after a half twist. It has one side and one edge. Usually the edge of a Möbius band in space is a twisted curve. Here it is a circle.</p>
+<p>The Sudanese Möbius band lives naturally in the sphere <span class="m" translate="no">S³</span>, the set of points of four-dimensional space at distance 1 from the origin, and there its edge is a great circle. The model is its stereographic projection into three-dimensional space. Stereographic projection takes circles to circles, so in the model too the edge is a circle.</p>
+<p>The band was found by Sue Goodman and Daniel Asimov, and its name is a pun on their first names, Sue and Dan.</p>
+</div>
+</article>
+</main>
+<script type="application/json" id="model-data">{"versions": [{"key": "smooth", "glb": "../../files/mobius-sudanese/smooth.glb", "colored": false}, {"key": "smooth-base", "glb": "../../files/mobius-sudanese/smooth-base.glb", "colored": false}, {"key": "grid", "glb": "../../files/mobius-sudanese/grid.glb", "colored": false}, {"key": "grid-base", "glb": "../../files/mobius-sudanese/grid-base.glb", "colored": false}, {"key": "stand", "glb": "../../files/mobius-sudanese/stand.glb", "colored": false}], "default": "grid", "color": "#3f7fbf", "view": {}}</script>
+<script type="module" src="../../assets/model.js"></script>
+</body>
+</html>

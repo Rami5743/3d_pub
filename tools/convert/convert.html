@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>convert</title>
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.js","three/addons/":"../../assets/vendor/three/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { STLLoader } from './lib/STLLoader.js';
+import { VRMLLoader } from './lib/VRMLLoader.js';
+import { GLTFExporter } from './lib/GLTFExporter.js';
+
+// Reads an STL or VRML file and returns a compact binary glTF:
+// one indexed mesh, Y up, positions only (normals are rebuilt by the viewer),
+// and the per-vertex colours of a VRML file as normalized bytes.
+window.convert = async function (url) {
+  const buf = await (await fetch(url)).arrayBuffer();
+  let geoms = [];
+  let colored = false;
+  if (/\.stl$/i.test(url)) {
+    const sg = new STLLoader().parse(buf);
+    sg.deleteAttribute('color'); // face colours some exporters write into the header are not used
+    geoms.push(sg);
+  } else {
+    const text = new TextDecoder().decode(buf);
+    const scene = new VRMLLoader().parse(text, '');
+    scene.updateMatrixWorld(true);
+    scene.traverse(o => {
+      if (!o.isMesh) return;
+      const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+      g.applyMatrix4(o.matrixWorld);
+      if (!g.getAttribute('color')) {
+        const c = (o.material && o.material.color) || new THREE.Color(1, 1, 1);
+        const n = g.getAttribute('position').count, a = new Float32Array(3 * n);
+        for (let i = 0; i < n; i++) { a[3 * i] = c.r; a[3 * i + 1] = c.g; a[3 * i + 2] = c.b; }
+        g.setAttribute('color', new THREE.BufferAttribute(a, 3));
+      }
+      geoms.push(g);
+    });
+    colored = true;
+  }
+  geoms = geoms.map(g => {
+    for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'color') g.deleteAttribute(k);
+    if (g.index) g = g.toNonIndexed();
+    return g;
+  });
+  let g = geoms.length > 1 ? mergeGeometries(geoms) : geoms[0];
+  if (colored) {
+    // quantize colours to bytes so equal colours merge exactly
+    const c = g.getAttribute('color'), q = new Uint8Array(c.count * 3);
+    for (let i = 0; i < c.count * 3; i++) q[i] = Math.round(Math.min(1, Math.max(0, c.array[i])) * 255);
+    g.setAttribute('color', new THREE.BufferAttribute(q, 3, true));
+  }
+  g = mergeVertices(g, 1e-4);
+  g.rotateX(-Math.PI / 2);
+  const tris = g.index.count / 3;
+  const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: colored }));
+  const glb = await new GLTFExporter().parseAsync(mesh, { binary: true });
+  const bytes = new Uint8Array(glb);
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  g.computeBoundingBox();
+  return { b64: btoa(s), tris, verts: g.getAttribute('position').count, colored, box: [g.boundingBox.min.toArray(), g.boundingBox.max.toArray()] };
+};
+window.ready = true;
+</script></head><body></body></html>

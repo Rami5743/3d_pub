@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-title-he="מודלים מתמטיים בתלת־ממד" data-title-en="Mathematical models in 3D">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מודלים מתמטיים בתלת־ממד</title>
+<script>
+(function () {
+  "use strict";
+  // The address uses the short codes; <html lang> carries the full tag,
+  // because the English is American English, as the flag says.
+  var DIR = { he: "rtl", en: "ltr" };
+  var TAG = { he: "he", en: "en-US" };
+  var DEFAULT = "he";
+  var root = document.documentElement;
+
+  // The address alone decides: bare = Hebrew, ?lang=en = English.
+  // #en is accepted too, for pages that used to switch by hash.
+  function fromAddress() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (DIR[q]) return q;
+    if (location.hash === "#en") return "en";
+    return DEFAULT;
+  }
+
+  function apply(lang) {
+    root.lang = TAG[lang];
+    root.dir = DIR[lang];
+    var t = root.getAttribute("data-title-" + lang);
+    if (t) document.title = t;
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
+    });
+    // A link whose target has an English version of its own says so in
+    // data-href-en; the Hebrew target is remembered the first time round.
+    document.querySelectorAll("a[data-href-en]").forEach(function (a) {
+      if (!a.hasAttribute("data-href-he")) a.setAttribute("data-href-he", a.getAttribute("href"));
+      a.setAttribute("href", a.getAttribute("data-href-" + lang));
+    });
+  }
+
+  function choose(lang) {
+    var url = new URL(location.href);
+    url.searchParams.delete("lang");
+    if (url.hash === "#en") url.hash = "";
+    if (lang !== DEFAULT) url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+    apply(lang);
+  }
+
+  var lang = fromAddress();
+  root.lang = TAG[lang];
+  root.dir = DIR[lang];
+  document.addEventListener("DOMContentLoaded", function () { apply(lang); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-set-lang]");
+    if (!b || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    lang = b.getAttribute("data-set-lang");
+    choose(lang);
+  });
+})();
+</script>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="alternate" hreflang="he" href="https://rami5743.github.io/3d_pub/">
+<link rel="alternate" hreflang="en-US" href="https://rami5743.github.io/3d_pub/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://rami5743.github.io/3d_pub/">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Each text exists twice, marked data-l="he" and data-l="en";
+     only the one matching the page's language is shown. */
+  html[lang="he"] [data-l="en"],
+  html[lang|="en"] [data-l="he"] { display: none !important; }
+
+  /* Text kept in the other script is isolated, so the commas and spaces
+     around it keep their places: "ק, ו, פ and ט" stays in that order. */
+  [translate="no"] { unicode-bidi: isolate; }
+
+  .lang-switch { display: flex; gap: 6px; }
+  .lang-switch a {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding-block: 3px; padding-inline: 4px 9px;
+    border: 1px solid var(--line, #d9d6cd); border-radius: 7px;
+    color: inherit; text-decoration: none; font-size: 0.85rem; line-height: 1.4;
+    opacity: 0.55; transition: opacity .15s ease, border-color .15s ease;
+  }
+  .lang-switch a:hover { opacity: 0.85; }
+  .lang-switch a:focus-visible { outline: 2px solid var(--accent, #333); outline-offset: 2px; }
+  html[lang="he"] .lang-switch [data-set-lang="he"],
+  html[lang|="en"] .lang-switch [data-set-lang="en"] {
+    opacity: 1; border-color: var(--accent, #333);
+  }
+  .lang-switch svg { width: 24px; height: 17px; display: block; flex: none; border-radius: 2px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="" data-href-en="?lang=en"><span data-l="he">מודלים מתמטיים בתלת־ממד</span><span data-l="en" lang="en-US">Mathematical models in 3D</span></a>
+  <nav class="lang-switch" aria-label="שפה · Language">
+  <a href="?lang=he" data-set-lang="he" hreflang="he" lang="he" dir="rtl">
+    <svg viewBox="0 0 33 24" aria-hidden="true"><rect width="33" height="24" fill="#fff"/><rect y="2.5" width="33" height="3" fill="#0038b8"/><rect y="18.5" width="33" height="3" fill="#0038b8"/><g fill="none" stroke="#0038b8" stroke-width="1.1"><path d="M16.5 7.6l3.4 5.9h-6.8z"/><path d="M16.5 16.4l-3.4-5.9h6.8z"/></g></svg>
+    <span>עברית</span>
+  </a>
+  <a href="?lang=en" data-set-lang="en" hreflang="en-US" lang="en-US" dir="ltr">
+    <svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#b22234"/><rect y="2.308" width="60" height="2.308" fill="#fff"/><rect y="6.923" width="60" height="2.308" fill="#fff"/><rect y="11.538" width="60" height="2.308" fill="#fff"/><rect y="16.154" width="60" height="2.308" fill="#fff"/><rect y="20.769" width="60" height="2.308" fill="#fff"/><rect y="25.385" width="60" height="2.308" fill="#fff"/><rect width="24" height="16.154" fill="#3c3b6e"/><g fill="#fff"><circle cx="3.43" cy="1.62" r="0.62"/><circle cx="6.86" cy="1.62" r="0.62"/><circle cx="10.29" cy="1.62" r="0.62"/><circle cx="13.71" cy="1.62" r="0.62"/><circle cx="17.14" cy="1.62" r="0.62"/><circle cx="20.57" cy="1.62" r="0.62"/><circle cx="4.0" cy="3.23" r="0.62"/><circle cx="8.0" cy="3.23" r="0.62"/><circle cx="12.0" cy="3.23" r="0.62"/><circle cx="16.0" cy="3.23" r="0.62"/><circle cx="20.0" cy="3.23" r="0.62"/><circle cx="3.43" cy="4.85" r="0.62"/><circle cx="6.86" cy="4.85" r="0.62"/><circle cx="10.29" cy="4.85" r="0.62"/><circle cx="13.71" cy="4.85" r="0.62"/><circle cx="17.14" cy="4.85" r="0.62"/><circle cx="20.57" cy="4.85" r="0.62"/><circle cx="4.0" cy="6.46" r="0.62"/><circle cx="8.0" cy="6.46" r="0.62"/><circle cx="12.0" cy="6.46" r="0.62"/><circle cx="16.0" cy="6.46" r="0.62"/><circle cx="20.0" cy="6.46" r="0.62"/><circle cx="3.43" cy="8.08" r="0.62"/><circle cx="6.86" cy="8.08" r="0.62"/><circle cx="10.29" cy="8.08" r="0.62"/><circle cx="13.71" cy="8.08" r="0.62"/><circle cx="17.14" cy="8.08" r="0.62"/><circle cx="20.57" cy="8.08" r="0.62"/><circle cx="4.0" cy="9.69" r="0.62"/><circle cx="8.0" cy="9.69" r="0.62"/><circle cx="12.0" cy="9.69" r="0.62"/><circle cx="16.0" cy="9.69" r="0.62"/><circle cx="20.0" cy="9.69" r="0.62"/><circle cx="3.43" cy="11.31" r="0.62"/><circle cx="6.86" cy="11.31" r="0.62"/><circle cx="10.29" cy="11.31" r="0.62"/><circle cx="13.71" cy="11.31" r="0.62"/><circle cx="17.14" cy="11.31" r="0.62"/><circle cx="20.57" cy="11.31" r="0.62"/><circle cx="4.0" cy="12.92" r="0.62"/><circle cx="8.0" cy="12.92" r="0.62"/><circle cx="12.0" cy="12.92" r="0.62"/><circle cx="16.0" cy="12.92" r="0.62"/><circle cx="20.0" cy="12.92" r="0.62"/><circle cx="3.43" cy="14.54" r="0.62"/><circle cx="6.86" cy="14.54" r="0.62"/><circle cx="10.29" cy="14.54" r="0.62"/><circle cx="13.71" cy="14.54" r="0.62"/><circle cx="17.14" cy="14.54" r="0.62"/><circle cx="20.57" cy="14.54" r="0.62"/></g></svg>
+    <span>English</span>
+  </a>
+</nav>
+</header>
+<main class="gallery">
+<h1><span data-l="he">מודלים מתמטיים בתלת־ממד</span><span data-l="en" lang="en-US">Mathematical models in 3D</span></h1>
+<p class="lead" data-l="he">מודלים של אובייקטים מתמטיים, שנבנו להדפסה בתלת־ממד. לחצו על שם של מודל כדי לסובב אותו, לבחור גרסה וצבע, להוריד את הקבצים ולקרוא על המתמטיקה שמאחוריו.</p><p class="lead" data-l="en" lang="en-US">Models of mathematical objects, built for 3D printing. Click the name of a model to turn it around, choose a version and a color, download the files, and read about the math behind it.</p>
+<div class="controls js-only">
+  <label class="search"><span class="label"><span data-l="he">חיפוש</span><span data-l="en" lang="en-US">Search</span></span><input type="search" id="q" autocomplete="off"></label>
+  <div class="group" role="group" aria-labelledby="fl"><span class="label" id="fl"><span data-l="he">תחום</span><span data-l="en" lang="en-US">Field</span></span>
+    <button type="button" class="chip-btn" data-field="" aria-pressed="true"><span data-l="he">הכל</span><span data-l="en" lang="en-US">All</span></button>
+    <button type="button" class="chip-btn" data-field="topology" aria-pressed="false"><span data-l="he">טופולוגיה</span><span data-l="en" lang="en-US">Topology</span></button>
+    <button type="button" class="chip-btn" data-field="geometry" aria-pressed="false"><span data-l="he">גאומטריה</span><span data-l="en" lang="en-US">Geometry</span></button>
+    <button type="button" class="chip-btn" data-field="algebraic-geometry" aria-pressed="false"><span data-l="he">גאומטריה אלגברית</span><span data-l="en" lang="en-US">Algebraic geometry</span></button>
+    <button type="button" class="chip-btn" data-field="lie-theory" aria-pressed="false"><span data-l="he">תורת לי</span><span data-l="en" lang="en-US">Lie theory</span></button>
+  </div>
+  <div class="group" role="group" aria-labelledby="sl"><span class="label" id="sl"><span data-l="he">מיון</span><span data-l="en" lang="en-US">Sort</span></span>
+    <button type="button" class="chip-btn" data-sort="field" aria-pressed="true"><span data-l="he">לפי תחום</span><span data-l="en" lang="en-US">By field</span></button>
+    <button type="button" class="chip-btn" data-sort="name" aria-pressed="false"><span data-l="he">לפי שם</span><span data-l="en" lang="en-US">By name</span></button>
+    <button type="button" class="chip-btn" data-sort="new" aria-pressed="false"><span data-l="he">חדשים קודם</span><span data-l="en" lang="en-US">Newest first</span></button>
+    <button type="button" class="chip-btn" data-sort="old" aria-pressed="false"><span data-l="he">ישנים קודם</span><span data-l="en" lang="en-US">Oldest first</span></button>
+  </div>
+</div>
+<ul class="grid" id="grid">
+<li class="card" data-i="0" data-year="2020" data-fields="topology" data-field-rank="0" data-name-he="משטח בוי: המישור הפרויקטיבי הממשי במרחב" data-name-en="Boy&#x27;s surface: the real projective plane in space" data-search="משטח בוי boy&#x27;s surface משטח בוי: המישור הפרויקטיבי הממשי במרחב boy&#x27;s surface: the real projective plane in space טופולוגיה topology">
+  <a class="thumb" href="models/boy-surface/" data-href-en="models/boy-surface/?lang=en" tabindex="-1" aria-hidden="true"><img src="thumbs/boy-surface.jpg" alt="משטח בוי: המישור הפרויקטיבי הממשי במרחב" width="640" height="640" loading="lazy"></a>
+  <h2><a href="models/boy-surface/" data-href-en="models/boy-surface/?lang=en"><span data-l="he">משטח בוי: המישור הפרויקטיבי הממשי במרחב</span><span data-l="en" lang="en-US">Boy&#x27;s surface: the real projective plane in space</span></a></h2>
+  <p class="meta"><span data-l="he">טופולוגיה</span><span data-l="en" lang="en-US">Topology</span> · 2020</p>
+</li>
+<li class="card" data-i="1" data-year="2018" data-fields="topology" data-field-rank="0" data-name-he="טבעת מביוס הסודנית: טבעת מביוס ששפתה מעגל" data-name-en="The Sudanese Möbius band: a Möbius band whose edge is a round circle" data-search="טבעת מביוס הסודנית the sudanese möbius band טבעת מביוס הסודנית: טבעת מביוס ששפתה מעגל the sudanese möbius band: a möbius band whose edge is a round circle טופולוגיה topology">
+  <a class="thumb" href="models/mobius-sudanese/" data-href-en="models/mobius-sudanese/?lang=en" tabindex="-1" aria-hidden="true"><img src="thumbs/mobius-sudanese.jpg" alt="טבעת מביוס הסודנית: טבעת מביוס ששפתה מעגל" width="640" height="640" loading="lazy"></a>
+  <h2><a href="models/mobius-sudanese/" data-href-en="models/mobius-sudanese/?lang=en"><span data-l="he">טבעת מביוס הסודנית: טבעת מביוס ששפתה מעגל</span><span data-l="en" lang="en-US">The Sudanese Möbius band: a Möbius band whose edge is a round circle</span></a></h2>
+  <p class="meta"><span data-l="he">טופולוגיה</span><span data-l="en" lang="en-US">Topology</span> · 2018</p>
+</li>
+<li class="card" data-i="2" data-year="2015" data-fields="topology" data-field-rank="0" data-name-he="פיברציית הופף: הספירה התלת־ממדית כאיחוד של מעגלים" data-name-en="The Hopf fibration: the 3-sphere as a union of circles" data-search="פיברציית הופף the hopf fibration פיברציית הופף: הספירה התלת־ממדית כאיחוד של מעגלים the hopf fibration: the 3-sphere as a union of circles טופולוגיה topology">
+  <a class="thumb" href="models/hopf-fibration/" data-href-en="models/hopf-fibration/?lang=en" tabindex="-1" aria-hidden="true"><img src="thumbs/hopf-fibration.jpg" alt="פיברציית הופף: הספירה התלת־ממדית כאיחוד של מעגלים" width="640" height="640" loading="lazy"></a>
+  <h2><a href="models/hopf-fibration/" data-href-en="models/hopf-fibration/?lang=en"><span data-l="he">פיברציית הופף: הספירה התלת־ממדית כאיחוד של מעגלים</span><span data-l="en" lang="en-US">The Hopf fibration: the 3-sphere as a union of circles</span></a></h2>
+  <p class="meta"><span data-l="he">טופולוגיה</span><span data-l="en" lang="en-US">Topology</span> · 2015</p>
+</li>
+<li class="card" data-i="3" data-year="2023" data-fields="topology" data-field-rank="0" data-name-he="מרחב מור: דיסק ששפתו מלופפת שלוש פעמים סביב מעגל" data-name-en="A Moore space: a disk whose edge winds three times around a circle" data-search="מרחב מור a moore space מרחב מור: דיסק ששפתו מלופפת שלוש פעמים סביב מעגל a moore space: a disk whose edge winds three times around a circle טופולוגיה topology">
+  <a class="thumb" href="models/moore-space/" data-href-en="models/moore-space/?lang=en" tabindex="-1" aria-hidden="true"><img src="thumbs/moore-space.jpg" alt="מרחב מור: דיסק ששפתו מלופפת שלוש פעמים סביב מעגל" width="640" height="640" loading="lazy"></a>
+  <h2><a href="models/moore-space/" data-href-en="models/moore-space/?lang=en"><span data-l="he">מרחב מור: דיסק ששפתו מלופפת שלוש פעמים סביב מעגל</span><span data-l="en" lang="en-US">A Moore space: a disk whose edge winds three times around a circle</span></a></h2>
+  <p class="meta"><span data-l="he">טופולוגיה</span><span data-l="en" lang="en-US">Topology</span> · 2023</p>
+</li>
+<li class="card" data-i="4" data-year="2022" data-fields="topology" data-field-rank="0" data-name-he="חלוקה בריצנטרית של ארבעון: החלוקה הראשונה והשנייה" data-name-en="Barycentric subdivision of a tetrahedron: the first and the second" data-search="חלוקה בריצנטרית barycentric subdivision חלוקה בריצנטרית של ארבעון: החלוקה הראשונה והשנייה barycentric subdivision of a tetrahedron: the first and the second טופולוגיה topology">
+  <a class="thumb" href="models/barycentric-subdivision/" data-href-en="models/barycentric-subdivision/?lang=en" tabindex="-1" aria-hidden="true"><img src="thumbs/barycentric-subdivision.jpg" alt="חלוקה בריצנטרית של ארבעון: החלוקה הראשונה והשנייה" width="640" height="640" loading="lazy"></a>
+  <h2><a href="models/barycentric-subdivision/" data-href-en="models/barycentric-subdivision/?lang=en"><span data-l="he">חלוקה בריצנטרית של ארבעון: החלוקה הראשונה והשנייה</span><span data-l="en" lang="en-US">Barycentric subdivision of a tetrahedron: the first and the second</span></a></h2>
+  <p class="meta"><span data-l="he">טופולוגיה</span><span data-l="en" lang="en-US">Topology</span> · 2022</p>
+</li>
+<li class="card" data-i="5" data-year="2022" data-fields="geometry" data-field-rank="1" data-name-he="כדורי דנדלן: למה מישור חותך חרוט באליפסה" data-name-en="Dandelin spheres: why a plane cuts a cone in an ellipse" data-search="כדורי דנדלן dandelin spheres כדורי דנדלן: למה מישור חותך חרוט באליפסה dandelin spheres: why a plane cuts a cone in an ellipse גאומטריה geometry">
+  <a class="thumb" href="models/conic-sections/" data-href-en="models/conic-sections/?lang=en" tabindex="-1" aria-hidden="true"><img src="thumbs/conic-sections.jpg" alt="כדורי דנדלן: למה מישור חותך חרוט באליפסה" width="640" height="640" loading="lazy"></a>
+  <h2><a href="models/conic-sections/" data-href-en="models/conic-sections/?lang=en"><span data-l="he">כדורי דנדלן: למה מישור חותך חרוט באליפסה</span><span data-l="en" lang="en-US">Dandelin spheres: why a plane cuts a cone in an ellipse</span></a></h2>
+  <p class="meta"><span data-l="he">גאומטריה</span><span data-l="en" lang="en-US">Geometry</span> · 2022</p>
+</li>
+<li class="card" data-i="6" data-year="2022" data-fields="geometry" data-field-rank="1" data-name-he="חמשת הגופים האפלטוניים, כל אחד עם הגוף הדואלי לו" data-name-en="The five Platonic solids, each with its dual" data-search="גופים אפלטוניים ודואליים platonic solids and their duals חמשת הגופים האפלטוניים, כל אחד עם הגוף הדואלי לו the five platonic solids, each with its dual גאומטריה geometry">
+  <a class="thumb" href="models/platonic-duals/" data-href-en="models/platonic-duals/?lang=en" tabindex="-1" aria-hidden="true"><img src="thumbs/platonic-duals.jpg" alt="חמשת הגופים האפלטוניים, כל אחד עם הגוף הדואלי לו" width="640" height="640" loading="lazy"></a>
+  <h2><a href="models/platonic-duals/" data-href-en="models/platonic-duals/?lang=en"><span data-l="he">חמשת הגופים האפלטוניים, כל אחד עם הגוף הדואלי לו</span><span data-l="en" lang="en-US">The five Platonic solids, each with its dual</span></a></h2>
+  <p class="meta"><span data-l="he">גאומטריה</span><span data-l="en" lang="en-US">Geometry</span> · 2022</p>
+</li>
+<li class="card" data-i="7" data-year="2017" data-fields="geometry" data-field-rank="1" data-name-he="חלוקת מנסרה משולשת לשלוש פירמידות שוות נפח" data-name-en="A triangular prism cut into three pyramids of equal volume" data-search="מנסרה ושלוש פירמידות a prism and three pyramids חלוקת מנסרה משולשת לשלוש פירמידות שוות נפח a triangular prism cut into three pyramids of equal volume גאומטריה geometry">
+  <a class="thumb" href="models/prism-pyramids/" data-href-en="models/prism-pyramids/?lang=en" tabindex="-1" aria-hidden="true"><img src="thumbs/prism-pyramids.jpg" alt="חלוקת מנסרה משולשת לשלוש פירמידות שוות נפח" width="640" height="640" loading="lazy"></a>
+  <h2><a href="models/prism-pyramids/" data-href-en="models/prism-pyramids/?lang=en"><span data-l="he">חלוקת מנסרה משולשת לשלוש פירמידות שוות נפח</span><span data-l="en" lang="en-US">A triangular prism cut into three pyramids of equal volume</span></a></h2>
+  <p class="meta"><span data-l="he">גאומטריה</span><span data-l="en" lang="en-US">Geometry</span> · 2017</p>
+</li>
+<li class="card" data-i="8" data-year="2018" data-fields="algebraic-geometry" data-field-rank="2" data-name-he="המניפה של יריעה טורית שלמה שאינה פרויקטיבית" data-name-en="The fan of a complete toric variety that is not projective" data-search="מניפה של יריעה טורית the fan of a toric variety המניפה של יריעה טורית שלמה שאינה פרויקטיבית the fan of a complete toric variety that is not projective גאומטריה אלגברית algebraic geometry">
+  <a class="thumb" href="models/toric-fan/" data-href-en="models/toric-fan/?lang=en" tabindex="-1" aria-hidden="true"><img src="thumbs/toric-fan.jpg" alt="המניפה של יריעה טורית שלמה שאינה פרויקטיבית" width="640" height="640" loading="lazy"></a>
+  <h2><a href="models/toric-fan/" data-href-en="models/toric-fan/?lang=en"><span data-l="he">המניפה של יריעה טורית שלמה שאינה פרויקטיבית</span><span data-l="en" lang="en-US">The fan of a complete toric variety that is not projective</span></a></h2>
+  <p class="meta"><span data-l="he">גאומטריה אלגברית</span><span data-l="en" lang="en-US">Algebraic geometry</span> · 2018</p>
+</li>
+<li class="card" data-i="9" data-year="2022" data-fields="lie-theory" data-field-rank="3" data-name-he="מערכות השורשים A₃, B₃ ו־C₃" data-name-en="The root systems A₃, B₃ and C₃" data-search="מערכות שורשים root systems מערכות השורשים a₃, b₃ ו־c₃ the root systems a₃, b₃ and c₃ תורת לי lie theory">
+  <a class="thumb" href="models/root-systems/" data-href-en="models/root-systems/?lang=en" tabindex="-1" aria-hidden="true"><img src="thumbs/root-systems.jpg" alt="מערכות השורשים A₃, B₃ ו־C₃" width="640" height="640" loading="lazy"></a>
+  <h2><a href="models/root-systems/" data-href-en="models/root-systems/?lang=en"><span data-l="he">מערכות השורשים <span translate="no">A₃</span>, <span translate="no">B₃</span> ו־<span translate="no">C₃</span></span><span data-l="en" lang="en-US">The root systems A₃, B₃ and C₃</span></a></h2>
+  <p class="meta"><span data-l="he">תורת לי</span><span data-l="en" lang="en-US">Lie theory</span> · 2022</p>
+</li>
+<li class="card" data-i="10" data-year="2022" data-fields="lie-theory" data-field-rank="3" data-name-he="מסלולי הפעולה הצמודה של SL₂(ℝ)" data-name-en="The adjoint orbits of SL₂(ℝ)" data-search="מסלולי sl₂ orbits of sl₂ מסלולי הפעולה הצמודה של sl₂(ℝ) the adjoint orbits of sl₂(ℝ) תורת לי lie theory">
+  <a class="thumb" href="models/sl2-orbits/" data-href-en="models/sl2-orbits/?lang=en" tabindex="-1" aria-hidden="true"><img src="thumbs/sl2-orbits.jpg" alt="מסלולי הפעולה הצמודה של SL₂(ℝ)" width="640" height="640" loading="lazy"></a>
+  <h2><a href="models/sl2-orbits/" data-href-en="models/sl2-orbits/?lang=en"><span data-l="he">מסלולי הפעולה הצמודה של <span translate="no">SL₂(ℝ)</span></span><span data-l="en" lang="en-US">The adjoint orbits of SL₂(ℝ)</span></a></h2>
+  <p class="meta"><span data-l="he">תורת לי</span><span data-l="en" lang="en-US">Lie theory</span> · 2022</p>
+</li>
+</ul>
+<p class="empty" id="empty" hidden><span data-l="he">אין מודלים שמתאימים לחיפוש.</span><span data-l="en" lang="en-US">No models match the search.</span></p>
+</main>
+<script src="assets/gallery.js" defer></script>
+</body>
+</html>
