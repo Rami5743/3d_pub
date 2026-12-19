@@ -6,9 +6,9 @@
 import { Viewer } from '../assets/viewer.js';
 const q = new URLSearchParams(location.search);
 const v = new Viewer(document.getElementById('v'), { background: q.get('bg') || '#f4f1ea', thumbnail: true });
-await v.load(q.get('src'));
+await v.load(q.get('src'), { flip: q.get('flip') === '1' });
 const c = q.get('color') || 'original';
-if (c === 'original' || c === 'height') v.setColor(c); else v.setColor('solid', c);
+if (c === 'original') v.setColor(c); else v.setColor('solid', c);
 v.view = {};
 for (const k of ['az', 'el', 'zoom']) if (q.get(k)) v.view[k] = +q.get(k);
 v.frame();

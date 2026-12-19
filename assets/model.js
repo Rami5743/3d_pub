@@ -8,7 +8,8 @@ const custom = document.getElementById('custom');
 
 const params = new URLSearchParams(location.search);
 let version = data.versions.find(v => v.key === params.get('v')) || data.versions.find(v => v.key === data.default) || data.versions[0];
-let color = params.get('c');  // 'original' | 'height' | hex without '#', or null for the default
+let color = params.get('c');  // 'original' | hex without '#', or null for the default
+if (color && color !== 'original' && !/^[0-9a-f]{6}$/i.test(color)) color = null;
 
 let viewer;
 try {
@@ -24,7 +25,7 @@ function defaultColor(v) { return v.colored ? 'original' : data.color; }
 function currentColor() {
   if (!color) return defaultColor(version);
   if (color === 'original' && !version.colored) return data.color;
-  if (color === 'original' || color === 'height') return color;
+  if (color === 'original') return color;
   return '#' + color;
 }
 
@@ -42,7 +43,7 @@ function writeAddress() {
 
 function paint() {
   const c = currentColor();
-  if (c === 'original' || c === 'height') viewer.setColor(c);
+  if (c === 'original') viewer.setColor(c);
   else viewer.setColor('solid', c);
   document.querySelectorAll('[data-color]').forEach(b => {
     b.setAttribute('aria-pressed', String(b.dataset.color === c));
@@ -60,7 +61,7 @@ async function show(v) {
   });
   paint();
   try {
-    await viewer.load(v.glb);
+    await viewer.load(v.glb, { flip: v.flip });
     el.classList.add('ready');
     el.querySelector('.error').hidden = true;
   } catch (err) {

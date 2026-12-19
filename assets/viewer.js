@@ -1,21 +1,24 @@
-// The 3D viewer: one model at a time, orbit controls, color modes.
+// The 3D viewer: one model at a time, free rotation, color modes.
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const loader = new GLTFLoader();
 const cache = new Map();
 
-function loadGeometry(url) {
-  if (!cache.has(url)) {
-    cache.set(url, loader.loadAsync(url).then(gltf => {
+// flip: the file has its floor on top, so turn it over
+function loadGeometry(url, flip = false) {
+  const id = url + (flip ? '#flip' : '');
+  if (!cache.has(id)) {
+    cache.set(id, loader.loadAsync(url).then(gltf => {
       let mesh = null;
       gltf.scene.traverse(o => { if (o.isMesh && !mesh) mesh = o; });
       const src = mesh.geometry;
       const hasColor = !!src.getAttribute('color');
       // flat where the surface folds sharply, smooth elsewhere
       const g = toCreasedNormals(src, Math.PI / 6);
+      if (flip) g.rotateX(Math.PI);
       g.computeBoundingBox();
       g.computeBoundingSphere();
       const c = g.boundingSphere.center.clone();
@@ -26,25 +29,7 @@ function loadGeometry(url) {
       return g;
     }));
   }
-  return cache.get(url);
-}
-
-// Colors of the height gradient, bottom to top.
-const RAMP = ['#2c3e91', '#2a8fbd', '#4fb38a', '#e3c44b', '#d9663a'].map(c => new THREE.Color(c));
-
-function heightColors(g) {
-  const pos = g.getAttribute('position');
-  const { min, max } = g.boundingBox;
-  const h = max.y - min.y || 1;
-  const a = new Float32Array(pos.count * 3);
-  const col = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    const t = (pos.getY(i) - min.y) / h * (RAMP.length - 1);
-    const k = Math.min(RAMP.length - 2, Math.floor(t));
-    col.copy(RAMP[k]).lerp(RAMP[k + 1], t - k);
-    a[3 * i] = col.r; a[3 * i + 1] = col.g; a[3 * i + 2] = col.b;
-  }
-  return new THREE.BufferAttribute(a, 3);
+  return cache.get(id);
 }
 
 export class Viewer {
@@ -71,15 +56,23 @@ export class Viewer {
     this.mesh = new THREE.Mesh(new THREE.BufferGeometry(), this.material);
     this.scene.add(this.mesh);
 
-    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
-    this.controls.enableDamping = true;
-    this.controls.autoRotate = autoRotate;
-    this.controls.autoRotateSpeed = 1.2;
+    // Trackball controls turn the model freely in every direction: unlike
+    // orbit controls they do not stop at the top and the bottom.
+    this.controls = new TrackballControls(this.camera, this.renderer.domElement);
+    this.controls.rotateSpeed = 3;
+    this.controls.zoomSpeed = 1.2;
+    this.controls.dynamicDampingFactor = 0.15;
+    this._autoRotate = autoRotate;
 
     this.colorMode = { kind: 'solid', value: '#d9a441' };
     new ResizeObserver(() => this.resize()).observe(el);
     this.resize();
-    const tick = () => { this.controls.update(); this.renderer.render(this.scene, this.camera); this.raf = requestAnimationFrame(tick); };
+    const tick = () => {
+      if (this._autoRotate) this.mesh.rotation.y += 0.006;  // the model turns about its vertical axis
+      this.controls.update();
+      this.renderer.render(this.scene, this.camera);
+      this.raf = requestAnimationFrame(tick);
+    };
     tick();
   }
 
@@ -91,12 +84,13 @@ export class Viewer {
     this.renderer.domElement.style.height = '100%';
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    if (this.controls) this.controls.handleResize();
   }
 
-  async load(url) {
+  async load(url, { flip = false } = {}) {
     this.el.classList.add('loading');
     try {
-      const g = await loadGeometry(url);
+      const g = await loadGeometry(url, flip);
       this.mesh.geometry = g;
       this.hasOriginalColors = !!g.userData.original;
       this.applyColor();
@@ -119,11 +113,16 @@ export class Viewer {
     this.camera.near = d / 100;
     this.camera.far = d * 10;
     this.camera.updateProjectionMatrix();
+    this.camera.up.set(0, 1, 0);
+    this.mesh.rotation.set(0, 0, 0);
     this.controls.target.set(0, 0, 0);
+    this.controls.minDistance = d / 20;
+    this.controls.maxDistance = d * 5;
+    this.camera.lookAt(0, 0, 0);
     this.controls.update();
   }
 
-  // kind: 'original' | 'solid' | 'height'
+  // kind: 'original' | 'solid'
   setColor(kind, value) {
     this.colorMode = { kind, value };
     this.applyColor();
@@ -138,11 +137,6 @@ export class Viewer {
       g.setAttribute('color', g.userData.original);
       this.material.vertexColors = true;
       this.material.color.set(0xffffff);
-    } else if (kind === 'height') {
-      if (!g.userData.height) g.userData.height = heightColors(g);
-      g.setAttribute('color', g.userData.height);
-      this.material.vertexColors = true;
-      this.material.color.set(0xffffff);
     } else {
       this.material.vertexColors = false;
       this.material.color.set(value);
@@ -150,6 +144,6 @@ export class Viewer {
     this.material.needsUpdate = true;
   }
 
-  set autoRotate(on) { this.controls.autoRotate = on; }
-  get autoRotate() { return this.controls.autoRotate; }
+  set autoRotate(on) { this._autoRotate = on; }
+  get autoRotate() { return this._autoRotate; }
 }

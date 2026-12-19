@@ -23,12 +23,12 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".glb": "model/g
   fs.mkdirSync(outdir, { recursive: true });
   const jobs = [];
   for (const m of data.models) {
-    if (mode === "all") for (const v of m.versions) jobs.push({ out: `${m.id}--${v.key}.jpg`, src: `/files/${m.id}/${v.key}.glb`, color: v.src.endsWith(".wrl") ? "original" : m.color, t: m.thumb || {} });
+    if (mode === "all") for (const v of m.versions) jobs.push({ out: `${m.id}--${v.key}.jpg`, flip: v.flip, src: `/files/${m.id}/${v.key}.glb`, color: v.src.endsWith(".wrl") ? "original" : m.color, t: m.thumb || {} });
     else { const t = m.thumb || {}; const key = t.version || m.versions[0].key; const v = m.versions.find(x => x.key === key);
-      jobs.push({ out: `${m.id}.jpg`, src: `/files/${m.id}/${key}.glb`, color: t.color || (v.src.endsWith(".wrl") ? "original" : m.color), t }); }
+      jobs.push({ out: `${m.id}.jpg`, flip: v.flip, src: `/files/${m.id}/${key}.glb`, color: t.color || (v.src.endsWith(".wrl") ? "original" : m.color), t }); }
   }
   for (const j of jobs) {
-    const q = new URLSearchParams({ src: j.src, color: j.color });
+    const q = new URLSearchParams({ src: j.src, color: j.color, flip: j.flip ? "1" : "0" });
     for (const k of ["az", "el", "zoom", "bg"]) if (j.t[k] !== undefined) q.set(k, j.t[k]);
     await page.goto("http://site.local/tools/thumbs.html?" + q);
     await page.waitForFunction(() => window.done === true, null, { timeout: 120000 });

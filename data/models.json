@@ -4,9 +4,17 @@
    "he": "טופולוגיה",
    "en": "Topology"
   },
+  "surfaces": {
+   "he": "משטחים",
+   "en": "Surfaces"
+  },
   "geometry": {
-   "he": "גאומטריה",
-   "en": "Geometry"
+   "he": "גאומטריה קלאסית",
+   "en": "Classical geometry"
+  },
+  "platonic-solids": {
+   "he": "גופים אפלטוניים",
+   "en": "Platonic solids"
   },
   "algebraic-geometry": {
    "he": "גאומטריה אלגברית",
@@ -15,6 +23,10 @@
   "lie-theory": {
    "he": "תורת לי",
    "en": "Lie theory"
+  },
+  "root-systems": {
+   "he": "מערכות שורשים",
+   "en": "Root systems"
   }
  },
  "models": [
@@ -22,7 +34,8 @@
    "id": "boy-surface",
    "year": 2020,
    "fields": [
-    "topology"
+    "topology",
+    "surfaces"
    ],
    "color": "#d9a441",
    "name": {
@@ -61,7 +74,8 @@
    "id": "mobius-sudanese",
    "year": 2018,
    "fields": [
-    "topology"
+    "topology",
+    "surfaces"
    ],
    "color": "#3f7fbf",
    "name": {
@@ -82,7 +96,8 @@
      "name": {
       "he": "חלקה",
       "en": "Smooth"
-     }
+     },
+     "flip": true
     },
     {
      "key": "smooth-base",
@@ -90,7 +105,8 @@
      "name": {
       "he": "חלקה, עם בסיס שטוח",
       "en": "Smooth, with a flat base"
-     }
+     },
+     "flip": true
     },
     {
      "key": "grid",
@@ -98,7 +114,8 @@
      "name": {
       "he": "עם קווי רשת",
       "en": "With grid lines"
-     }
+     },
+     "flip": true
     },
     {
      "key": "grid-base",
@@ -106,7 +123,8 @@
      "name": {
       "he": "עם קווי רשת ובסיס שטוח",
       "en": "With grid lines and a flat base"
-     }
+     },
+     "flip": true
     },
     {
      "key": "stand",
@@ -207,7 +225,8 @@
    "id": "moore-space",
    "year": 2023,
    "fields": [
-    "topology"
+    "topology",
+    "surfaces"
    ],
    "color": "#5a9e6f",
    "name": {
@@ -237,7 +256,8 @@
    "id": "barycentric-subdivision",
    "year": 2022,
    "fields": [
-    "topology"
+    "topology",
+    "geometry"
    ],
    "color": "#8e6bbf",
    "name": {
@@ -328,7 +348,8 @@
    "id": "tetrahedron-dual",
    "year": 2022,
    "fields": [
-    "geometry"
+    "geometry",
+    "platonic-solids"
    ],
    "color": "#d9a441",
    "name": {
@@ -357,7 +378,8 @@
    "id": "cube-octahedron",
    "year": 2022,
    "fields": [
-    "geometry"
+    "geometry",
+    "platonic-solids"
    ],
    "color": "#d9a441",
    "name": {
@@ -387,7 +409,8 @@
      "name": {
       "he": "תמניון בתוך קובייה",
       "en": "Octahedron in a cube"
-     }
+     },
+     "flip": true
     },
     {
      "key": "octahedron",
@@ -395,7 +418,8 @@
      "name": {
       "he": "קובייה בתוך תמניון",
       "en": "Cube in an octahedron"
-     }
+     },
+     "flip": true
     }
    ]
   },
@@ -403,7 +427,8 @@
    "id": "dodecahedron-icosahedron",
    "year": 2022,
    "fields": [
-    "geometry"
+    "geometry",
+    "platonic-solids"
    ],
    "color": "#d9a441",
    "name": {
@@ -424,7 +449,8 @@
      "name": {
       "he": "עשרימון בתוך תריסרון",
       "en": "Icosahedron in a dodecahedron"
-     }
+     },
+     "flip": true
     },
     {
      "key": "icosahedron",
@@ -432,7 +458,8 @@
      "name": {
       "he": "תריסרון בתוך עשרימון",
       "en": "Dodecahedron in an icosahedron"
-     }
+     },
+     "flip": true
     }
    ]
   },
@@ -522,48 +549,97 @@
    ]
   },
   {
-   "id": "root-systems",
+   "id": "root-system-a3",
    "year": 2022,
    "fields": [
-    "lie-theory"
+    "geometry",
+    "lie-theory",
+    "root-systems"
    ],
    "color": "#d9a441",
    "name": {
-    "he": "מערכות שורשים",
-    "en": "Root systems"
+    "he": "מערכת השורשים A₃",
+    "en": "The root system A₃"
    },
    "full": {
-    "he": "מערכות השורשים A₃, B₃ ו־C₃",
-    "en": "The root systems A₃, B₃ and C₃"
+    "he": "מערכת השורשים A₃",
+    "en": "The root system A₃"
    },
    "thumb": {
-    "version": "b3",
     "el": 25,
     "az": 30
    },
    "versions": [
     {
-     "key": "a3",
+     "key": "main",
      "src": "root_systems/A3.wrl",
      "name": {
-      "he": "A₃",
-      "en": "A₃"
+      "he": "המודל",
+      "en": "The model"
      }
-    },
+    }
+   ]
+  },
+  {
+   "id": "root-system-b3",
+   "year": 2022,
+   "fields": [
+    "geometry",
+    "lie-theory",
+    "root-systems"
+   ],
+   "color": "#d9a441",
+   "name": {
+    "he": "מערכת השורשים B₃",
+    "en": "The root system B₃"
+   },
+   "full": {
+    "he": "מערכת השורשים B₃",
+    "en": "The root system B₃"
+   },
+   "thumb": {
+    "el": 25,
+    "az": 30
+   },
+   "versions": [
     {
-     "key": "b3",
+     "key": "main",
      "src": "root_systems/B3.wrl",
      "name": {
-      "he": "B₃",
-      "en": "B₃"
+      "he": "המודל",
+      "en": "The model"
      }
-    },
+    }
+   ]
+  },
+  {
+   "id": "root-system-c3",
+   "year": 2022,
+   "fields": [
+    "geometry",
+    "lie-theory",
+    "root-systems"
+   ],
+   "color": "#d9a441",
+   "name": {
+    "he": "מערכת השורשים C₃",
+    "en": "The root system C₃"
+   },
+   "full": {
+    "he": "מערכת השורשים C₃",
+    "en": "The root system C₃"
+   },
+   "thumb": {
+    "el": 25,
+    "az": 30
+   },
+   "versions": [
     {
-     "key": "c3",
+     "key": "main",
      "src": "root_systems/C3.wrl",
      "name": {
-      "he": "C₃",
-      "en": "C₃"
+      "he": "המודל",
+      "en": "The model"
      }
     }
    ]
@@ -572,6 +648,7 @@
    "id": "sl2-orbits",
    "year": 2022,
    "fields": [
+    "geometry",
     "lie-theory"
    ],
    "color": "#d9a441",

@@ -1,11 +1,14 @@
-// The main page: search, filter by field, sort.
+// The main page: search, filter by category, sort.
+// Categories are tags: a model can have several. A model is shown when at
+// least one of its categories is checked; at first all of them are.
 (function () {
   "use strict";
   var grid = document.getElementById("grid");
   var cards = Array.prototype.slice.call(grid.children);
   var q = document.getElementById("q");
   var empty = document.getElementById("empty");
-  var state = { field: "", sort: "field", text: "" };
+  var state = { sort: "field", text: "" };
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".cats input[type=checkbox]"));
 
   function lang() { return document.documentElement.lang.indexOf("en") === 0 ? "en" : "he"; }
 
@@ -28,7 +31,7 @@
     cards.slice().sort(compare).forEach(function (c) {
       var fields = c.getAttribute("data-fields").split(" ");
       var hay = c.getAttribute("data-search");
-      var ok = (!state.field || fields.indexOf(state.field) >= 0) &&
+      var ok = boxes.some(function (b) { return b.checked && fields.indexOf(b.value) >= 0; }) &&
         words.every(function (w) { return hay.indexOf(w) >= 0; });
       c.hidden = !ok;
       if (ok) shown++;
@@ -37,19 +40,22 @@
     empty.hidden = shown > 0;
   }
 
-  function press(attr, value) {
-    document.querySelectorAll("[" + attr + "]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value));
+  function pressSort() {
+    document.querySelectorAll("[data-sort]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-sort") === state.sort));
     });
   }
 
+
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("[data-field], [data-sort]");
+    var b = e.target.closest && e.target.closest("[data-sort], #cats-all, #cats-none");
     if (!b) return;
-    if (b.hasAttribute("data-field")) { state.field = b.getAttribute("data-field"); press("data-field", state.field); }
-    else { state.sort = b.getAttribute("data-sort"); press("data-sort", state.sort); }
+    if (b.id === "cats-all" || b.id === "cats-none") {
+      boxes.forEach(function (x) { x.checked = b.id === "cats-all"; });
+    } else { state.sort = b.getAttribute("data-sort"); pressSort(); }
     render();
   });
+  boxes.forEach(function (x) { x.addEventListener("change", render); });
   q.addEventListener("input", function () { state.text = q.value; render(); });
 
   // names sort differently in the two languages

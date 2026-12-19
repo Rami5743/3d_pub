@@ -176,7 +176,8 @@ def model_page(m, fields):
     versions = []
     for v in m["versions"]:
         glb = ROOT / "files" / mid / f'{v["key"]}.glb'
-        versions.append({"key": v["key"], "glb": f'{pre}files/{mid}/{v["key"]}.glb', "colored": glb_has_color(glb)})
+        versions.append({"key": v["key"], "glb": f'{pre}files/{mid}/{v["key"]}.glb', "colored": glb_has_color(glb),
+                         "flip": v.get("flip", False)})
     default_v = m.get("thumb", {}).get("version", m["versions"][0]["key"])
     any_colored = any(v["colored"] for v in versions)
     view = {k: m["thumb"][k] for k in ("az", "el", "zoom") if k in m.get("thumb", {})}
@@ -221,7 +222,6 @@ def model_page(m, fields):
         out.append(f'  <button type="button" class="swatch original" data-color="original" aria-pressed="false"><span class="chip"></span>{bi("הצבעים של המודל", "Model colors")}</button>\n')
     for hexc, he, en in PALETTE:
         out.append(f'  <button type="button" class="swatch" data-color="{hexc}" aria-pressed="false"><span class="chip" style="background:{hexc}"></span><span class="sr">{bi(he, en)}</span></button>\n')
-    out.append(f'  <button type="button" class="swatch height" data-color="height" aria-pressed="false"><span class="chip"></span>{bi("לפי גובה", "By height")}</button>\n')
     out.append(f'  <label class="swatch custom"><input type="color" id="custom" value="{m["color"]}"><span>{bi("צבע אחר", "Other color")}</span></label>\n')
     out.append("</div></div>\n</section>\n")
 
@@ -259,13 +259,14 @@ def index_page(models, fields):
 
     out.append('<div class="controls js-only">\n')
     out.append(f'  <label class="search"><span class="label">{bi("חיפוש", "Search")}</span><input type="search" id="q" autocomplete="off"></label>\n')
-    out.append(f'  <div class="group" role="group" aria-labelledby="fl"><span class="label" id="fl">{bi("תחום", "Field")}</span>\n')
-    out.append(f'    <button type="button" class="chip-btn" data-field="" aria-pressed="true">{bi("הכל", "All")}</button>\n')
+    out.append(f'  <fieldset class="cats"><legend class="label">{bi("קטגוריות", "Categories")}</legend>\n')
     for k, f in fields.items():
-        out.append(f'    <button type="button" class="chip-btn" data-field="{k}" aria-pressed="false">{bi(f["he"], f["en"])}</button>\n')
-    out.append("  </div>\n")
+        out.append(f'    <label class="cat"><input type="checkbox" value="{k}" checked>{bi(f["he"], f["en"])}</label>\n')
+    out.append(f'    <span class="cat-actions"><button type="button" class="link-btn" id="cats-all">{bi("בחר הכל", "Select all")}</button>'
+               f'<button type="button" class="link-btn" id="cats-none">{bi("נקה הכל", "Clear all")}</button></span>\n')
+    out.append("  </fieldset>\n")
     out.append(f'  <div class="group" role="group" aria-labelledby="sl"><span class="label" id="sl">{bi("מיון", "Sort")}</span>\n')
-    for k, he, en in [("field", "לפי תחום", "By field"), ("name", "לפי שם", "By name"),
+    for k, he, en in [("field", "לפי קטגוריה", "By category"), ("name", "לפי שם", "By name"),
                       ("new", "חדשים קודם", "Newest first"), ("old", "ישנים קודם", "Oldest first")]:
         out.append(f'    <button type="button" class="chip-btn" data-sort="{k}" aria-pressed="{"true" if k == "field" else "false"}">{bi(he, en)}</button>\n')
     out.append("  </div>\n</div>\n")
