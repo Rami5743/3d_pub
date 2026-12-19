@@ -22,9 +22,6 @@ AXES = [("axis5", 72, "ציר מסדר 5", "Axis of order 5"),
         ("axis3", 120, "ציר מסדר 3", "Axis of order 3"),
         ("axis2", 180, "ציר מסדר 2", "Axis of order 2")]
 KINDS = [("simple", "גרסה פשוטה", "Simple version"),
-         ("bare", "גרסה בלי חיזוק", "Unreinforced version"),
-         ("bare-rounded", "בלי חיזוק, עם עיגול פינות", "Unreinforced, with rounded corners"),
-         ("thick", "גרסה עבה", "Thick version"),
          ("axis", "גרסה עם ציר", "Version with an axis")]
 RELIEF = [("", "עם תבליט", "With relief"), ("flat", "בלי תבליט", "Without relief")]
 CT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}
