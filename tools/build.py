@@ -82,6 +82,8 @@ def head(title_he, title_en, path, prefix, extra=""):
 <link rel="alternate" hreflang="he" href="{url}">
 <link rel="alternate" hreflang="en-US" href="{url}?lang=en">
 <link rel="alternate" hreflang="x-default" href="{url}">
+<link rel="icon" type="image/svg+xml" href="{prefix}assets/icon.svg">
+<script async src="https://rami5743.github.io/count.js"></script>
 <link rel="stylesheet" href="{prefix}assets/site.css">
 <style>{LANG_STYLE}</style>
 {extra}</head>
