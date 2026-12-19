@@ -126,6 +126,12 @@ def main():
         R = np.eye(3) + K + K @ K * ((1 - co) / s**2) if s > 1e-9 else np.eye(3)
         print("normal", n.round(4), "turned by", round(np.degrees(np.arccos(np.clip(co, -1, 1))), 2), "degrees")
         P = (P.astype(float) @ R.T).astype(np.float32)
+    elif cmd == "floor":
+        n = np.array([float(x) for x in sys.argv[3:6]]); n /= np.linalg.norm(n)
+        y = np.array([0.0, -1.0, 0.0]); v = np.cross(n, y); s = np.linalg.norm(v); co = n @ y
+        K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+        R = np.eye(3) + K + K @ K * ((1 - co) / s**2) if s > 1e-9 else np.eye(3)
+        P = (P.astype(float) @ R.T).astype(np.float32)
     used = np.unique(F.reshape(-1)); remap = np.full(len(P), -1); remap[used] = np.arange(len(used))
     write(path, P[used], None if C is None else C[used], remap[F])
 

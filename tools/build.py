@@ -135,6 +135,8 @@ def downloads_of(m):
                     seen[fname] = (fname, x["src"], x["name"]["he"], x["name"]["en"])
         return list(seen.values())
     for v in m["versions"]:
+        if "src" not in v:          # shown only; its files are those of the other versions
+            continue
         ext = Path(v["src"]).suffix.lower()
         out.append((f'{m["id"]}-{v["key"]}{ext}', v["src"], v["name"]["he"], v["name"]["en"]))
         for x in v.get("extra", []):
@@ -224,9 +226,10 @@ def model_page(m, fields):
 </section>
 """)
     if any("turn" in v for v in m["versions"]):
-        out.append(f'''<div class="turn js-only"><label for="turn">{bi("סיבוב סביב הציר", "Turn about the axis")}</label>
-  <input id="turn" type="range" min="0" max="1000" step="1" value="0"><output id="turnval" translate="no">0°</output></div>
-<p class="hint js-only">{bi("בגרסה עם ציר, הסרגל מסובב את הגוף סביב הציר. בשאר הגרסאות הוא מרים את הגוף מהמעמד, מסובב אותו ומוריד אותו בחזרה.", "In the version with an axis, the slider turns the body about the axis. In the other versions it lifts the body off the stand, turns it, and puts it back.")}</p>
+        s = m["slider"]          # the label of the slider and a line on what it does
+        out.append(f'''<div class="turn js-only"><label for="turn">{bi(s["he"], s["en"])}</label>
+  <input id="turn" type="range" min="0" max="1000" step="1" value="0"><output id="turnval" translate="no"></output></div>
+<p class="hint js-only">{bi(s["hint_he"], s["hint_en"])}</p>
 ''')
 
     # controls

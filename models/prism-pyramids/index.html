@@ -114,7 +114,7 @@
 <main class="model">
 <a class="back" href="../../" data-href-en="../../?lang=en"><span class="arrow" aria-hidden="true">←</span><span data-l="he">חזרה למודלים</span><span data-l="en" lang="en-US">Back to the models</span></a>
 <h1><span data-l="he">חלוקת מנסרה משולשת לשלוש פירמידות שוות נפח</span><span data-l="en" lang="en-US">A triangular prism cut into three pyramids of equal volume</span></h1>
-<p class="meta"><span data-l="he">גאומטריה קלאסית</span><span data-l="en" lang="en-US">Classical geometry</span> · 2017</p>
+<p class="meta"><span data-l="he">גאומטריה קלאסית · פאונים · טופולוגיה אלגברית</span><span data-l="en" lang="en-US">Classical geometry · Polyhedra · Algebraic topology</span> · 2017</p>
 <section class="stage" id="stage">
   <div class="viewer" id="viewer">
     <img class="poster" src="../../thumbs/prism-pyramids.jpg" alt="חלוקת מנסרה משולשת לשלוש פירמידות שוות נפח" width="640" height="640">
@@ -128,14 +128,19 @@
   </div>
   <p class="hint js-only"><span data-l="he">גררו כדי לסובב, גללו או צבטו כדי להתקרב.</span><span data-l="en" lang="en-US">Drag to rotate; scroll or pinch to zoom.</span></p>
 </section>
+<div class="turn js-only"><label for="turn"><span data-l="he">הוצאת הפירמידות</span><span data-l="en" lang="en-US">Take the pyramids out</span></label>
+  <input id="turn" type="range" min="0" max="1000" step="1" value="0"><output id="turnval" translate="no"></output></div>
+<p class="hint js-only"><span data-l="he">הסרגל מרים את שלוש הפירמידות מתוך המנסרה ומרחיק אותן זו מזו.</span><span data-l="en" lang="en-US">The slider lifts the three pyramids out of the prism and moves them apart.</span></p>
 <section class="panel js-only">
 <div class="group" role="group" aria-labelledby="vl"><h2 id="vl"><span data-l="he">גרסה</span><span data-l="en" lang="en-US">Version</span></h2><div class="choices">
+  <button type="button" class="choice" data-version="assembled" aria-pressed="false"><span data-l="he">המנסרה והפירמידות</span><span data-l="en" lang="en-US">The prism and the pyramids</span></button>
   <button type="button" class="choice" data-version="pyramid-1" aria-pressed="false"><span data-l="he">פירמידה ראשונה</span><span data-l="en" lang="en-US">First pyramid</span></button>
   <button type="button" class="choice" data-version="pyramid-2" aria-pressed="false"><span data-l="he">פירמידה שנייה</span><span data-l="en" lang="en-US">Second pyramid</span></button>
   <button type="button" class="choice" data-version="pyramid-3" aria-pressed="false"><span data-l="he">פירמידה שלישית</span><span data-l="en" lang="en-US">Third pyramid</span></button>
   <button type="button" class="choice" data-version="frame" aria-pressed="false"><span data-l="he">מסגרת המנסרה</span><span data-l="en" lang="en-US">Frame of the prism</span></button>
 </div></div>
 <div class="group" role="group" aria-labelledby="cl"><h2 id="cl"><span data-l="he">צבע</span><span data-l="en" lang="en-US">Color</span></h2><div class="swatches">
+  <button type="button" class="swatch original" data-color="original" aria-pressed="false"><span class="chip"></span><span data-l="he">הצבעים של המודל</span><span data-l="en" lang="en-US">Model colors</span></button>
   <button type="button" class="swatch" data-color="#d9a441" aria-pressed="false"><span class="chip" style="background:#d9a441"></span><span class="sr"><span data-l="he">זהב</span><span data-l="en" lang="en-US">Gold</span></span></button>
   <button type="button" class="swatch" data-color="#c0504d" aria-pressed="false"><span class="chip" style="background:#c0504d"></span><span class="sr"><span data-l="he">אדום</span><span data-l="en" lang="en-US">Red</span></span></button>
   <button type="button" class="swatch" data-color="#3f7fbf" aria-pressed="false"><span class="chip" style="background:#3f7fbf"></span><span class="sr"><span data-l="he">כחול</span><span data-l="en" lang="en-US">Blue</span></span></button>
@@ -174,7 +179,7 @@
 </article>
 <p class="back-bottom"><a class="back" href="../../" data-href-en="../../?lang=en"><span class="arrow" aria-hidden="true">←</span><span data-l="he">חזרה למודלים</span><span data-l="en" lang="en-US">Back to the models</span></a></p>
 </main>
-<script type="application/json" id="model-data">{"versions": [{"key": "pyramid-1", "glb": "../../files/prism-pyramids/pyramid-1.glb", "colored": false, "flip": false}, {"key": "pyramid-2", "glb": "../../files/prism-pyramids/pyramid-2.glb", "colored": false, "flip": false}, {"key": "pyramid-3", "glb": "../../files/prism-pyramids/pyramid-3.glb", "colored": false, "flip": false}, {"key": "frame", "glb": "../../files/prism-pyramids/frame.glb", "colored": false, "flip": false}], "default": "frame", "color": "#d9a441", "view": {"az": 70, "el": 40}}</script>
+<script type="application/json" id="model-data">{"versions": [{"key": "assembled", "glb": "../../files/prism-pyramids/assembled.glb", "colored": true, "flip": false, "turn": {"mode": "explode", "lift": 89, "spread": 70, "parts": [[-0.804, 0.0, 0.595], [0.351, 0.0, 0.936], [0.651, 0.0, -0.759]], "liftdir": [0.4527, 0.8148, -0.3621]}}, {"key": "pyramid-1", "glb": "../../files/prism-pyramids/pyramid-1.glb", "colored": false, "flip": false}, {"key": "pyramid-2", "glb": "../../files/prism-pyramids/pyramid-2.glb", "colored": false, "flip": false}, {"key": "pyramid-3", "glb": "../../files/prism-pyramids/pyramid-3.glb", "colored": false, "flip": false}, {"key": "frame", "glb": "../../files/prism-pyramids/frame.glb", "colored": false, "flip": false}], "default": "assembled", "color": "#d9a441", "view": {"az": 20, "el": 30, "zoom": 1.35}}</script>
 <script type="module" src="../../assets/model.js"></script>
 </body>
 </html>

@@ -63,10 +63,19 @@ function pick(opt, val) {
 const turn = document.getElementById('turn');
 const turnval = document.getElementById('turnval');
 const ease = x => x * x * (3 - 2 * x);
+// where each part is at p (0 to 1): out along liftdir (first half), then apart (second half)
+function explode({ lift, liftdir = [0, 1, 0], spread, parts }, p) {
+  const up = lift * ease(Math.min(1, p * 2)), out = spread * ease(Math.max(0, p * 2 - 1));
+  return parts.map(d => [0, 1, 2].map(i => liftdir[i] * up + d[i] * out));
+}
 function setTurn() {
   if (!turn || !version.turn) return;
   const { step, mode } = version.turn;
   const p = +turn.value / 1000;
+  if (mode === 'explode') {          // up out of the open top (first half), then apart (second half)
+    viewer.setOffsets(explode(version.turn, p));
+    return;
+  }
   let deg = step * p, lift = 0;
   if (mode === 'lift') {            // lift (first quarter), turn (middle half), put back (last quarter)
     lift = 22 * (p < 0.25 ? ease(p / 0.25) : p > 0.75 ? ease((1 - p) / 0.25) : 1);
@@ -88,9 +97,10 @@ async function show(v) {
   document.querySelectorAll('[data-versions]').forEach(li => {
     li.hidden = !li.dataset.versions.split(' ').includes(v.key);
   });
-  if (turn) { turn.value = 0; turnval.textContent = '0°'; }
+  if (turn) { turn.value = 0; turnval.textContent = v.turn && v.turn.mode !== 'explode' ? '0°' : ''; }
   paint();
   try {
+    viewer.reach = v.turn && v.turn.mode === 'explode' ? explode(v.turn, 1) : null;   // keep the parts in view
     await viewer.load(v.glb, { flip: v.flip });
     setTurn();
     el.classList.add('ready');

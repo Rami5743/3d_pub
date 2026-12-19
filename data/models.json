@@ -1,8 +1,8 @@
 {
  "fields": {
   "topology": {
-   "he": "טופולוגיה",
-   "en": "Topology"
+   "he": "טופולוגיה אלגברית",
+   "en": "Algebraic topology"
   },
   "surfaces": {
    "he": "משטחים",
@@ -12,10 +12,19 @@
    "he": "גאומטריה קלאסית",
    "en": "Classical geometry"
   },
-  "platonic-solids": {
-   "he": "גופים אפלטוניים",
-   "en": "Platonic solids",
-   "parent": "geometry"
+  "polyhedra": {
+   "he": "פאונים",
+   "en": "Polyhedra"
+  },
+  "dual-pairs": {
+   "he": "צמדים של פאונים משוכללים דואליים",
+   "en": "Dual pairs of regular polyhedra",
+   "parent": "polyhedra"
+  },
+  "polyhedra-symmetry": {
+   "he": "חבורות סימטריה של פאונים משוכללים",
+   "en": "Symmetry groups of regular polyhedra",
+   "parent": "polyhedra"
   },
   "algebraic-geometry": {
    "he": "גאומטריה אלגברית",
@@ -365,7 +374,8 @@
    "year": 2022,
    "fields": [
     "geometry",
-    "platonic-solids"
+    "polyhedra",
+    "dual-pairs"
    ],
    "color": "#d9a441",
    "name": {
@@ -377,11 +387,11 @@
     "en": "The tetrahedron and its dual, another tetrahedron"
    },
    "thumb": {
-    "version": "tetrahedron"
+    "version": "main"
    },
    "versions": [
     {
-     "key": "tetrahedron",
+     "key": "main",
      "src": "dual_platonic_solids/tet.wrl",
      "name": {
       "he": "ארבעון בתוך ארבעון",
@@ -391,27 +401,28 @@
    ]
   },
   {
-   "id": "cube-octahedron",
+   "id": "octahedron-in-cube",
    "year": 2022,
    "fields": [
     "geometry",
-    "platonic-solids"
+    "polyhedra",
+    "dual-pairs"
    ],
    "color": "#d9a441",
    "name": {
-    "he": "קובייה ותמניון",
-    "en": "Cube and octahedron"
+    "he": "תמניון בתוך קובייה",
+    "en": "Octahedron in a cube"
    },
    "full": {
-    "he": "הקובייה והתמניון: זוג של גופים אפלטוניים דואליים",
-    "en": "The cube and the octahedron: a dual pair of Platonic solids"
+    "he": "קובייה והתמניון הדואלי לה",
+    "en": "A cube and its dual, the octahedron"
    },
    "thumb": {
-    "version": "cube"
+    "version": "main"
    },
    "versions": [
     {
-     "key": "cube",
+     "key": "main",
      "src": "dual_platonic_solids/cube.wrl",
      "extra": [
       {
@@ -423,57 +434,104 @@
       }
      ],
      "name": {
-      "he": "תמניון בתוך קובייה",
-      "en": "Octahedron in a cube"
-     },
-     "flip": true
-    },
-    {
-     "key": "octahedron",
-     "src": "dual_platonic_solids/oct.wrl",
-     "name": {
-      "he": "קובייה בתוך תמניון",
-      "en": "Cube in an octahedron"
+      "he": "המודל",
+      "en": "The model"
      },
      "flip": true
     }
    ]
   },
   {
-   "id": "dodecahedron-icosahedron",
+   "id": "cube-in-octahedron",
    "year": 2022,
    "fields": [
     "geometry",
-    "platonic-solids"
+    "polyhedra",
+    "dual-pairs"
    ],
    "color": "#d9a441",
    "name": {
-    "he": "תריסרון ועשרימון",
-    "en": "Dodecahedron and icosahedron"
+    "he": "קובייה בתוך תמניון",
+    "en": "Cube in an octahedron"
    },
    "full": {
-    "he": "התריסרון והעשרימון: זוג של גופים אפלטוניים דואליים",
-    "en": "The dodecahedron and the icosahedron: a dual pair of Platonic solids"
+    "he": "תמניון והקובייה הדואלית לו",
+    "en": "An octahedron and its dual, the cube"
    },
    "thumb": {
-    "version": "dodecahedron"
+    "version": "main"
    },
    "versions": [
     {
-     "key": "dodecahedron",
-     "src": "dual_platonic_solids/ded.wrl",
+     "key": "main",
+     "src": "dual_platonic_solids/oct.wrl",
      "name": {
-      "he": "עשרימון בתוך תריסרון",
-      "en": "Icosahedron in a dodecahedron"
+      "he": "המודל",
+      "en": "The model"
      },
      "flip": true
-    },
+    }
+   ]
+  },
+  {
+   "id": "icosahedron-in-dodecahedron",
+   "year": 2022,
+   "fields": [
+    "geometry",
+    "polyhedra",
+    "dual-pairs"
+   ],
+   "color": "#d9a441",
+   "name": {
+    "he": "עשרימון בתוך תריסרון",
+    "en": "Icosahedron in a dodecahedron"
+   },
+   "full": {
+    "he": "תריסרון והעשרימון הדואלי לו",
+    "en": "A dodecahedron and its dual, the icosahedron"
+   },
+   "thumb": {
+    "version": "main"
+   },
+   "versions": [
     {
-     "key": "icosahedron",
+     "key": "main",
+     "src": "dual_platonic_solids/ded.wrl",
+     "name": {
+      "he": "המודל",
+      "en": "The model"
+     },
+     "flip": true
+    }
+   ]
+  },
+  {
+   "id": "dodecahedron-in-icosahedron",
+   "year": 2022,
+   "fields": [
+    "geometry",
+    "polyhedra",
+    "dual-pairs"
+   ],
+   "color": "#d9a441",
+   "name": {
+    "he": "תריסרון בתוך עשרימון",
+    "en": "Dodecahedron in an icosahedron"
+   },
+   "full": {
+    "he": "עשרימון והתריסרון הדואלי לו",
+    "en": "An icosahedron and its dual, the dodecahedron"
+   },
+   "thumb": {
+    "version": "main"
+   },
+   "versions": [
+    {
+     "key": "main",
      "src": "dual_platonic_solids/ico.wrl",
      "name": {
-      "he": "תריסרון בתוך עשרימון",
-      "en": "Dodecahedron in an icosahedron"
+      "he": "המודל",
+      "en": "The model"
      },
      "flip": true
     }
@@ -484,7 +542,8 @@
    "year": 2026,
    "fields": [
     "geometry",
-    "platonic-solids"
+    "polyhedra",
+    "polyhedra-symmetry"
    ],
    "color": "#d9a441",
    "name": {
@@ -591,7 +650,8 @@
    "year": 2026,
    "fields": [
     "geometry",
-    "platonic-solids"
+    "polyhedra",
+    "polyhedra-symmetry"
    ],
    "color": "#d9a441",
    "name": {
@@ -2180,13 +2240,21 @@
       }
      ]
     }
-   ]
+   ],
+   "slider": {
+    "he": "סיבוב סביב הציר",
+    "en": "Turn about the axis",
+    "hint_he": "בגרסה עם ציר, הסרגל מסובב את הגוף סביב הציר. בשאר הגרסאות הוא מרים את הגוף מהמעמד, מסובב אותו ומוריד אותו בחזרה.",
+    "hint_en": "In the version with an axis, the slider turns the body about the axis. In the other versions it lifts the body off the stand, turns it, and puts it back."
+   }
   },
   {
    "id": "prism-pyramids",
    "year": 2017,
    "fields": [
-    "geometry"
+    "geometry",
+    "polyhedra",
+    "topology"
    ],
    "color": "#d9a441",
    "name": {
@@ -2198,11 +2266,47 @@
     "en": "A triangular prism cut into three pyramids of equal volume"
    },
    "thumb": {
-    "version": "frame",
-    "el": 40,
-    "az": 70
+    "version": "assembled",
+    "el": 30,
+    "az": 20,
+    "zoom": 1.35
    },
    "versions": [
+    {
+     "key": "assembled",
+     "glb": true,
+     "name": {
+      "he": "המנסרה והפירמידות",
+      "en": "The prism and the pyramids"
+     },
+     "turn": {
+      "mode": "explode",
+      "lift": 89,
+      "spread": 70,
+      "parts": [
+       [
+        -0.804,
+        0.0,
+        0.595
+       ],
+       [
+        0.351,
+        0.0,
+        0.936
+       ],
+       [
+        0.651,
+        0.0,
+        -0.759
+       ]
+      ],
+      "liftdir": [
+       0.4527,
+       0.8148,
+       -0.3621
+      ]
+     }
+    },
     {
      "key": "pyramid-1",
      "src": "prisem_patition_peramids_of_equle_vol/pyr1_rnd_1.stl",
@@ -2235,7 +2339,13 @@
       "en": "Frame of the prism"
      }
     }
-   ]
+   ],
+   "slider": {
+    "he": "הוצאת הפירמידות",
+    "en": "Take the pyramids out",
+    "hint_he": "הסרגל מרים את שלוש הפירמידות מתוך המנסרה ומרחיק אותן זו מזו.",
+    "hint_en": "The slider lifts the three pyramids out of the prism and moves them apart."
+   }
   },
   {
    "id": "cubic-discriminant",
@@ -2263,7 +2373,31 @@
      "name": {
       "he": "צבעונית",
       "en": "In color"
-     }
+     },
+     "glbfix": [
+      [
+       "floor",
+       "0",
+       "0",
+       "1"
+      ]
+     ]
+    },
+    {
+     "key": "surface",
+     "src": "../regenerated/qubic/surface_only.stl",
+     "name": {
+      "he": "המשטח בלבד",
+      "en": "The surface only"
+     },
+     "glbfix": [
+      [
+       "floor",
+       "0",
+       "0",
+       "1"
+      ]
+     ]
     },
     {
      "key": "axes",
@@ -2271,7 +2405,15 @@
      "name": {
       "he": "צבעונית, עם צירים",
       "en": "In color, with axes"
-     }
+     },
+     "glbfix": [
+      [
+       "floor",
+       "0",
+       "0",
+       "1"
+      ]
+     ]
     },
     {
      "key": "print",
@@ -2279,7 +2421,15 @@
      "name": {
       "he": "להדפסה",
       "en": "For printing"
-     }
+     },
+     "glbfix": [
+      [
+       "floor",
+       "0",
+       "0",
+       "1"
+      ]
+     ]
     },
     {
      "key": "plain",
@@ -2287,7 +2437,15 @@
      "name": {
       "he": "להדפסה, בלי קווי רשת",
       "en": "For printing, without grid lines"
-     }
+     },
+     "glbfix": [
+      [
+       "floor",
+       "0",
+       "0",
+       "1"
+      ]
+     ]
     }
    ]
   },

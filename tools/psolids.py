@@ -138,6 +138,9 @@ def main():
         {"id": "kind", "name": {"he": "גרסה", "en": "Version"}, "values": [{"v": k, "he": h, "en": e} for k, h, e in KINDS]},
         {"id": "relief", "name": {"he": "תבליט", "en": "Relief"}, "values": [{"v": k, "he": h, "en": e} for k, h, e in RELIEF]}]
     m["versions"] = versions
+    m["slider"] = {"he": "סיבוב סביב הציר", "en": "Turn about the axis",
+                   "hint_he": "בגרסה עם ציר, הסרגל מסובב את הגוף סביב הציר. בשאר הגרסאות הוא מרים את הגוף מהמעמד, מסובב אותו ומוריד אותו בחזרה.",
+                   "hint_en": "In the version with an axis, the slider turns the body about the axis. In the other versions it lifts the body off the stand, turns it, and puts it back."}
     m["thumb"] = {"version": "axis5-axis", "el": 15}
     (ROOT / "data/models.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     print(len(versions), "versions")

@@ -13,10 +13,14 @@ function loadGeometry(url, flip = false) {
   if (!cache.has(id)) {
     cache.set(id, loader.loadAsync(url).then(gltf => {
       // a file may hold a second mesh, "moving", which turns about the vertical axis through the origin
+      // or meshes "part1", "part2", ..., which slide out of it
       let mesh = null, moving = null;
+      const parts = [];
       gltf.scene.traverse(o => {
         if (!o.isMesh) return;
-        if (o.name === 'moving') moving = o; else if (!mesh) mesh = o;
+        if (o.name === 'moving') moving = o;
+        else if (/^part\d+$/.test(o.name)) parts[+o.name.slice(4) - 1] = o;
+        else if (!mesh) mesh = o;
       });
       const prep = src => {
         // flat where the surface folds sharply, smooth elsewhere
@@ -26,10 +30,12 @@ function loadGeometry(url, flip = false) {
         return g;
       };
       const g = prep(mesh.geometry), gm = moving ? prep(moving.geometry) : null;
+      const gp = parts.map(o => prep(o.geometry));
       const box = new THREE.Box3().setFromBufferAttribute(g.getAttribute('position'));
-      if (gm) box.union(new THREE.Box3().setFromBufferAttribute(gm.getAttribute('position')));
+      for (const x of [gm, ...gp]) if (x) box.union(new THREE.Box3().setFromBufferAttribute(x.getAttribute('position')));
       const c = box.getCenter(new THREE.Vector3());
-      for (const x of [g, gm]) if (x) { x.translate(-c.x, -c.y, -c.z); x.computeBoundingBox(); x.computeBoundingSphere(); }
+      for (const x of [g, gm, ...gp]) if (x) { x.translate(-c.x, -c.y, -c.z); x.computeBoundingBox(); x.computeBoundingSphere(); }
+      g.userData.parts = gp;
       g.userData.radius = box.getSize(new THREE.Vector3()).length() / 2;
       g.userData.moving = gm;
       g.userData.axis = new THREE.Vector3(-c.x, 0, -c.z);   // where the vertical axis through the origin went
@@ -67,6 +73,7 @@ export class Viewer {
     this.moving = new THREE.Mesh(new THREE.BufferGeometry(), this.material);
     this.pivot.add(this.moving);
     this.mesh.add(this.pivot);
+    this.partMeshes = [];       // the parts that slide out (see setOffsets)
 
     // Trackball controls turn the model freely in every direction: unlike
     // orbit controls they do not stop at the top and the bottom.
@@ -109,6 +116,8 @@ export class Viewer {
       this.moving.visible = !!gm;
       if (gm) { this.pivot.position.copy(g.userData.axis); this.moving.position.copy(g.userData.axis).negate(); }
       this.setTurn(0, 0);
+      for (const m of this.partMeshes) this.mesh.remove(m);
+      this.partMeshes = (g.userData.parts || []).map(x => { const m = new THREE.Mesh(x, this.material); this.mesh.add(m); return m; });
       this.hasOriginalColors = !!g.userData.original;
       this.applyColor();
       this.frame();
@@ -119,7 +128,18 @@ export class Viewer {
 
   frame() {
     const g = this.mesh.geometry;
-    const r = g.userData.radius || g.boundingSphere.radius;
+    let r = g.userData.radius || g.boundingSphere.radius;
+    const center = new THREE.Vector3();
+    if (this.reach && (g.userData.parts || []).length) {
+      // parts that slide out: frame the whole motion, from in place (offset 0) to out (this.reach)
+      const box = g.boundingBox.clone();
+      g.userData.parts.forEach((x, i) => {
+        box.union(x.boundingBox);
+        box.union(x.boundingBox.clone().translate(new THREE.Vector3(...(this.reach[i] || [0, 0, 0]))));
+      });
+      box.getCenter(center);
+      r = box.getSize(new THREE.Vector3()).length() / 2;
+    }
     // fit the bounding sphere in the narrower of the two fields of view
     const vfov = THREE.MathUtils.degToRad(this.camera.fov / 2);
     const hfov = Math.atan(Math.tan(vfov) * this.camera.aspect);
@@ -127,16 +147,16 @@ export class Viewer {
     // direction of the camera: azimuth and elevation in degrees
     const { az = 37, el = 25, zoom = 1 } = this.view || {};
     const a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el), dz = d / zoom;
-    this.camera.position.set(dz * Math.cos(e) * Math.sin(a), dz * Math.sin(e), dz * Math.cos(e) * Math.cos(a));
+    this.camera.position.set(dz * Math.cos(e) * Math.sin(a), dz * Math.sin(e), dz * Math.cos(e) * Math.cos(a)).add(center);
     this.camera.near = d / 100;
     this.camera.far = d * 10;
     this.camera.updateProjectionMatrix();
     this.camera.up.set(0, 1, 0);
     this.mesh.rotation.set(0, 0, 0);
-    this.controls.target.set(0, 0, 0);
+    this.controls.target.copy(center);
     this.controls.minDistance = d / 20;
     this.controls.maxDistance = d * 5;
-    this.camera.lookAt(0, 0, 0);
+    this.camera.lookAt(center);
     this.controls.update();
   }
 
@@ -152,6 +172,11 @@ export class Viewer {
     this.pivot.position.y = (this.mesh.geometry.userData.axis || { y: 0 }).y + lift;
   }
 
+  // the parts: each moved by its own vector [x, y, z]
+  setOffsets(list) {
+    this.partMeshes.forEach((m, i) => m.position.set(...(list[i] || [0, 0, 0])));
+  }
+
   applyColor() {
     const g = this.mesh.geometry;
     if (!g.getAttribute('position')) return;  // nothing loaded yet
@@ -159,8 +184,8 @@ export class Viewer {
     if (kind === 'original' && !g.userData.original) kind = 'solid', value = value || '#d9a441';
     if (kind === 'original') {
       g.setAttribute('color', g.userData.original);
-      const gm = g.userData.moving;
-      if (gm && gm.userData.original) gm.setAttribute('color', gm.userData.original);
+      for (const x of [g.userData.moving, ...(g.userData.parts || [])])
+        if (x && x.userData.original) x.setAttribute('color', x.userData.original);
       this.material.vertexColors = true;
       this.material.color.set(0xffffff);
     } else {
