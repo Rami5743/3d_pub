@@ -7,17 +7,19 @@ import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 const loader = new GLTFLoader();
 const cache = new Map();
 
-// The box cuts of the cubic solid are planes. Smoothing across a grid
+// The box cuts of the cubic models are planes. Smoothing across a grid
 // tube's rim casts long streaks over otherwise flat triangles.
 function keepCubicCutsFlat(g) {
   const p = g.getAttribute('position');
   const n = g.getAttribute('normal');
   for (let i = 0; i < p.count; i += 3) {
-    const x = p.getX(i);
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
     if (Math.abs(x) === 5 && p.getX(i + 1) === x && p.getX(i + 2) === x) {
       for (let j = i; j < i + 3; ++j) n.setXYZ(j, Math.sign(x), 0, 0);
-    } else if (p.getY(i) === -10 && p.getY(i + 1) === -10 && p.getY(i + 2) === -10) {
-      for (let j = i; j < i + 3; ++j) n.setXYZ(j, 0, -1, 0);
+    } else if ((y === -10 || y === Math.fround(25 / 3)) && p.getY(i + 1) === y && p.getY(i + 2) === y) {
+      for (let j = i; j < i + 3; ++j) n.setXYZ(j, 0, Math.sign(y), 0);
+    } else if (Math.abs(z) === Math.fround(18.713355970129914) && p.getZ(i + 1) === z && p.getZ(i + 2) === z) {
+      for (let j = i; j < i + 3; ++j) n.setXYZ(j, 0, 0, Math.sign(z));
     }
   }
 }
@@ -40,7 +42,7 @@ function loadGeometry(url, flip = false) {
       const prep = src => {
         // flat where the surface folds sharply, smooth elsewhere
         const g = toCreasedNormals(src, Math.PI / 6);
-        if (url.includes('/cubic-discriminant/solid-grid-')) keepCubicCutsFlat(g);
+        if (url.includes('/cubic-discriminant/')) keepCubicCutsFlat(g);
         if (flip) g.rotateX(Math.PI);
         if (src.getAttribute('color')) g.userData.original = g.getAttribute('color').clone();
         return g;

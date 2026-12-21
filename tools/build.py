@@ -305,7 +305,10 @@ def model_page(m, fields):
         ext = Path(fname).suffix.lower()
         sh, se = size_text(p.stat().st_size) if p.exists() else ("", "")
         dv = f' data-versions="{" ".join(users[fname])}"' if fname in users else ""
-        out.append(f'  <li{dv}><a href="{pre}files/{mid}/download/{fname}" download>'
+        rev = ""
+        if mid == "cubic-discriminant" and p.exists():
+            rev = "?v=" + hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+        out.append(f'  <li{dv}><a href="{pre}files/{mid}/download/{fname}{rev}" download>'
                    f'<span class="name">{bi(he_text(he), esc(en))}</span>'
                    f'<span class="fmt" translate="no">{FORMAT[ext]}</span>'
                    f'<span class="size">{bi(sh, se)}</span></a></li>\n')
