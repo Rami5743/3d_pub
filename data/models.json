@@ -4225,6 +4225,41 @@
      ]
     }
    ]
+  },
+  {
+   "id": "quartic-discriminant",
+   "hidden": true,
+   "year": 2026,
+   "fields": [
+    "algebraic-geometry",
+    "surfaces"
+   ],
+   "color": "#e3c62b",
+   "name": {
+    "he": "הדיסקרימיננטה של פולינום ממעלה רביעית",
+    "en": "The discriminant of a quartic"
+   },
+   "full": {
+    "he": "קבוצת האפסים של הדיסקרימיננטה של פולינום מתוקן מדוכא ממעלה רביעית",
+    "en": "The zero set of the discriminant of a monic depressed quartic"
+   },
+   "see_also": [
+    "cubic-discriminant"
+   ],
+   "versions": [
+    {
+     "key": "surface",
+     "glb": true,
+     "src": "../regenerated/quartic/out/swallowtail.stl",
+     "name": {
+      "he": "המשטח",
+      "en": "The surface"
+     }
+    }
+   ],
+   "thumb": {
+    "version": "surface"
+   }
   }
  ]
 }

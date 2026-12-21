@@ -221,7 +221,7 @@ p.m { white-space: normal; text-align: center; font-size: 1.1em; }
 .turn input { flex: 1; accent-color: var(--accent); }
 .turn output { min-inline-size: 4.5em; font-variant-numeric: tabular-nums; direction: ltr; }
 
-.cat-link { white-space: nowrap; color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.cat-link { display: inline-block; max-width: 100%; color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .cat-link:hover { color: var(--link); text-decoration-color: currentColor; }
 .cats-bottom { margin-block-start: 32px; }
 

@@ -395,7 +395,8 @@ def main():
     BY_ID.update({m["id"]: m for m in models})
     if args.downloads:
         make_downloads(models, args.downloads)
-    (ROOT / "index.html").write_text(index_page(models, fields))
+    # a model marked "hidden" gets its page, but no card in the gallery
+    (ROOT / "index.html").write_text(index_page([m for m in models if not m.get("hidden")], fields))
     for m in models:
         p = ROOT / "models" / m["id"] / "index.html"
         p.parent.mkdir(parents=True, exist_ok=True)
