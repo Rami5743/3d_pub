@@ -231,6 +231,8 @@ def model_page(m, fields):
             f'{bi("חזרה למודלים", "Back to the models")}</a>')
     out.append(back + "\n")
     out.append(f'<h1>{bi(he_text(m["full"]["he"]), esc(m["full"]["en"]))}</h1>\n')
+    if "subtitle" in m:
+        out.append(f'<p class="subtitle">{bi(he_text(m["subtitle"]["he"]), esc(m["subtitle"]["en"]))}</p>\n')
     out.append(f'<p class="meta">{field_links(m, fields, pre)} · {m["year"]}</p>\n')
 
     # viewer

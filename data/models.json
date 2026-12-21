@@ -4236,12 +4236,12 @@
    ],
    "color": "#e3c62b",
    "name": {
-    "he": "הדיסקרימיננטה של פולינום ממעלה רביעית",
-    "en": "The discriminant of a quartic"
+    "he": "זנב סנונית",
+    "en": "The swallowtail"
    },
    "full": {
-    "he": "קבוצת האפסים של הדיסקרימיננטה של פולינום מתוקן מדוכא ממעלה רביעית",
-    "en": "The zero set of the discriminant of a monic depressed quartic"
+    "he": "זנב סנונית",
+    "en": "The swallowtail"
    },
    "see_also": [
     "cubic-discriminant"
@@ -4259,6 +4259,10 @@
    ],
    "thumb": {
     "version": "surface"
+   },
+   "subtitle": {
+    "he": "קבוצת האפסים של הדיסקרימיננטה של פולינום מתוקן מדוכא ממעלה רביעית",
+    "en": "The zero set of the discriminant of a monic depressed quartic"
    }
   }
  ]
