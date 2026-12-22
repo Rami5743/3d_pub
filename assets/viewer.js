@@ -57,6 +57,7 @@ function loadGeometry(url, flip = false) {
       const c = box.getCenter(new THREE.Vector3());
       for (const x of [g, gm, ...gp]) if (x) { x.translate(-c.x, -c.y, -c.z); x.computeBoundingBox(); x.computeBoundingSphere(); }
       g.userData.parts = gp;
+      g.userData.shift = c.clone();       // where the file's origin went
       g.userData.radius = box.getSize(new THREE.Vector3()).length() / 2;
       g.userData.moving = gm;
       g.userData.axis = new THREE.Vector3(-c.x, 0, -c.z);   // where the vertical axis through the origin went
@@ -215,8 +216,21 @@ export class Viewer {
   }
 
   // the parts: each moved by its own vector [x, y, z]
+  // each entry: a translation [x, y, z], or { t: [x, y, z], turn: { center, axis, angle } }, where the
+  // turn (about an axis through center, in the file's frame) comes first and then the translation
   setOffsets(list) {
-    this.partMeshes.forEach((m, i) => m.position.set(...(list[i] || [0, 0, 0])));
+    const shift = this.mesh.geometry.userData.shift || new THREE.Vector3();
+    this.partMeshes.forEach((m, i) => {
+      const o = list[i] || [0, 0, 0];
+      if (Array.isArray(o)) { m.position.set(...o); m.quaternion.identity(); return; }
+      m.quaternion.identity(); m.position.set(...o.t);
+      if (o.turn) {
+        const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...o.turn.axis).normalize(), o.turn.angle);
+        const c = new THREE.Vector3(...o.turn.center).sub(shift);
+        m.quaternion.copy(q);
+        m.position.add(c.clone().sub(c.clone().applyQuaternion(q)));
+      }
+    });
   }
 
   applyColor() {
