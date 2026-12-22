@@ -9,6 +9,7 @@ Writes index.html, models/<id>/index.html and, with --downloads,
 files/<id>/download/*.
 """
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -214,6 +215,8 @@ def model_page(m, fields):
         glb = ROOT / "files" / mid / f'{v["key"]}.glb'
         versions.append({"key": v["key"], "glb": f'{pre}files/{mid}/{v["key"]}.glb', "colored": glb_has_color(glb),
                          "flip": v.get("flip", False)})
+        if mid == "cubic-discriminant" and glb.exists():
+            versions[-1]["glb"] += "?v=" + hashlib.sha256(glb.read_bytes()).hexdigest()[:12]
         for k in ("opts", "turn"):
             if k in v:
                 versions[-1][k] = v[k]
@@ -224,7 +227,12 @@ def model_page(m, fields):
     if "options" in m:
         data["options"] = [o["id"] for o in m["options"]]
 
-    importmap = f"""<script type="importmap">{{"imports": {{"three": "{pre}assets/vendor/three/three.module.js", "three/addons/": "{pre}assets/vendor/three/addons/"}}}}</script>
+    viewer_map = ""
+    if mid == "cubic-discriminant":
+        viewer = ROOT / "assets" / "viewer.js"
+        digest = hashlib.sha256(viewer.read_bytes()).hexdigest()[:12]
+        viewer_map = f'"{pre}assets/viewer.js": "{pre}assets/viewer.js?v={digest}", '
+    importmap = f"""<script type="importmap">{{"imports": {{{viewer_map}"three": "{pre}assets/vendor/three/three.module.js", "three/addons/": "{pre}assets/vendor/three/addons/"}}}}</script>
 <link rel="modulepreload" href="{pre}assets/vendor/three/three.core.js">
 """
     out = [head(title_he, title_en, f"models/{mid}/", pre, importmap)]
@@ -307,7 +315,10 @@ def model_page(m, fields):
         ext = Path(fname).suffix.lower()
         sh, se = size_text(p.stat().st_size) if p.exists() else ("", "")
         dv = f' data-versions="{" ".join(users[fname])}"' if fname in users else ""
-        out.append(f'  <li{dv}><a href="{pre}files/{mid}/download/{fname}" download>'
+        rev = ""
+        if mid == "cubic-discriminant" and p.exists():
+            rev = "?v=" + hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+        out.append(f'  <li{dv}><a href="{pre}files/{mid}/download/{fname}{rev}" download>'
                    f'<span class="name">{bi(he_text(he), esc(en))}</span>'
                    f'<span class="fmt" translate="no">{FORMAT[ext]}</span>'
                    f'<span class="size">{bi(sh, se)}</span></a></li>\n')
