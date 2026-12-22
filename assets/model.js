@@ -75,9 +75,11 @@ function explode({ lift, liftdir = [0, 1, 0], spread, parts }, p) {
 }
 // the parts go out one step after another: in step k (of n) a group of parts moves dist along dir
 function sequence({ steps }, p) {
-  const n = steps.length, off = [];
-  steps.forEach((s, k) => {
-    const e = ease(Math.min(1, Math.max(0, p * n - k)));
+  // steps with the same phase move at the same time
+  const phase = s => (s.phase ?? steps.indexOf(s));
+  const n = Math.max(...steps.map(phase)) + 1, off = [];
+  steps.forEach(s => {
+    const e = ease(Math.min(1, Math.max(0, p * n - phase(s))));
     for (const i of s.parts) {
       off[i] = off[i] || [0, 0, 0];
       for (let c = 0; c < 3; c++) off[i][c] += s.dir[c] * s.dist * e;

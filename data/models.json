@@ -4284,81 +4284,102 @@
       "steps": [
        {
         "parts": [
-         5,
-         2,
-         3,
-         8,
-         0,
-         6,
-         1,
          4,
-         7
+         3,
+         5,
+         1,
+         2,
+         6,
+         7,
+         8,
+         0
         ],
         "dir": [
          0.0,
          1.0,
          -0.0
         ],
-        "dist": 100
+        "dist": 100,
+        "phase": 0
        },
        {
         "parts": [
-         7,
-         8
+         0,
+         6,
+         1
         ],
         "dir": [
          0.4472,
          0.8944,
          -0.0
         ],
-        "dist": 75
+        "dist": 75,
+        "phase": 1
        },
        {
         "parts": [
-         8
+         7,
+         2,
+         3,
+         5,
+         4
         ],
         "dir": [
          -0.8944,
-         -0.4472,
+         0.4472,
          -0.0
         ],
-        "dist": 75
+        "dist": 75,
+        "phase": 1
        },
        {
         "parts": [
-         6
+         7
         ],
         "dir": [
-         0.0,
-         1.0,
+         -0.8944,
+         0.4472,
          -0.0
         ],
-        "dist": 75
+        "dist": 75,
+        "phase": 2
+       },
+       {
+        "parts": [
+         0,
+         1
+        ],
+        "dir": [
+         0.4472,
+         0.8944,
+         -0.0
+        ],
+        "dist": 75,
+        "phase": 2
        },
        {
         "parts": [
          5
         ],
         "dir": [
+         0.0,
+         1.0,
+         -0.0
+        ],
+        "dist": 75,
+        "phase": 3
+       },
+       {
+        "parts": [
+         4
+        ],
+        "dir": [
          0.4472,
          0.8944,
          -0.0
         ],
-        "dist": 75
-       },
-       {
-        "parts": [
-         2,
-         3,
-         0,
-         1
-        ],
-        "dir": [
-         -0.8944,
-         0.4472,
-         -0.0
-        ],
-        "dist": 75
+        "dist": 75,
+        "phase": 3
        },
        {
         "parts": [
@@ -4366,32 +4387,23 @@
         ],
         "dir": [
          0.0,
-         1.0,
-         -0.0
-        ],
-        "dist": 75
-       },
-       {
-        "parts": [
-         2
-        ],
-        "dir": [
-         0.0,
          -1.0,
          -0.0
         ],
-        "dist": 75
+        "dist": 75,
+        "phase": 3
        },
        {
         "parts": [
          1
         ],
         "dir": [
-         -0.8944,
-         0.4472,
+         0.8305,
+         0.5571,
          -0.0
         ],
-        "dist": 75
+        "dist": 75,
+        "phase": 4
        }
       ]
      }
@@ -4407,8 +4419,8 @@
    "slider": {
     "he": "פירוק המודל",
     "en": "Take the model apart",
-    "hint_he": "הסרגל מפרק את המודל לפי סדר ההרכבה: כל חלק, או קבוצת חלקים, יוצא בכיוון שבו הוא נכנס.",
-    "hint_en": "The slider takes the model apart in the order of assembly: each part, or group of parts, goes out in the direction in which it goes in."
+    "hint_he": "הסרגל מפרק את המודל בארבעה שלבים. בכל שלב כל חלק, או קבוצת חלקים, יוצא בכיוון שלו.",
+    "hint_en": "The slider takes the model apart in four stages. In each stage every part, or group of parts, goes out in its own direction."
    }
   }
  ]
