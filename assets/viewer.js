@@ -26,7 +26,10 @@ function loadGeometry(url, flip = false) {
         // flat where the surface folds sharply, smooth elsewhere
         const g = toCreasedNormals(src, Math.PI / 6);
         if (flip) g.rotateX(Math.PI);
-        if (src.getAttribute('color')) g.userData.original = g.getAttribute('color').clone();
+        const c = src.getAttribute('color');
+        if (c) g.userData.original = g.getAttribute('color').clone();
+        // colors with an alpha below 1: drawn see-through
+        g.userData.glass = !!c && c.itemSize === 4 && c.getW(0) < 0.99;
         return g;
       };
       const g = prep(mesh.geometry), gm = moving ? prep(moving.geometry) : null;
@@ -66,6 +69,8 @@ export class Viewer {
     this.scene.add(this.camera);
 
     this.material = new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.5, metalness: 0.05, side: THREE.DoubleSide });
+    // for the parts whose colors are see-through
+    this.glass = new THREE.MeshStandardMaterial({ roughness: 0.3, metalness: 0, side: THREE.DoubleSide, transparent: true, depthWrite: false });
     this.mesh = new THREE.Mesh(new THREE.BufferGeometry(), this.material);
     this.scene.add(this.mesh);
     // the part that the slider turns: a pivot on the axis, holding the moving mesh
@@ -111,13 +116,14 @@ export class Viewer {
     try {
       const g = await loadGeometry(url, flip);
       this.mesh.geometry = g;
+      this.mesh.material = g.userData.glass ? this.glass : this.material;
       const gm = g.userData.moving;
       this.moving.geometry = gm || new THREE.BufferGeometry();
       this.moving.visible = !!gm;
       if (gm) { this.pivot.position.copy(g.userData.axis); this.moving.position.copy(g.userData.axis).negate(); }
       this.setTurn(0, 0);
       for (const m of this.partMeshes) this.mesh.remove(m);
-      this.partMeshes = (g.userData.parts || []).map(x => { const m = new THREE.Mesh(x, this.material); this.mesh.add(m); return m; });
+      this.partMeshes = (g.userData.parts || []).map(x => { const m = new THREE.Mesh(x, x.userData.glass ? this.glass : this.material); this.mesh.add(m); return m; });
       this.hasOriginalColors = !!g.userData.original;
       this.applyColor();
       this.frame();
@@ -160,6 +166,24 @@ export class Viewer {
     this.controls.update();
   }
 
+  // keep the whole model in view, from where the camera looks now (for parts that move far)
+  follow() {
+    this.mesh.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(this.mesh);
+    if (box.isEmpty()) return;
+    const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
+    const vfov = THREE.MathUtils.degToRad(this.camera.fov / 2);
+    const hfov = Math.atan(Math.tan(vfov) * this.camera.aspect);
+    const d = r / Math.sin(Math.min(vfov, hfov)) * 1.05 / ((this.view || {}).zoom || 1);
+    const dir = this.camera.position.clone().sub(this.controls.target).normalize();
+    this.controls.target.copy(c);
+    this.camera.position.copy(c).addScaledVector(dir, d);
+    this.camera.far = Math.max(this.camera.far, d * 10);
+    this.camera.updateProjectionMatrix();
+    this.controls.maxDistance = Math.max(this.controls.maxDistance, d * 5);
+    this.controls.update();
+  }
+
   // kind: 'original' | 'solid'
   setColor(kind, value) {
     this.colorMode = { kind, value };
@@ -186,13 +210,14 @@ export class Viewer {
       g.setAttribute('color', g.userData.original);
       for (const x of [g.userData.moving, ...(g.userData.parts || [])])
         if (x && x.userData.original) x.setAttribute('color', x.userData.original);
-      this.material.vertexColors = true;
-      this.material.color.set(0xffffff);
+      for (const m of [this.material, this.glass]) { m.vertexColors = true; m.color.set(0xffffff); }
+      this.glass.opacity = 1;                 // the alpha is in the colors
     } else {
-      this.material.vertexColors = false;
-      this.material.color.set(value);
+      for (const m of [this.material, this.glass]) { m.vertexColors = false; m.color.set(value); }
+      this.glass.opacity = 0.3;
     }
     this.material.needsUpdate = true;
+    this.glass.needsUpdate = true;
   }
 
   set autoRotate(on) { this._autoRotate = on; }

@@ -33,7 +33,7 @@ PALETTE = [
     ("#4a4a4a", "אפור כהה", "Dark gray"),
 ]
 
-FORMAT = {".stl": "STL", ".wrl": "VRML", ".3mf": "3MF"}
+FORMAT = {".stl": "STL", ".wrl": "VRML", ".3mf": "3MF", ".zip": "ZIP"}
 
 
 def esc(s):
@@ -137,7 +137,9 @@ def downloads_of(m):
                     seen[fname] = (fname, x["src"], x["name"]["he"], x["name"]["en"])
         return list(seen.values())
     for v in m["versions"]:
-        if "src" not in v:          # shown only; its files are those of the other versions
+        for x in v.get("files", []):   # downloads named as they are
+            out.append((Path(x["src"]).name, x["src"], x["name"]["he"], x["name"]["en"]))
+        if "src" not in v:          # shown only, or with its own list of files
             continue
         ext = Path(v["src"]).suffix.lower()
         out.append((f'{m["id"]}-{v["key"]}{ext}', v["src"], v["name"]["he"], v["name"]["en"]))
@@ -286,7 +288,15 @@ def model_page(m, fields):
         tail_en = " 3MF files also keep the colors." if has3mf else ""
         out.append(f'<p class="note">{bi("הקבצים של הבחירה הנוכחית. קבצי <span translate=\"no\">STL</span> מתאימים להדפסה בתלת־ממד." + tail_he, "The files of the current choice. STL files are ready for 3D printing." + tail_en)}</p>\n<ul>\n')
     else:
-        out.append(f'<p class="note">{bi("קבצי <span translate=\"no\">STL</span> מתאימים להדפסה בתלת־ממד. קבצי <span translate=\"no\">VRML</span> שומרים גם את הצבעים.", "STL files are ready for 3D printing. VRML files also keep the colors.")}</p>\n<ul>\n')
+        exts = {Path(x[1]).suffix.lower() for x in downloads_of(m)}
+        he = "קבצי <span translate=\"no\">STL</span> מתאימים להדפסה בתלת־ממד."
+        en = "STL files are ready for 3D printing."
+        if ".wrl" in exts:
+            he += " קבצי <span translate=\"no\">VRML</span> שומרים גם את הצבעים."; en += " VRML files also keep the colors."
+        if ".zip" in exts:
+            he += " קובץ <span translate=\"no\">ZIP</span> מכיל את כל החלקים של ערכה, כל אחד בקובץ <span translate=\"no\">STL</span>, ודף הוראות."
+            en += " A ZIP file holds all the parts of a kit, each in an STL file, and a page of instructions."
+        out.append(f'<p class="note">{bi(he, en)}</p>\n<ul>\n')
     users = {}
     if "options" in m:
         for v in m["versions"]:

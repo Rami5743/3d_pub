@@ -129,7 +129,14 @@
   </div>
   <p class="hint js-only"><span data-l="he">גררו כדי לסובב, גללו או צבטו כדי להתקרב.</span><span data-l="en" lang="en-US">Drag to rotate; scroll or pinch to zoom.</span></p>
 </section>
+<div class="turn js-only"><label for="turn"><span data-l="he">הוצאת החלקים</span><span data-l="en" lang="en-US">Take the parts out</span></label>
+  <input id="turn" type="range" min="0" max="1000" step="1" value="0"><output id="turnval" translate="no"></output></div>
+<p class="hint js-only"><span data-l="he">הסרגל מרים את החלקים מתוך הקופסה ומפריד ביניהם, בסדר שבו מכניסים אותם.</span><span data-l="en" lang="en-US">The slider lifts the parts out of the box and moves them apart, in the order in which they go in.</span></p>
 <section class="panel js-only">
+<div class="group" role="group" aria-labelledby="vl"><h2 id="vl"><span data-l="he">גרסה</span><span data-l="en" lang="en-US">Version</span></h2><div class="choices">
+  <button type="button" class="choice" data-version="surface" aria-pressed="false"><span data-l="he">המשטח</span><span data-l="en" lang="en-US">The surface</span></button>
+  <button type="button" class="choice" data-version="kit" aria-pressed="false"><span data-l="he">גופים תלת־ממדיים</span><span data-l="en" lang="en-US">Solid parts</span></button>
+</div></div>
 <div class="group" role="group" aria-labelledby="cl"><h2 id="cl"><span data-l="he">צבע</span><span data-l="en" lang="en-US">Color</span></h2><div class="swatches">
   <button type="button" class="swatch original" data-color="original" aria-pressed="false"><span class="chip"></span><span data-l="he">הצבעים של המודל</span><span data-l="en" lang="en-US">Model colors</span></button>
   <button type="button" class="swatch" data-color="#d9a441" aria-pressed="false"><span class="chip" style="background:#d9a441"></span><span class="sr"><span data-l="he">זהב</span><span data-l="en" lang="en-US">Gold</span></span></button>
@@ -143,9 +150,11 @@
 </div></div>
 </section>
 <section class="downloads"><h2><span data-l="he">הורדת קבצים</span><span data-l="en" lang="en-US">Download files</span></h2>
-<p class="note"><span data-l="he">קבצי <span translate="no">STL</span> מתאימים להדפסה בתלת־ממד. קבצי <span translate="no">VRML</span> שומרים גם את הצבעים.</span><span data-l="en" lang="en-US">STL files are ready for 3D printing. VRML files also keep the colors.</span></p>
+<p class="note"><span data-l="he">קבצי <span translate="no">STL</span> מתאימים להדפסה בתלת־ממד. קובץ <span translate="no">ZIP</span> מכיל את כל החלקים של ערכה, כל אחד בקובץ <span translate="no">STL</span>, ודף הוראות.</span><span data-l="en" lang="en-US">STL files are ready for 3D printing. A ZIP file holds all the parts of a kit, each in an STL file, and a page of instructions.</span></p>
 <ul>
   <li><a href="../../files/quartic-discriminant/download/quartic-discriminant-surface.stl" download><span class="name"><span data-l="he">המשטח</span><span data-l="en" lang="en-US">The surface</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">3.8 מ״ב</span><span data-l="en" lang="en-US">3.8 MB</span></span></a></li>
+  <li><a href="../../files/quartic-discriminant/download/quartic-kit-nylon.zip" download><span class="name"><span data-l="he">ערכה, מרווחים להדפסה בניילון (<span translate="no">SLS</span>/<span translate="no">MJF)</span></span><span data-l="en" lang="en-US">Kit, clearances for nylon (SLS/MJF)</span></span><span class="fmt" translate="no">ZIP</span><span class="size"><span data-l="he">9.9 מ״ב</span><span data-l="en" lang="en-US">9.9 MB</span></span></a></li>
+  <li><a href="../../files/quartic-discriminant/download/quartic-kit-fdm.zip" download><span class="name"><span data-l="he">ערכה, מרווחים להדפסת <span translate="no">FDM</span></span><span data-l="en" lang="en-US">Kit, clearances for FDM printing</span></span><span class="fmt" translate="no">ZIP</span><span class="size"><span data-l="he">9.8 מ״ב</span><span data-l="en" lang="en-US">9.8 MB</span></span></a></li>
 </ul></section>
 <article class="text">
 <div data-l="he">
@@ -160,6 +169,16 @@
 <li><b>סגול:</b> שורש מרובע, בראשית.</li>
 </ul>
 <p>הציר האנכי הוא <span class="m" translate="no">r</span>. קובץ ההורדה הוא גוף סגור אחד, מוכן להדפסה.</p>
+<h2>גרסת הגופים התלת־ממדיים</h2>
+<p>בגרסה הזאת כל חלק של חלוקת המרחב לפי תצורת השורשים מודפס בנפרד, וכל החלקים יחד ממלאים קופסה פתוחה, בלי מכסה, שמודפסת מחומר שקוף:</p>
+<ul>
+<li><b>ממד 3:</b> התחומים לפי מספר השורשים הממשיים: ארבעה (כתום), שניים (אפור, בשני חלקים) ואף אחד (סגול בהיר, בשני חלקים).</li>
+<li><b>ממד 2:</b> יריעות בעובי 1 מ״מ: הצהובות (היריעה התחתונה ושתי הכנפיים) והכחולה.</li>
+<li><b>ממד 1:</b> צינורות בקוטר 3 מ״מ: שני קווי החוד, קו החיתוך העצמי והקו הבודד.</li>
+<li><b>ממד 0:</b> כדור בקוטר 5 מ״מ, בראשית.</li>
+</ul>
+<p>יחידה אחת של <span class="m" translate="no">p, q, r</span> היא 20 מ״מ, והקופסה בגודל של בערך 88 על 124 על 74 מ״מ. כל קבוצת האפסים היא שלושה גרפים מעל המישור של <span class="m" translate="no">p</span> ו־<span class="m" translate="no">q</span>: הערכים של <span class="m" translate="no">r</span> שבהם הפולינום מקבל את המקסימום המקומי או את אחד המינימומים המקומיים שלו בגובה 0. לכן בכל קו אנכי כל חלק תופס קטע אחד, והחלקים נכנסים לקופסה מלמעלה, ישר למטה, לפי המספרים שלהם בשמות הקבצים. ליד הראשית כל השכבות נפגשות, ושם החלקים הדקים נחתכים כדי לפנות מקום לעבים. הסרגל מעל המודל מרים את החלקים מהקופסה ומפריד ביניהם, בסדר שבו מכניסים אותם.</p>
+<p>יש שתי ערכות להורדה, שההבדל ביניהן הוא המרווח בין החלקים: 0.3 מ״מ להדפסה בניילון (<span class="m" translate="no">SLS</span> או <span class="m" translate="no">MJF</span>), ו־0.4 מ״מ להדפסת <span class="m" translate="no">FDM</span>. בבדיקה של שתי הערכות, כל שני חלקים רחוקים זה מזה לפחות במרווח, וסדר ההכנסה אפשרי.</p>
 <h2>הרקע המתמטי</h2>
 <p>פולינום <span class="m" translate="no">x<sup>4</sup> + px<sup>2</sup> + qx + r</span> נקבע על ידי שלושת המקדמים <span class="m" translate="no">(p, q, r)</span>, ולכן אפשר לחשוב על כל הפולינומים האלה כעל נקודות במרחב התלת־ממדי. כל פולינום מתוקן ממעלה רביעית מגיע לצורה הזאת אחרי הזזה של המשתנה, שמבטלת את האיבר ממעלה שלישית. <a href="https://he.wikipedia.org/wiki/%D7%93%D7%99%D7%A1%D7%A7%D7%A8%D7%99%D7%9E%D7%99%D7%A0%D7%A0%D7%98%D7%94">הדיסקרימיננטה</a> מתאפסת בדיוק כשלפולינום יש שורש כפול.</p>
 <p>לפולינום יש שורש ממשי כפול <span class="m" translate="no">s</span> בדיוק כשהוא מהצורה <span class="m" translate="no">(x − s)<sup>2</sup>(x<sup>2</sup> + 2sx + v)</span>. מכאן מקבלים הצגה פרמטרית של החלק הזה של המשטח:</p>
@@ -184,6 +203,16 @@
 <li><b>Purple:</b> a quadruple root, at the origin.</li>
 </ul>
 <p>The vertical axis is <span class="m" translate="no">r</span>. The download is one closed solid, ready to print.</p>
+<h2>The version of solid parts</h2>
+<p>In this version each piece of the division of space by the configuration of the roots is printed on its own, and all the pieces together fill an open box, with no lid, printed in a clear material:</p>
+<ul>
+<li><b>Dimension 3:</b> the regions by the number of real roots: four (orange), two (gray, in two parts) and none (light purple, in two parts).</li>
+<li><b>Dimension 2:</b> sheets 1 mm thick: the yellow ones (the bottom sheet and the two wings) and the blue one.</li>
+<li><b>Dimension 1:</b> tubes 3 mm across: the two cuspidal edges, the line of self-intersection and the lone curve.</li>
+<li><b>Dimension 0:</b> a ball 5 mm across, at the origin.</li>
+</ul>
+<p>One unit of <span class="m" translate="no">p, q, r</span> is 20 mm, and the box is about 88 by 124 by 74 mm. The whole zero set is three graphs over the plane of <span class="m" translate="no">p</span> and <span class="m" translate="no">q</span>: the values of <span class="m" translate="no">r</span> at which the local maximum or one of the local minima of the polynomial is at height 0. So in each vertical line each part takes one interval, and the parts go into the box from above, straight down, in the order of the numbers in their file names. Near the origin all the layers meet, and there the thinner parts are cut back to make room for the thicker ones. The slider above the model lifts the parts out of the box and moves them apart, in the order in which they go in.</p>
+<p>There are two kits to download, which differ in the clearance between the parts: 0.3 mm for printing in nylon (<span class="m" translate="no">SLS</span> or <span class="m" translate="no">MJF</span>), and 0.4 mm for <span class="m" translate="no">FDM</span> printing. In a check of both kits, every two parts are at least the clearance apart, and the order of putting them in works.</p>
 <h2>The mathematics</h2>
 <p>A polynomial <span class="m" translate="no">x<sup>4</sup> + px<sup>2</sup> + qx + r</span> is determined by its three coefficients <span class="m" translate="no">(p, q, r)</span>, so all these polynomials can be thought of as points of three-dimensional space. Every monic quartic takes this form after a shift of the variable, which removes the cubic term. <a href="https://grokipedia.com/page/Discriminant" hreflang="en">The discriminant</a> vanishes exactly when the polynomial has a double root.</p>
 <p>The polynomial has a real double root <span class="m" translate="no">s</span> exactly when it has the form <span class="m" translate="no">(x − s)<sup>2</sup>(x<sup>2</sup> + 2sx + v)</span>. This gives a parametrization of this part of the surface:</p>
@@ -206,7 +235,7 @@
 <p class="meta cats-bottom"><span data-l="he">קטגוריות:</span><span data-l="en" lang="en-US">Categories:</span> <a class="cat-link" href="../../?cat=algebraic-geometry" data-href-en="../../?cat=algebraic-geometry&amp;lang=en"><span data-l="he">גאומטריה אלגברית</span><span data-l="en" lang="en-US">Algebraic geometry</span></a> · <a class="cat-link" href="../../?cat=surfaces" data-href-en="../../?cat=surfaces&amp;lang=en"><span data-l="he">משטחים</span><span data-l="en" lang="en-US">Surfaces</span></a></p>
 <p class="back-bottom"><a class="back" href="../../" data-href-en="../../?lang=en"><span class="arrow" aria-hidden="true">←</span><span data-l="he">חזרה למודלים</span><span data-l="en" lang="en-US">Back to the models</span></a></p>
 </main>
-<script type="application/json" id="model-data">{"versions": [{"key": "surface", "glb": "../../files/quartic-discriminant/surface.glb", "colored": true, "flip": false}], "default": "surface", "color": "#e3c62b", "view": {}}</script>
+<script type="application/json" id="model-data">{"versions": [{"key": "surface", "glb": "../../files/quartic-discriminant/surface.glb", "colored": true, "flip": false}, {"key": "kit", "glb": "../../files/quartic-discriminant/kit.glb", "colored": true, "flip": false, "turn": {"mode": "explode", "follow": true, "lift": 80, "spread": 1, "liftdir": [0, 1, 0], "parts": [[0, 0, 0], [0, 26, 0], [0, 52, 0], [0, 78, 0], [0, 104, 0], [0, 130, 0], [0, 156, 0], [0, 182, 0], [0, 208, 0], [0, 234, 0], [0, 260, 0], [0, 286, 0], [0, 312, 0], [0, 338, 0]]}}], "default": "surface", "color": "#e3c62b", "view": {}}</script>
 <script type="module" src="../../assets/model.js"></script>
 </body>
 </html>

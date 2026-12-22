@@ -4255,6 +4255,113 @@
       "he": "המשטח",
       "en": "The surface"
      }
+    },
+    {
+     "key": "kit",
+     "glb": true,
+     "name": {
+      "he": "גופים תלת־ממדיים",
+      "en": "Solid parts"
+     },
+     "files": [
+      {
+       "src": "../regenerated/quartic/kit/quartic-kit-nylon.zip",
+       "name": {
+        "he": "ערכה, מרווחים להדפסה בניילון (SLS/MJF)",
+        "en": "Kit, clearances for nylon (SLS/MJF)"
+       }
+      },
+      {
+       "src": "../regenerated/quartic/kit/quartic-kit-fdm.zip",
+       "name": {
+        "he": "ערכה, מרווחים להדפסת FDM",
+        "en": "Kit, clearances for FDM printing"
+       }
+      }
+     ],
+     "turn": {
+      "mode": "explode",
+      "follow": true,
+      "lift": 80,
+      "spread": 1,
+      "liftdir": [
+       0,
+       1,
+       0
+      ],
+      "parts": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        26,
+        0
+       ],
+       [
+        0,
+        52,
+        0
+       ],
+       [
+        0,
+        78,
+        0
+       ],
+       [
+        0,
+        104,
+        0
+       ],
+       [
+        0,
+        130,
+        0
+       ],
+       [
+        0,
+        156,
+        0
+       ],
+       [
+        0,
+        182,
+        0
+       ],
+       [
+        0,
+        208,
+        0
+       ],
+       [
+        0,
+        234,
+        0
+       ],
+       [
+        0,
+        260,
+        0
+       ],
+       [
+        0,
+        286,
+        0
+       ],
+       [
+        0,
+        312,
+        0
+       ],
+       [
+        0,
+        338,
+        0
+       ]
+      ]
+     }
     }
    ],
    "thumb": {
@@ -4263,6 +4370,12 @@
    "subtitle": {
     "he": "קבוצת האפסים של הדיסקרימיננטה של פולינום מתוקן מדוכא ממעלה רביעית",
     "en": "The zero set of the discriminant of a monic depressed quartic"
+   },
+   "slider": {
+    "he": "הוצאת החלקים",
+    "en": "Take the parts out",
+    "hint_he": "הסרגל מרים את החלקים מתוך הקופסה ומפריד ביניהם, בסדר שבו מכניסים אותם.",
+    "hint_en": "The slider lifts the parts out of the box and moves them apart, in the order in which they go in."
    }
   }
  ]

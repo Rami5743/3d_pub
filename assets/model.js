@@ -79,6 +79,7 @@ function setTurn() {
   const p = +turn.value / 1000;
   if (mode === 'explode') {          // up out of the open top (first half), then apart (second half)
     viewer.setOffsets(explode(version.turn, p));
+    if (version.turn.follow) viewer.follow();   // the camera moves back as the parts go out
     return;
   }
   let deg = step * p, lift = 0;
@@ -108,10 +109,16 @@ async function show(v) {
   document.querySelectorAll('[data-versions]').forEach(li => {
     li.hidden = !li.dataset.versions.split(' ').includes(v.key);
   });
-  if (turn) { turn.value = 0; turnval.textContent = v.turn && v.turn.mode !== 'explode' ? '0°' : ''; }
+  if (turn) {
+    turn.value = 0; turnval.textContent = v.turn && v.turn.mode !== 'explode' ? '0°' : '';
+    // the slider and its line, only for a version that moves
+    const box = turn.closest('.turn');
+    box.style.display = v.turn ? '' : 'none';
+    if (box.nextElementSibling && box.nextElementSibling.classList.contains('hint')) box.nextElementSibling.style.display = v.turn ? '' : 'none';
+  }
   paint();
   try {
-    viewer.reach = v.turn && v.turn.mode === 'explode' ? explode(v.turn, 1) : null;   // keep the parts in view
+    viewer.reach = v.turn && v.turn.mode === 'explode' && !v.turn.follow ? explode(v.turn, 1) : null;   // keep the parts in view
     await viewer.load(v.glb, { flip: v.flip });
     setTurn();
     el.classList.add('ready');
