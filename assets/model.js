@@ -73,10 +73,27 @@ function explode({ lift, liftdir = [0, 1, 0], spread, parts }, p) {
   const up = lift * ease(Math.min(1, p * 2)), out = spread * ease(Math.max(0, p * 2 - 1));
   return parts.map(d => [0, 1, 2].map(i => liftdir[i] * up + d[i] * out));
 }
+// the parts go out one step after another: in step k (of n) a group of parts moves dist along dir
+function sequence({ steps }, p) {
+  const n = steps.length, off = [];
+  steps.forEach((s, k) => {
+    const e = ease(Math.min(1, Math.max(0, p * n - k)));
+    for (const i of s.parts) {
+      off[i] = off[i] || [0, 0, 0];
+      for (let c = 0; c < 3; c++) off[i][c] += s.dir[c] * s.dist * e;
+    }
+  });
+  return off;
+}
 function setTurn() {
   if (!turn || !version.turn) return;
   const { step, mode } = version.turn;
   const p = +turn.value / 1000;
+  if (mode === 'sequence') {
+    viewer.setOffsets(sequence(version.turn, p));
+    viewer.follow();
+    return;
+  }
   if (mode === 'explode') {          // up out of the open top (first half), then apart (second half)
     viewer.setOffsets(explode(version.turn, p));
     if (version.turn.follow) viewer.follow();   // the camera moves back as the parts go out
@@ -110,7 +127,7 @@ async function show(v) {
     li.hidden = !li.dataset.versions.split(' ').includes(v.key);
   });
   if (turn) {
-    turn.value = 0; turnval.textContent = v.turn && v.turn.mode !== 'explode' ? '0°' : '';
+    turn.value = 0; turnval.textContent = v.turn && !['explode', 'sequence'].includes(v.turn.mode) ? '0°' : '';
     // the slider and its line, only for a version that moves
     const box = turn.closest('.turn');
     box.style.display = v.turn ? '' : 'none';
