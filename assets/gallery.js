@@ -1,16 +1,19 @@
 // The main page: search, filter by category, sort.
 // Categories are tags: a model can have several. A model is shown when at
 // least one of its categories is checked; at first all of them are.
+// The gallery runs in this page (root = document) or, through embed.js,
+// inside a shadow root in another page, in a language fixed by that page.
 (function () {
   "use strict";
-  var grid = document.getElementById("grid");
+  function init(root, fixedLang) {
+  var grid = root.getElementById("grid");
   var cards = Array.prototype.slice.call(grid.children);
-  var q = document.getElementById("q");
-  var empty = document.getElementById("empty");
+  var q = root.getElementById("q");
+  var empty = root.getElementById("empty");
   var state = { sort: "field", text: "" };
-  var boxes = Array.prototype.slice.call(document.querySelectorAll(".cats input[type=checkbox]"));
+  var boxes = Array.prototype.slice.call(root.querySelectorAll(".cats input[type=checkbox]"));
 
-  function lang() { return document.documentElement.lang.indexOf("en") === 0 ? "en" : "he"; }
+  function lang() { return fixedLang || (document.documentElement.lang.indexOf("en") === 0 ? "en" : "he"); }
 
   function name(c) { return c.getAttribute("data-name-" + lang()); }
 
@@ -41,13 +44,13 @@
   }
 
   function pressSort() {
-    document.querySelectorAll("[data-sort]").forEach(function (b) {
+    root.querySelectorAll("[data-sort]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-sort") === state.sort));
     });
   }
 
 
-  document.addEventListener("click", function (e) {
+  root.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-sort], #cats-all, #cats-none");
     if (!b) return;
     if (b.id === "cats-all" || b.id === "cats-none") {
@@ -84,6 +87,9 @@
   q.addEventListener("input", function () { state.text = q.value; render(); });
 
   // names sort differently in the two languages
-  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  if (root === document) new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   render();
+  }
+  window.gallery3d = init;
+  if (document.getElementById("grid")) init(document);
 })();
