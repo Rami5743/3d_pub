@@ -69,11 +69,13 @@ h1 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); line-height: 1.25; margin-block: 8
 .cat {
   display: inline-flex; align-items: center; gap: 5px;
   padding-block: 3px; padding-inline: 7px 9px;
-  border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 14px; font-size: 0.85rem; cursor: pointer; line-height: 1.25;
 }
 .cat:has(input:checked) { border-color: var(--accent); }
 .cat input { margin: 0; accent-color: var(--accent); inline-size: 15px; block-size: 15px; }
 .cat-group { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+/* the English names are longer: a long one wraps inside its tag, so the groups still fit on one row */
+html[lang^="en"] .cat-group { max-inline-size: 12.5em; }
 .cat.sub { margin-inline-start: calc(18px * var(--depth, 1)); position: relative; }
 .cat.sub::before {
   content: ""; position: absolute; inset-inline-start: -12px; inset-block-start: -6px;

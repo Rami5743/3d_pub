@@ -18,6 +18,11 @@
    "en": "Möbius band",
    "parent": "surfaces"
   },
+  "complex-graphs": {
+   "he": "גרפים של פונקציות מרוכבות",
+   "en": "Graphs of complex functions",
+   "parent": "surfaces"
+  },
   "geometry": {
    "he": "גאומטריה קלאסית",
    "en": "Classical geometry"
@@ -48,14 +53,6 @@
    "he": "מערכות שורשים",
    "en": "Root systems",
    "parent": "lie-theory"
-  },
-  "complex-analysis": {
-   "he": "אנליזה מרוכבת",
-   "en": "Complex analysis"
-  },
-  "number-theory": {
-   "he": "תורת המספרים",
-   "en": "Number theory"
   }
  },
  "models": [
@@ -4451,8 +4448,8 @@
    "id": "riemann-zeta",
    "year": 2014,
    "fields": [
-    "complex-analysis",
-    "number-theory"
+    "surfaces",
+    "complex-graphs"
    ],
    "color": "#3f7fbf",
    "name": {
