@@ -48,6 +48,14 @@
    "he": "מערכות שורשים",
    "en": "Root systems",
    "parent": "lie-theory"
+  },
+  "complex-analysis": {
+   "he": "אנליזה מרוכבת",
+   "en": "Complex analysis"
+  },
+  "number-theory": {
+   "he": "תורת המספרים",
+   "en": "Number theory"
   }
  },
  "models": [
@@ -4438,6 +4446,52 @@
     "hint_he": "הסרגל מפרק את המודל בארבעה שלבים. בכל שלב כל חלק, או קבוצת חלקים, יוצא בכיוון שלו.",
     "hint_en": "The slider takes the model apart in four stages. In each stage every part, or group of parts, goes out in its own direction."
    }
+  },
+  {
+   "id": "riemann-zeta",
+   "year": 2014,
+   "fields": [
+    "complex-analysis",
+    "number-theory"
+   ],
+   "color": "#3f7fbf",
+   "name": {
+    "he": "פונקציית זטה של רימן",
+    "en": "The Riemann zeta function"
+   },
+   "full": {
+    "he": "פונקציית זטה של רימן",
+    "en": "The Riemann zeta function"
+   },
+   "subtitle": {
+    "he": "הגרף שלה על החצי השמאלי של הרצועה הקריטית",
+    "en": "Its graph on the left half of the critical strip"
+   },
+   "thumb": {
+    "version": "main",
+    "az": 60,
+    "el": 15
+   },
+   "versions": [
+    {
+     "key": "main",
+     "glb": true,
+     "src": "../regenerated/zeta/out/zeta.stl",
+     "name": {
+      "he": "המודל",
+      "en": "The model"
+     },
+     "extra": [
+      {
+       "src": "../regenerated/zeta/out/zeta.3mf",
+       "name": {
+        "he": "צבעוני",
+        "en": "colored"
+       }
+      }
+     ]
+    }
+   ]
   }
  ]
 }

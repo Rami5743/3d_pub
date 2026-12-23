@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-title-he="פונקציית זטה של רימן · מודלים מתמטיים בתלת־ממד" data-title-en="The Riemann zeta function · Mathematical models in 3D">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פונקציית זטה של רימן · מודלים מתמטיים בתלת־ממד</title>
+<script>
+(function () {
+  "use strict";
+  // The address uses the short codes; <html lang> carries the full tag,
+  // because the English is American English, as the flag says.
+  var DIR = { he: "rtl", en: "ltr" };
+  var TAG = { he: "he", en: "en-US" };
+  var DEFAULT = "he";
+  var root = document.documentElement;
+
+  // The address alone decides: bare = Hebrew, ?lang=en = English.
+  // #en is accepted too, for pages that used to switch by hash.
+  function fromAddress() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (DIR[q]) return q;
+    if (location.hash === "#en") return "en";
+    return DEFAULT;
+  }
+
+  function apply(lang) {
+    root.lang = TAG[lang];
+    root.dir = DIR[lang];
+    var t = root.getAttribute("data-title-" + lang);
+    if (t) document.title = t;
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
+    });
+    // A link whose target has an English version of its own says so in
+    // data-href-en; the Hebrew target is remembered the first time round.
+    document.querySelectorAll("a[data-href-en]").forEach(function (a) {
+      if (!a.hasAttribute("data-href-he")) a.setAttribute("data-href-he", a.getAttribute("href"));
+      a.setAttribute("href", a.getAttribute("data-href-" + lang));
+    });
+  }
+
+  function choose(lang) {
+    var url = new URL(location.href);
+    url.searchParams.delete("lang");
+    if (url.hash === "#en") url.hash = "";
+    if (lang !== DEFAULT) url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+    apply(lang);
+  }
+
+  var lang = fromAddress();
+  root.lang = TAG[lang];
+  root.dir = DIR[lang];
+  document.addEventListener("DOMContentLoaded", function () { apply(lang); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-set-lang]");
+    if (!b || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    lang = b.getAttribute("data-set-lang");
+    choose(lang);
+  });
+})();
+</script>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="alternate" hreflang="he" href="https://rami5743.github.io/3d_pub/models/riemann-zeta/">
+<link rel="alternate" hreflang="en-US" href="https://rami5743.github.io/3d_pub/models/riemann-zeta/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://rami5743.github.io/3d_pub/models/riemann-zeta/">
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
+<script async src="https://rami5743.github.io/count.js"></script>
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  /* Each text exists twice, marked data-l="he" and data-l="en";
+     only the one matching the page's language is shown. */
+  html[lang="he"] [data-l="en"],
+  html[lang|="en"] [data-l="he"] { display: none !important; }
+
+  /* Text kept in the other script is isolated, so the commas and spaces
+     around it keep their places: "ק, ו, פ and ט" stays in that order. */
+  [translate="no"] { unicode-bidi: isolate; }
+
+  .lang-switch { display: flex; gap: 6px; }
+  .lang-switch a {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding-block: 3px; padding-inline: 4px 9px;
+    border: 1px solid var(--line, #d9d6cd); border-radius: 7px;
+    color: inherit; text-decoration: none; font-size: 0.85rem; line-height: 1.4;
+    opacity: 0.55; transition: opacity .15s ease, border-color .15s ease;
+  }
+  .lang-switch a:hover { opacity: 0.85; }
+  .lang-switch a:focus-visible { outline: 2px solid var(--accent, #333); outline-offset: 2px; }
+  html[lang="he"] .lang-switch [data-set-lang="he"],
+  html[lang|="en"] .lang-switch [data-set-lang="en"] {
+    opacity: 1; border-color: var(--accent, #333);
+  }
+  .lang-switch svg { width: 24px; height: 17px; display: block; flex: none; border-radius: 2px; }
+</style>
+<script type="importmap">{"imports": {"three": "../../assets/vendor/three/three.module.js", "three/addons/": "../../assets/vendor/three/addons/"}}</script>
+<link rel="modulepreload" href="../../assets/vendor/three/three.core.js">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../" data-href-en="../../?lang=en"><span data-l="he">מודלים מתמטיים בתלת־ממד</span><span data-l="en" lang="en-US">Mathematical models in 3D</span></a>
+  <nav class="lang-switch" aria-label="שפה · Language">
+  <a href="?lang=he" data-set-lang="he" hreflang="he" lang="he" dir="rtl">
+    <svg viewBox="0 0 33 24" aria-hidden="true"><rect width="33" height="24" fill="#fff"/><rect y="2.5" width="33" height="3" fill="#0038b8"/><rect y="18.5" width="33" height="3" fill="#0038b8"/><g fill="none" stroke="#0038b8" stroke-width="1.1"><path d="M16.5 7.6l3.4 5.9h-6.8z"/><path d="M16.5 16.4l-3.4-5.9h6.8z"/></g></svg>
+    <span>עברית</span>
+  </a>
+  <a href="?lang=en" data-set-lang="en" hreflang="en-US" lang="en-US" dir="ltr">
+    <svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#b22234"/><rect y="2.308" width="60" height="2.308" fill="#fff"/><rect y="6.923" width="60" height="2.308" fill="#fff"/><rect y="11.538" width="60" height="2.308" fill="#fff"/><rect y="16.154" width="60" height="2.308" fill="#fff"/><rect y="20.769" width="60" height="2.308" fill="#fff"/><rect y="25.385" width="60" height="2.308" fill="#fff"/><rect width="24" height="16.154" fill="#3c3b6e"/><g fill="#fff"><circle cx="3.43" cy="1.62" r="0.62"/><circle cx="6.86" cy="1.62" r="0.62"/><circle cx="10.29" cy="1.62" r="0.62"/><circle cx="13.71" cy="1.62" r="0.62"/><circle cx="17.14" cy="1.62" r="0.62"/><circle cx="20.57" cy="1.62" r="0.62"/><circle cx="4.0" cy="3.23" r="0.62"/><circle cx="8.0" cy="3.23" r="0.62"/><circle cx="12.0" cy="3.23" r="0.62"/><circle cx="16.0" cy="3.23" r="0.62"/><circle cx="20.0" cy="3.23" r="0.62"/><circle cx="3.43" cy="4.85" r="0.62"/><circle cx="6.86" cy="4.85" r="0.62"/><circle cx="10.29" cy="4.85" r="0.62"/><circle cx="13.71" cy="4.85" r="0.62"/><circle cx="17.14" cy="4.85" r="0.62"/><circle cx="20.57" cy="4.85" r="0.62"/><circle cx="4.0" cy="6.46" r="0.62"/><circle cx="8.0" cy="6.46" r="0.62"/><circle cx="12.0" cy="6.46" r="0.62"/><circle cx="16.0" cy="6.46" r="0.62"/><circle cx="20.0" cy="6.46" r="0.62"/><circle cx="3.43" cy="8.08" r="0.62"/><circle cx="6.86" cy="8.08" r="0.62"/><circle cx="10.29" cy="8.08" r="0.62"/><circle cx="13.71" cy="8.08" r="0.62"/><circle cx="17.14" cy="8.08" r="0.62"/><circle cx="20.57" cy="8.08" r="0.62"/><circle cx="4.0" cy="9.69" r="0.62"/><circle cx="8.0" cy="9.69" r="0.62"/><circle cx="12.0" cy="9.69" r="0.62"/><circle cx="16.0" cy="9.69" r="0.62"/><circle cx="20.0" cy="9.69" r="0.62"/><circle cx="3.43" cy="11.31" r="0.62"/><circle cx="6.86" cy="11.31" r="0.62"/><circle cx="10.29" cy="11.31" r="0.62"/><circle cx="13.71" cy="11.31" r="0.62"/><circle cx="17.14" cy="11.31" r="0.62"/><circle cx="20.57" cy="11.31" r="0.62"/><circle cx="4.0" cy="12.92" r="0.62"/><circle cx="8.0" cy="12.92" r="0.62"/><circle cx="12.0" cy="12.92" r="0.62"/><circle cx="16.0" cy="12.92" r="0.62"/><circle cx="20.0" cy="12.92" r="0.62"/><circle cx="3.43" cy="14.54" r="0.62"/><circle cx="6.86" cy="14.54" r="0.62"/><circle cx="10.29" cy="14.54" r="0.62"/><circle cx="13.71" cy="14.54" r="0.62"/><circle cx="17.14" cy="14.54" r="0.62"/><circle cx="20.57" cy="14.54" r="0.62"/></g></svg>
+    <span>English</span>
+  </a>
+</nav>
+</header>
+<main class="model">
+<a class="back" href="../../" data-href-en="../../?lang=en"><span class="arrow" aria-hidden="true">←</span><span data-l="he">חזרה למודלים</span><span data-l="en" lang="en-US">Back to the models</span></a>
+<h1><span data-l="he">פונקציית זטה של רימן</span><span data-l="en" lang="en-US">The Riemann zeta function</span></h1>
+<p class="subtitle"><span data-l="he">הגרף שלה על החצי השמאלי של הרצועה הקריטית</span><span data-l="en" lang="en-US">Its graph on the left half of the critical strip</span></p>
+<p class="meta"><a class="cat-link" href="../../?cat=complex-analysis" data-href-en="../../?cat=complex-analysis&amp;lang=en"><span data-l="he">אנליזה מרוכבת</span><span data-l="en" lang="en-US">Complex analysis</span></a> · <a class="cat-link" href="../../?cat=number-theory" data-href-en="../../?cat=number-theory&amp;lang=en"><span data-l="he">תורת המספרים</span><span data-l="en" lang="en-US">Number theory</span></a> · 2014</p>
+<section class="stage" id="stage">
+  <div class="viewer" id="viewer">
+    <img class="poster" src="../../thumbs/riemann-zeta.jpg" alt="פונקציית זטה של רימן" width="640" height="640">
+    <div class="spinner" aria-hidden="true"></div>
+    <p class="error" hidden><span data-l="he">לא הצלחנו להציג את המודל בדפדפן הזה.</span><span data-l="en" lang="en-US">The model could not be shown in this browser.</span></p>
+  </div>
+  <div class="tools js-only">
+    <button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4.5h4.5"/></svg><span data-l="he">מבט התחלתי</span><span data-l="en" lang="en-US">Reset view</span></button>
+    <button type="button" id="rotate" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c4.4 0 8 1.8 8 4s-3.6 4-8 4-8-1.8-8-4 3.6-4 8-4z"/><path d="M14 16l-2 2.5 2 2.5"/><path d="M20 9v4c0 2.2-3.6 4-8 4"/></svg><span data-l="he">סיבוב אוטומטי</span><span data-l="en" lang="en-US">Auto-rotate</span></button>
+    <button type="button" id="fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span data-l="he">מסך מלא</span><span data-l="en" lang="en-US">Full screen</span></button>
+  </div>
+  <p class="hint js-only"><span data-l="he">גררו כדי לסובב, גללו או צבטו כדי להתקרב.</span><span data-l="en" lang="en-US">Drag to rotate; scroll or pinch to zoom.</span></p>
+</section>
+<section class="panel js-only">
+<div class="group" role="group" aria-labelledby="cl"><h2 id="cl"><span data-l="he">צבע</span><span data-l="en" lang="en-US">Color</span></h2><div class="swatches">
+  <button type="button" class="swatch original" data-color="original" aria-pressed="false"><span class="chip"></span><span data-l="he">הצבעים של המודל</span><span data-l="en" lang="en-US">Model colors</span></button>
+  <button type="button" class="swatch" data-color="#d9a441" aria-pressed="false"><span class="chip" style="background:#d9a441"></span><span class="sr"><span data-l="he">זהב</span><span data-l="en" lang="en-US">Gold</span></span></button>
+  <button type="button" class="swatch" data-color="#c0504d" aria-pressed="false"><span class="chip" style="background:#c0504d"></span><span class="sr"><span data-l="he">אדום</span><span data-l="en" lang="en-US">Red</span></span></button>
+  <button type="button" class="swatch" data-color="#3f7fbf" aria-pressed="false"><span class="chip" style="background:#3f7fbf"></span><span class="sr"><span data-l="he">כחול</span><span data-l="en" lang="en-US">Blue</span></span></button>
+  <button type="button" class="swatch" data-color="#5a9e6f" aria-pressed="false"><span class="chip" style="background:#5a9e6f"></span><span class="sr"><span data-l="he">ירוק</span><span data-l="en" lang="en-US">Green</span></span></button>
+  <button type="button" class="swatch" data-color="#8e6bbf" aria-pressed="false"><span class="chip" style="background:#8e6bbf"></span><span class="sr"><span data-l="he">סגול</span><span data-l="en" lang="en-US">Purple</span></span></button>
+  <button type="button" class="swatch" data-color="#ebe6da" aria-pressed="false"><span class="chip" style="background:#ebe6da"></span><span class="sr"><span data-l="he">לבן שבור</span><span data-l="en" lang="en-US">Off-white</span></span></button>
+  <button type="button" class="swatch" data-color="#4a4a4a" aria-pressed="false"><span class="chip" style="background:#4a4a4a"></span><span class="sr"><span data-l="he">אפור כהה</span><span data-l="en" lang="en-US">Dark gray</span></span></button>
+  <label class="swatch custom"><input type="color" id="custom" value="#3f7fbf"><span><span data-l="he">צבע אחר</span><span data-l="en" lang="en-US">Other color</span></span></label>
+</div></div>
+</section>
+<section class="downloads"><h2><span data-l="he">הורדת קבצים</span><span data-l="en" lang="en-US">Download files</span></h2>
+<p class="note"><span data-l="he">קבצי <span translate="no">STL</span> מתאימים להדפסה בתלת־ממד.</span><span data-l="en" lang="en-US">STL files are ready for 3D printing.</span></p>
+<ul>
+  <li><a href="../../files/riemann-zeta/download/riemann-zeta-main.stl" download><span class="name"><span data-l="he">המודל</span><span data-l="en" lang="en-US">The model</span></span><span class="fmt" translate="no">STL</span><span class="size"><span data-l="he">22.5 מ״ב</span><span data-l="en" lang="en-US">22.5 MB</span></span></a></li>
+  <li><a href="../../files/riemann-zeta/download/riemann-zeta-main-colored.3mf" download><span class="name"><span data-l="he">המודל, צבעוני</span><span data-l="en" lang="en-US">The model, colored</span></span><span class="fmt" translate="no">3MF</span><span class="size"><span data-l="he">7.1 מ״ב</span><span data-l="en" lang="en-US">7.1 MB</span></span></a></li>
+</ul></section>
+<article class="text">
+<div data-l="he">
+<h2>על המודל</h2>
+<p>הגרף של פונקציה מרוכבת נמצא במרחב ממימד ממשי ארבע, ולכן המודל מציג אותו בדרך עקיפה. כל נקודה <span class="m" translate="no">s = σ + it</span> בתחום <span class="m" translate="no">0 ≤ σ ≤ 1/2</span>, <span class="m" translate="no">−40 ≤ t ≤ 40</span> עוברת לנקודה שהקואורדינטה הראשונה שלה היא <span class="m" translate="no">σ</span>, ושתי הקואורדינטות האחרות שלה הן החלק הממשי והחלק המדומה של <span class="m" translate="no">ζ(s)</span>. את <span class="m" translate="no">t</span> מראה הצבע: מכחול כהה ב־<span class="m" translate="no">t = −40</span>, דרך ירוק ב־<span class="m" translate="no">t = 0</span>, עד אדום כהה ב־<span class="m" translate="no">t = 40</span>.</p>
+<p>קווי הרשת על המשטח הם הקווים <span class="m" translate="no">σ = 0, 1/4, 1/2</span> והקווים שבהם <span class="m" translate="no">t</span> שלם. הציר האדום הוא ציר <span class="m" translate="no">σ</span>, הציר הירוק הוא ציר החלק הממשי של <span class="m" translate="no">ζ</span>, והציר הכחול הוא ציר החלק המדומה שלו.</p>
+<p>במקור בנה את המודל קוד במטלב. בניתי אותו מחדש בפייתון, לפי אותה הגדרה. את הערכים של <span class="m" translate="no">ζ</span> חישבתי בספרייה
+<span translate="no">mpmath</span>. הנקודות לאורך <span class="m" translate="no">t</span> נבחרו כך שהמרחק בין כל שתיים סמוכות הוא לכל היותר 0.3 מ״מ, ולכן הן צפופות יותר במקומות שבהם <span class="m" translate="no">ζ</span> משתנה מהר.</p>
+<h2>הרקע המתמטי</h2>
+<p><a href="https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA_%D7%96%D7%98%D7%94_%D7%A9%D7%9C_%D7%A8%D7%99%D7%9E%D7%9F">פונקציית זטה של רימן</a> מוגדרת על ידי הטור <span class="m" translate="no">ζ(s) = Σ n<sup>−s</sup></span> כאשר <span class="m" translate="no">Re s &gt; 1</span>, ונמשכת לפונקציה מרומורפית על כל המישור המרוכב, עם קוטב יחיד ב־<span class="m" translate="no">s = 1</span>. הרצועה <span class="m" translate="no">0 &lt; Re s &lt; 1</span> נקראת הרצועה הקריטית, והקו <span class="m" translate="no">Re s = 1/2</span> נקרא הקו הקריטי.</p>
+<p>במודל, השפה <span class="m" translate="no">σ = 1/2</span> של המשטח היא התמונה של הקו הקריטי. היא עוברת דרך ציר <span class="m" translate="no">σ</span> בדיוק בנקודות שבהן <span class="m" translate="no">ζ</span> מתאפסת. בתחום המודל יש שש נקודות כאלה מכל צד, ב־<span class="m" translate="no">|t| ≈ 14.13, 21.02, 25.01, 30.42, 32.94, 37.59</span>. <a href="https://he.wikipedia.org/wiki/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA_%D7%A8%D7%99%D7%9E%D7%9F">השערת רימן</a> אומרת שכל האפסים של <span class="m" translate="no">ζ</span> ברצועה הקריטית נמצאים על הקו הקריטי. בגלל המשוואה הפונקציונלית, די לבדוק את החצי השמאלי של הרצועה, ולכן במונחי המודל ההשערה אומרת שהמשטח פוגש את ציר <span class="m" translate="no">σ</span> רק בשפה <span class="m" translate="no">σ = 1/2</span>.</p>
+<p>מתקיים <span class="m" translate="no">ζ(s̄) = <span style="text-decoration: overline">ζ(s)</span></span>, ולכן המשטח סימטרי ביחס למישור שבו החלק המדומה של <span class="m" translate="no">ζ</span> הוא 0: השיקוף מחליף את <span class="m" translate="no">t</span> ב־<span class="m" translate="no">−t</span>. הנקודה <span class="m" translate="no">s = 0</span> עוברת לנקודה <span class="m" translate="no">ζ(0) = −1/2</span> על הציר הירוק.</p>
+<h2>ההדפסה</h2>
+<p>הקבצים להורדה הם גוף סגור אחד: המשטח בעובי 0.8 מ״מ, קווי הרשת בעובי 1.1 מ״מ והצירים בעובי 2 מ״מ. כל יחידה של המודל המקורי היא 12 מ״מ, והמודל כולו הוא בערך 30 על 110 על 110 מ״מ. המשטח חותך את עצמו בזוויות קטנות מאוד, ולכן הגוף נבנה מחדש מתוך פונקציית המרחק המסומן שלו, ברשת של 0.2 מ״מ. הכיסים הסגורים שנוצרים במקומות שבהם המשטח חותך את עצמו מולאו. קובץ ה־<span translate="no">3MF</span> שומר גם את הצבעים.</p>
+</div>
+<div data-l="en" lang="en-US">
+<h2>About the model</h2>
+<p>The graph of a complex function lives in a space of real dimension four, so the model shows it indirectly. Each point <span class="m" translate="no">s = σ + it</span> with <span class="m" translate="no">0 ≤ σ ≤ 1/2</span>, <span class="m" translate="no">−40 ≤ t ≤ 40</span> goes to the point whose first coordinate is <span class="m" translate="no">σ</span> and whose other two coordinates are the real and the imaginary part of <span class="m" translate="no">ζ(s)</span>. The color shows <span class="m" translate="no">t</span>: from dark blue at <span class="m" translate="no">t = −40</span>, through green at <span class="m" translate="no">t = 0</span>, to dark red at <span class="m" translate="no">t = 40</span>.</p>
+<p>The grid lines on the surface are the lines <span class="m" translate="no">σ = 0, 1/4, 1/2</span> and the lines where <span class="m" translate="no">t</span> is an integer. The red axis is the axis of <span class="m" translate="no">σ</span>, the green axis that of the real part of <span class="m" translate="no">ζ</span>, and the blue axis that of its imaginary part.</p>
+<p>The model was first built by MATLAB code. It is rebuilt here in Python from the same definition, with the values of <span class="m" translate="no">ζ</span> computed by the library mpmath. The points along <span class="m" translate="no">t</span> are chosen so that two neighbors are at most 0.3 mm apart, so they are denser where <span class="m" translate="no">ζ</span> changes fast.</p>
+<h2>The mathematics</h2>
+<p>The <a href="https://grokipedia.com/page/Riemann_zeta_function" hreflang="en">Riemann zeta function</a> is defined by the series <span class="m" translate="no">ζ(s) = Σ n<sup>−s</sup></span> for <span class="m" translate="no">Re s &gt; 1</span>, and extends to a meromorphic function on the whole complex plane, with a single pole at <span class="m" translate="no">s = 1</span>. The strip <span class="m" translate="no">0 &lt; Re s &lt; 1</span> is called the critical strip, and the line <span class="m" translate="no">Re s = 1/2</span> the critical line.</p>
+<p>In the model, the edge <span class="m" translate="no">σ = 1/2</span> of the surface is the image of the critical line. It passes through the axis of <span class="m" translate="no">σ</span> exactly at the points where <span class="m" translate="no">ζ</span> vanishes. In the range of the model there are six such points on each side, at <span class="m" translate="no">|t| ≈ 14.13, 21.02, 25.01, 30.42, 32.94, 37.59</span>. The <a href="https://grokipedia.com/page/Riemann_hypothesis" hreflang="en">Riemann hypothesis</a> says that all zeros of <span class="m" translate="no">ζ</span> in the critical strip lie on the critical line. By the functional equation it is enough to look at the left half of the strip, so in terms of the model the hypothesis says that the surface meets the axis of <span class="m" translate="no">σ</span> only on the edge <span class="m" translate="no">σ = 1/2</span>.</p>
+<p>Since <span class="m" translate="no">ζ(s̄) = <span style="text-decoration: overline">ζ(s)</span></span>, the surface is symmetric about the plane where the imaginary part of <span class="m" translate="no">ζ</span> is 0: the reflection takes <span class="m" translate="no">t</span> to <span class="m" translate="no">−t</span>. The point <span class="m" translate="no">s = 0</span> goes to the point <span class="m" translate="no">ζ(0) = −1/2</span> on the green axis.</p>
+<h2>Printing</h2>
+<p>The files to download are one closed solid: the surface is 0.8 mm thick, the grid lines 1.1 mm and the axes 2 mm. One unit of the original model is 12 mm, and the whole model is about 30 by 110 by 110 mm. The surface crosses itself at very small angles, so the solid is remade from its signed distance function, on a grid of 0.2 mm. The closed pockets where the surface crosses itself are filled. The <span translate="no">3MF</span> file also keeps the colors.</p>
+</div>
+</article>
+<p class="meta cats-bottom"><span data-l="he">קטגוריות:</span><span data-l="en" lang="en-US">Categories:</span> <a class="cat-link" href="../../?cat=complex-analysis" data-href-en="../../?cat=complex-analysis&amp;lang=en"><span data-l="he">אנליזה מרוכבת</span><span data-l="en" lang="en-US">Complex analysis</span></a> · <a class="cat-link" href="../../?cat=number-theory" data-href-en="../../?cat=number-theory&amp;lang=en"><span data-l="he">תורת המספרים</span><span data-l="en" lang="en-US">Number theory</span></a></p>
+<p class="back-bottom"><a class="back" href="../../" data-href-en="../../?lang=en"><span class="arrow" aria-hidden="true">←</span><span data-l="he">חזרה למודלים</span><span data-l="en" lang="en-US">Back to the models</span></a></p>
+</main>
+<script type="application/json" id="model-data">{"versions": [{"key": "main", "glb": "../../files/riemann-zeta/main.glb", "colored": true, "flip": false}], "default": "main", "color": "#3f7fbf", "view": {"az": 60, "el": 15}}</script>
+<script type="module" src="../../assets/model.js"></script>
+</body>
+</html>
