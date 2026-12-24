@@ -1,5 +1,5 @@
 // Shows this site's gallery inside another page:
-//   <div data-3d-gallery data-lang="en" data-search="bottom"></div>
+//   <div data-3d-gallery data-lang="en"></div>
 //   <script src="https://rami5743.github.io/3d_pub/assets/embed.js" defer></script>
 // The markup, the style and the script are read from this site at each
 // visit, so the embedded gallery is always the current one. It lives in a
@@ -43,8 +43,7 @@
       return scoped(s.textContent);
     }).join("\n") + "\n:host { display: block; background: transparent; color-scheme: light; }\n" +
       // The rule above the controls separated them from the title, which is left out.
-      ".controls { border-block-start: none; padding-block-start: 0; }\n" +
-      ".search-foot { display: flex; justify-content: center; margin-block-start: 32px; }\n";
+      ".controls { border-block-start: none; padding-block-start: 0; }\n";
 
     document.querySelectorAll("[data-3d-gallery]").forEach(function (host) {
       var lang = host.getAttribute("data-lang") === "he" ? "he" : "en";
@@ -59,14 +58,11 @@
         a.rel = "noopener";
       });
       main.querySelectorAll("img[src]").forEach(function (i) { i.setAttribute("src", abs(i.getAttribute("src"))); });
-      // data-search="bottom": the search box goes under the models, centered.
+      // data-search-input="<id>": the embedding page's own search box, with
+      // its own look, filters the gallery, and the gallery's box is left out.
+      var outer = document.getElementById(host.getAttribute("data-search-input") || "");
       var search = main.querySelector(".search");
-      if (search && host.getAttribute("data-search") === "bottom") {
-        var foot = document.createElement("div");
-        foot.className = "search-foot";
-        foot.appendChild(search);
-        main.appendChild(foot);
-      }
+      if (outer && search) search.remove();
 
       host.lang = lang === "en" ? "en-US" : "he";
       host.dir = lang === "en" ? "ltr" : "rtl";
@@ -74,6 +70,17 @@
       var style = document.createElement("style");
       style.textContent = css;
       root.append(style, document.importNode(main, true));
+      if (outer && search) {
+        // the gallery reads its search text from the box that it keeps hidden
+        search.style.display = "none";
+        root.appendChild(search);
+        var inner = search.querySelector("input");
+        outer.addEventListener("input", function () {
+          inner.value = outer.value;
+          inner.dispatchEvent(new Event("input"));
+        });
+        if (outer.form) outer.form.addEventListener("submit", function (e) { e.preventDefault(); });
+      }
       script.then(function () { window.gallery3d(root, lang); });
     });
   });
