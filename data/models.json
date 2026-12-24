@@ -29,7 +29,8 @@
   },
   "polyhedra": {
    "he": "פאונים",
-   "en": "Polyhedra"
+   "en": "Polyhedra",
+   "parent": "geometry"
   },
   "dual-pairs": {
    "he": "צמדים של פאונים משוכללים דואליים",
