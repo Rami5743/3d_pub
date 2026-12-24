@@ -1,12 +1,15 @@
 // A model's page: the viewer, the version and color choices, and the address.
+// It runs in this site's model page (root = document), or through embed.js in
+// a shadow root of another page, where it leaves that page's address alone.
 import { Viewer } from './viewer.js';
 
-const data = JSON.parse(document.getElementById('model-data').textContent);
-const el = document.getElementById('viewer');
-const stage = document.getElementById('stage');
-const custom = document.getElementById('custom');
+export function initModel(root, data) {
+const own = root === document;
+const el = root.getElementById('viewer');
+const stage = root.getElementById('stage');
+const custom = root.getElementById('custom');
 
-const params = new URLSearchParams(location.search);
+const params = new URLSearchParams(own ? location.search : '');
 let version = data.versions.find(v => v.key === params.get('v')) || data.versions.find(v => v.key === data.default) || data.versions[0];
 let color = params.get('c');  // 'original' | hex without '#', or null for the default
 if (color && color !== 'original' && !/^[0-9a-f]{6}$/i.test(color)) color = null;
@@ -30,6 +33,7 @@ function currentColor() {
 }
 
 function writeAddress() {
+  if (!own) return;
   const url = new URL(location.href);
   url.searchParams.delete('v');
   url.searchParams.delete('c');
@@ -45,12 +49,12 @@ function paint() {
   const c = currentColor();
   if (c === 'original') viewer.setColor(c);
   else viewer.setColor('solid', c);
-  document.querySelectorAll('[data-color]').forEach(b => {
+  root.querySelectorAll('[data-color]').forEach(b => {
     b.setAttribute('aria-pressed', String(b.dataset.color === c));
   });
   if (c.startsWith('#')) custom.value = c;
-  custom.parentElement.classList.toggle('active', c.startsWith('#') && !document.querySelector(`[data-color="${c}"]`));
-  const orig = document.querySelector('[data-color="original"]');
+  custom.parentElement.classList.toggle('active', c.startsWith('#') && !root.querySelector(`[data-color="${c}"]`));
+  const orig = root.querySelector('[data-color="original"]');
   if (orig) orig.hidden = !version.colored;
 }
 
@@ -65,8 +69,8 @@ function pick(opt, val) {
       || data.versions.find(v => v.opts[opt] === val) || version;
 }
 
-const turn = document.getElementById('turn');
-const turnval = document.getElementById('turnval');
+const turn = root.getElementById('turn');
+const turnval = root.getElementById('turnval');
 const ease = x => x * x * (3 - 2 * x);
 // where each part is at p (0 to 1): out along liftdir (first half), then apart (second half)
 function explode({ lift, liftdir = [0, 1, 0], spread, parts }, p) {
@@ -115,19 +119,19 @@ if (turn) turn.addEventListener('input', setTurn);
 
 async function show(v) {
   version = v;
-  document.querySelectorAll('[data-version]').forEach(b => {
+  root.querySelectorAll('[data-version]').forEach(b => {
     b.setAttribute('aria-pressed', String(b.dataset.version === v.key));
   });
   if (v.opts) Object.assign(chosen, v.opts);
-  document.querySelectorAll('[data-opt]').forEach(b => {
+  root.querySelectorAll('[data-opt]').forEach(b => {
     const active = !!v.opts && b.dataset.opt in v.opts;
     b.disabled = !active;
     b.setAttribute('aria-pressed', String(chosen[b.dataset.opt] === b.dataset.val));
   });
-  document.querySelectorAll('[data-optgroup]').forEach(g => {
+  root.querySelectorAll('[data-optgroup]').forEach(g => {
     g.classList.toggle('inactive', !(v.opts && g.dataset.optgroup in v.opts));
   });
-  document.querySelectorAll('[data-versions]').forEach(li => {
+  root.querySelectorAll('[data-versions]').forEach(li => {
     li.hidden = !li.dataset.versions.split(' ').includes(v.key);
   });
   if (turn) {
@@ -151,7 +155,7 @@ async function show(v) {
   paint();
 }
 
-document.addEventListener('click', e => {
+root.addEventListener('click', e => {
   const ob = e.target.closest('[data-opt]');
   if (ob) {
     show(pick(ob.dataset.opt, ob.dataset.val));
@@ -179,19 +183,23 @@ custom.addEventListener('input', () => {
   writeAddress();
 });
 
-document.getElementById('reset').addEventListener('click', () => viewer.frame());
+root.getElementById('reset').addEventListener('click', () => viewer.frame());
 
-const rotate = document.getElementById('rotate');
+const rotate = root.getElementById('rotate');
 rotate.addEventListener('click', () => {
   viewer.autoRotate = !viewer.autoRotate;
   rotate.setAttribute('aria-pressed', String(viewer.autoRotate));
 });
 
-const fs = document.getElementById('fullscreen');
+const fs = root.getElementById('fullscreen');
 if (!stage.requestFullscreen) fs.hidden = true;
 fs.addEventListener('click', () => {
-  if (document.fullscreenElement) document.exitFullscreen();
+  if (root.fullscreenElement) document.exitFullscreen();
   else stage.requestFullscreen();
 });
 
 show(version);
+}
+
+const ownData = document.getElementById('model-data');
+if (ownData) initModel(document, JSON.parse(ownData.textContent));
