@@ -238,4 +238,4 @@ p.m { white-space: normal; text-align: center; font-size: 1.1em; }
 .choice:disabled { cursor: not-allowed; }
 
 /* the notice above the text of a model page */
-.text .machine-note { color: var(--muted); font-size: 0.8rem; margin-block: 4px -12px; }
+.text p.machine-note { margin-block: 4px -12px; }

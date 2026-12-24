@@ -328,7 +328,7 @@ def model_page(m, fields):
     he_txt = (ROOT / "content" / f"{mid}.he.html").read_text().strip()
     en_txt = (ROOT / "content" / f"{mid}.en.html").read_text().strip()
     note = bi("הטקסט הבא נכתב על ידי מכונה ולא נבדק כראוי.", "The following text was written by a machine and was not properly checked.")
-    out.append(f'<article class="text">\n<p class="machine-note">{note}</p>\n<div data-l="he">\n{he_txt}\n</div>\n<div data-l="en" lang="en-US">\n{en_txt}\n</div>\n</article>\n')
+    out.append(f'<article class="text">\n<p class="meta machine-note">{note}</p>\n<div data-l="he">\n{he_txt}\n</div>\n<div data-l="en" lang="en-US">\n{en_txt}\n</div>\n</article>\n')
     out.append(see_also(m, pre))
     out.append(f'<p class="meta cats-bottom">{bi("קטגוריות:", "Categories:")} {field_links(m, fields, pre)}</p>\n')
     out.append(f'<p class="back-bottom">{back}</p>\n')
