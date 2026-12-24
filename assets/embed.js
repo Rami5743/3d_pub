@@ -39,7 +39,9 @@
     var page = new DOMParser().parseFromString(got[0], "text/html");
     var css = scoped(got[1]) + Array.prototype.map.call(page.querySelectorAll("head style"), function (s) {
       return scoped(s.textContent);
-    }).join("\n") + "\n:host { display: block; background: transparent; color-scheme: light; }\n";
+    }).join("\n") + "\n:host { display: block; background: transparent; color-scheme: light; }\n" +
+      // The rule above the controls separated them from the title, which is left out.
+      ".controls { border-block-start: none; padding-block-start: 0; }\n";
 
     document.querySelectorAll("[data-3d-gallery]").forEach(function (host) {
       var lang = host.getAttribute("data-lang") === "he" ? "he" : "en";
