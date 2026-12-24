@@ -23,9 +23,11 @@
     }
     return css;
   }
-  // Rules written for the whole page apply to the shadow root's host instead.
+  // Rules written for the whole page apply to the shadow root's host instead;
+  // html[lang] and html[dir] become :host([lang]) and :host([dir]).
   function scoped(css) {
-    return lightOnly(css).replace(/:root\b/g, ":host").replace(/(^|[}\s])body\s*\{/g, "$1:host {");
+    return lightOnly(css).replace(/:root\b/g, ":host").replace(/(^|[}\s])body\s*\{/g, "$1:host {")
+      .replace(/\bhtml(\[[^\]]*\])/g, ":host($1)");
   }
 
   var script = new Promise(function (ok, fail) {
