@@ -65,16 +65,16 @@
     if (lang !== "en") return href;
     return href + (href.indexOf("?") >= 0 ? "&" : "?") + "lang=en";
   }
-  function target(a, lang, from, host) {
+  function target(a, lang, from, host, tagged) {
     var gallery = host.getAttribute("data-gallery-href");
     var model = host.getAttribute("data-model-href");
     var u = new URL(a.getAttribute("data-href-" + lang) || a.getAttribute("data-href-he") || a.getAttribute("href"), from);
     var path = u.href.indexOf(base.href) === 0 ? u.pathname.slice(base.pathname.length) : null;
     var m = path !== null && /^models\/([^/]+)\/$/.exec(path);
-    if (m && model) return { href: withLang(model + encodeURIComponent(m[1]), lang) };
+    if (m && model) return { href: withLang(model + encodeURIComponent(m[1]), tagged && lang) };
     if (path === "" && gallery) {
       var cat = u.searchParams.get("cat");
-      return { href: withLang(gallery + (cat ? "?cat=" + encodeURIComponent(cat) : ""), lang) };
+      return { href: withLang(gallery + (cat ? "?cat=" + encodeURIComponent(cat) : ""), tagged && lang) };
     }
     if (u.hash && u.href.split("#")[0] === new URL(from).href.split("#")[0]) return { href: u.hash };
     return { href: u.href, outside: true };
@@ -84,7 +84,7 @@
       if (!a.hasAttribute("data-href-he")) a.setAttribute("data-href-he", a.getAttribute("href"));
       var t;
       if (lang === "follow") {
-        var he = target(a, "he", from, host), en = target(a, "en", from, host);
+        var he = target(a, "he", from, host, true), en = target(a, "en", from, host, true);
         a.setAttribute("data-to-he", he.href);
         a.setAttribute("data-to-en", en.href);
         t = he;
