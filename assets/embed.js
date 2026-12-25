@@ -1,6 +1,7 @@
 // Shows this site's gallery, or one model's page, inside another page:
 //   <div data-3d-gallery data-lang="en"></div>
 //   <div data-3d-model="boy-surface" data-lang="en"></div>
+// data-lang is "he", "en", or "follow": the language of the page around it.
 //   <script src="https://rami5743.github.io/3d_pub/assets/embed.js" defer></script>
 // The markup, the style and the scripts are read from this site at each
 // visit, so what is embedded is always the current version. It lives in a
@@ -57,36 +58,67 @@
   }
 
   // Each link goes where the host says: a model or the gallery to the host's
-  // own pages, everything else here or outside, in a new tab.
-  function relink(main, lang, from, host) {
+  // own pages, everything else here or outside, in a new tab. A host that
+  // follows its page's language gets both targets of each link, and the
+  // link changes with the language.
+  function withLang(href, lang) {
+    if (lang !== "en") return href;
+    return href + (href.indexOf("?") >= 0 ? "&" : "?") + "lang=en";
+  }
+  function target(a, lang, from, host) {
     var gallery = host.getAttribute("data-gallery-href");
     var model = host.getAttribute("data-model-href");
+    var u = new URL(a.getAttribute("data-href-" + lang) || a.getAttribute("data-href-he") || a.getAttribute("href"), from);
+    var path = u.href.indexOf(base.href) === 0 ? u.pathname.slice(base.pathname.length) : null;
+    var m = path !== null && /^models\/([^/]+)\/$/.exec(path);
+    if (m && model) return { href: withLang(model + encodeURIComponent(m[1]), lang) };
+    if (path === "" && gallery) {
+      var cat = u.searchParams.get("cat");
+      return { href: withLang(gallery + (cat ? "?cat=" + encodeURIComponent(cat) : ""), lang) };
+    }
+    if (u.hash && u.href.split("#")[0] === new URL(from).href.split("#")[0]) return { href: u.hash };
+    return { href: u.href, outside: true };
+  }
+  function relink(main, lang, from, host) {
     main.querySelectorAll("a[href]").forEach(function (a) {
-      var u = new URL(a.getAttribute("data-href-" + lang) || a.getAttribute("href"), from);
+      if (!a.hasAttribute("data-href-he")) a.setAttribute("data-href-he", a.getAttribute("href"));
+      var t;
+      if (lang === "follow") {
+        var he = target(a, "he", from, host), en = target(a, "en", from, host);
+        a.setAttribute("data-to-he", he.href);
+        a.setAttribute("data-to-en", en.href);
+        t = he;
+      } else {
+        t = target(a, lang, from, host);
+      }
       a.removeAttribute("data-href-he");
       a.removeAttribute("data-href-en");
-      var path = u.href.indexOf(base.href) === 0 ? u.pathname.slice(base.pathname.length) : null;
-      var m = path !== null && /^models\/([^/]+)\/$/.exec(path);
-      if (m && model) { a.setAttribute("href", model + encodeURIComponent(m[1])); return; }
-      if (path === "" && gallery) {
-        var cat = u.searchParams.get("cat");
-        a.setAttribute("href", gallery + (cat ? "?cat=" + encodeURIComponent(cat) : ""));
-        return;
-      }
-      if (u.hash && u.href.split("#")[0] === new URL(from).href.split("#")[0]) {
-        a.setAttribute("href", u.hash);
-        return;
-      }
-      a.setAttribute("href", u.href);
-      a.target = "_blank";
-      a.rel = "noopener";
+      a.setAttribute("href", t.href);
+      if (t.outside) { a.target = "_blank"; a.rel = "noopener"; }
     });
     main.querySelectorAll("img[src]").forEach(function (i) { i.setAttribute("src", abs(i.getAttribute("src"), from)); });
   }
 
+  // data-lang="follow": the embedded page shows the language of the page
+  // around it (its <html lang>), and turns when that page's "langchange"
+  // event says the language changed.
+  function pageLang() { return document.documentElement.lang.indexOf("en") === 0 ? "en" : "he"; }
+  function follow(host, root) {
+    function turn() {
+      var lang = pageLang();
+      host.lang = lang === "en" ? "en-US" : "he";
+      host.dir = lang === "en" ? "ltr" : "rtl";
+      root.querySelectorAll("a[data-to-he]").forEach(function (a) { a.setAttribute("href", a.getAttribute("data-to-" + lang)); });
+    }
+    turn();
+    document.addEventListener("langchange", turn);
+  }
+
   function mount(host, lang, css, main) {
-    host.lang = lang === "en" ? "en-US" : "he";
-    host.dir = lang === "en" ? "ltr" : "rtl";
+    if (lang !== "follow") {
+      host.lang = lang === "en" ? "en-US" : "he";
+      host.dir = lang === "en" ? "ltr" : "rtl";
+    }
     var root = host.attachShadow({ mode: "open" });
     var style = document.createElement("style");
     style.textContent = css;
@@ -94,7 +126,11 @@
     return root;
   }
 
-  function langOf(host) { return host.getAttribute("data-lang") === "he" ? "he" : "en"; }
+  function langOf(host) {
+    var l = host.getAttribute("data-lang");
+    return l === "follow" ? "follow" : l === "he" ? "he" : "en";
+  }
+  function oneOrBoth(main, lang) { if (lang !== "follow") oneLanguage(main, lang); }
 
   var siteCss = null;
   function css() { return siteCss || (siteCss = get("assets/site.css")); }
@@ -117,7 +153,7 @@
         var lang = langOf(host);
         var main = page.querySelector("main").cloneNode(true);
         main.querySelectorAll("h1").forEach(function (e) { e.remove(); });
-        oneLanguage(main, lang);
+        oneOrBoth(main, lang);
         relink(main, lang, base.href, host);
         // data-search-input="<id>": the embedding page's own search box, with
         // its own look, filters the gallery, and the gallery's box is left out.
@@ -136,7 +172,8 @@
           });
           if (outer.form) outer.form.addEventListener("submit", function (e) { e.preventDefault(); });
         }
-        galleryScript.then(function () { window.gallery3d(root, lang); });
+        if (lang === "follow") follow(host, root);
+        galleryScript.then(function () { window.gallery3d(root, lang === "follow" ? undefined : lang); });
       });
     });
   }
@@ -153,12 +190,20 @@
       var page = new DOMParser().parseFromString(got[0], "text/html");
       var main = page.querySelector("main").cloneNode(true);
       main.querySelectorAll(".back").forEach(function (e) { e.remove(); });
-      oneLanguage(main, lang);
+      oneOrBoth(main, lang);
       var h1 = main.querySelector("h1");
       if (h1) {
-        var name = h1.textContent.trim();
-        if (title) { title.textContent = name; h1.remove(); }
-        document.title = document.title.replace(/[^-]*$/, " ") + name;
+        var names = {};
+        ["he", "en"].forEach(function (l) {
+          names[l] = (h1.querySelector('[data-l="' + l + '"]') || h1).textContent.trim();
+        });
+        if (title) { title.innerHTML = ""; title.append.apply(title, Array.prototype.slice.call(h1.childNodes)); h1.remove(); }
+        // the page's titles end with the model's name, in each language
+        ["he", "en"].forEach(function (l) {
+          var at = "data-title-" + l, t = document.documentElement.getAttribute(at);
+          if (t !== null) document.documentElement.setAttribute(at, t.replace(/[^-]*$/, " ") + names[l]);
+        });
+        document.title = document.title.replace(/[^-]*$/, " ") + names[lang === "follow" ? pageLang() : lang];
       }
       relink(main, lang, from, host);
 
@@ -178,6 +223,7 @@
       }
 
       var root = mount(host, lang, pageStyles(page, got[1]), main);
+      if (lang === "follow") follow(host, root);
       return import(abs("assets/model.js")).then(function (m) { m.initModel(root, data); });
     }).catch(function (err) {
       if (title) title.textContent = "Model not found";
