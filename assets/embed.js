@@ -61,9 +61,11 @@
   // own pages, everything else here or outside, in a new tab. A host that
   // follows its page's language gets both targets of each link, and the
   // link changes with the language.
-  function withLang(href, lang) {
-    if (lang !== "en") return href;
-    return href + (href.indexOf("?") >= 0 ? "&" : "?") + "lang=en";
+  // A link to the host's own pages names the language when it is not the
+  // host site's default (data-default-lang, Hebrew unless it says otherwise).
+  function withLang(href, lang, host) {
+    if (!lang || lang === (host.getAttribute("data-default-lang") || "he")) return href;
+    return href + (href.indexOf("?") >= 0 ? "&" : "?") + "lang=" + lang;
   }
   function target(a, lang, from, host, tagged) {
     var gallery = host.getAttribute("data-gallery-href");
@@ -71,10 +73,10 @@
     var u = new URL(a.getAttribute("data-href-" + lang) || a.getAttribute("data-href-he") || a.getAttribute("href"), from);
     var path = u.href.indexOf(base.href) === 0 ? u.pathname.slice(base.pathname.length) : null;
     var m = path !== null && /^models\/([^/]+)\/$/.exec(path);
-    if (m && model) return { href: withLang(model + encodeURIComponent(m[1]), tagged && lang) };
+    if (m && model) return { href: withLang(model + encodeURIComponent(m[1]), tagged && lang, host) };
     if (path === "" && gallery) {
       var cat = u.searchParams.get("cat");
-      return { href: withLang(gallery + (cat ? "?cat=" + encodeURIComponent(cat) : ""), tagged && lang) };
+      return { href: withLang(gallery + (cat ? "?cat=" + encodeURIComponent(cat) : ""), tagged && lang, host) };
     }
     if (u.hash && u.href.split("#")[0] === new URL(from).href.split("#")[0]) return { href: u.hash };
     return { href: u.href, outside: true };
